@@ -1,0 +1,262 @@
+ 
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forever Raid Guide</title>
+<style>
+*{box-sizing:border-box}
+body{background:#15181e;color:#e9edf3;font:16px system-ui;margin:auto;max-width:900px;padding:20px}
+small{color:#aab5c5}
+select,button{background:#303845;color:white;border:1px solid #536071;padding:12px;border-radius:8px;font:inherit}
+button{cursor:pointer}
+header{display:flex;gap:12px;flex-wrap:wrap}
+section{background:#252c36;padding:16px;border-radius:12px;margin:15px 0}
+h1,h2,p{margin:8px 0}
+h2{color:#ffda91}
+#tip{color:#a5e3a0}
+canvas{width:100%;background:#20242b;border-radius:12px}
+input{width:100%}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+footer{color:#aab5c5;font-size:13px}
+</style>
+<small>UNOFFICIAL • ALPHA 0.1</small>
+<h1>Forever Raid Guide</h1>
+<header>
+<select aria-label="Raid">
+<option>Barrow Deeps</option>
+<option disabled>Hyjal Summit — planned</option>
+<option disabled>Onyxia’s Lair — planned</option>
+</select>
+<select aria-label="Boss">
+<option>Chillhowl</option>
+</select>
+</header>
+<section>
+<small id="step"></small>
+<h2 id="name"></h2>
+<p id="what"></p>
+<strong id="tip"></strong>
+</section>
+<canvas id="arena" width="800" height="480"></canvas>
+<input aria-label="Timeline" id="seek" type="range" min="0" max="59.99" step=".01" value="0">
+<div class="controls">
+<button id="prev">⏮</button>
+<button id="play">▶ Play</button>
+<button id="next">⏭</button>
+<select id="speed" aria-label="Speed">
+<option value=".5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="2">2×</option>
+</select>
+<select id="scene" aria-label="Mechanic"></select>
+</div>
+<p>
+<span style="color:#68aaff">● Tank</span> ·
+<span style="color:#ff7960">● Melee</span> ·
+<span style="color:#d58aff">● Ranged</span> ·
+<span style="color:#8bdd78">● Healer</span>
+</p>
+<footer>
+Concept preview: illustrative timing, distances and positions; encounter details require verification against the current Forever build. Not affiliated with Blizzard.
+</footer>
+<script>
+const $=id=>document.getElementById(id),
+g=$('arena').getContext('2d');
+
+const scenes=[
+['Starting positions','The raid positions around the boss.','Tank in front; melee behind; ranged and healers spread.'],
+['Stalagmite Upheaval','Players spread to avoid overlapping damage.','SPREAD — keep at least 5 yards apart.'],
+['Snowlder Toss','A targeted area is marked.','MOVE — leave the impact area and avoid lingering ice.'],
+['Frigid Squall','The raid is pulled toward the boss.','Move outward against the pull.'],
+['Furious Smash','A large attack around the boss.','GET OUT — move beyond 20 yards.'],
+['Bitter Cold','The active tank accumulates stacks.','TANK SWAP — the other tank takes over.']
+];
+
+scenes.forEach((s,i)=>$('scene').add(new Option(s[0],i)));
+
+let t=0,playing=false,last=0;
+
+const players=[
+[400,330,0],[490,310,0],
+[330,180,1],[400,160,1],[470,180,1],
+[160,160,2],[640,160,2],[160,330,2],
+[280,390,3],[550,390,3]
+];
+
+const colors=['#398ce8','#ed6248','#ba65df','#60b950'],
+icons=['◆','⚔','➶','✚'];
+
+function ellipse(x,y,rx,ry,color,stroke){
+g.beginPath();
+g.ellipse(x,y,rx,ry,0,0,7);
+g.fillStyle=color;
+g.fill();
+if(stroke){
+g.strokeStyle=stroke;
+g.lineWidth=2;
+g.stroke();
+}
+}
+
+function text(s,x,y,n=18,col='#fff'){
+g.fillStyle=col;
+g.font='bold '+n+'px system-ui';
+g.textAlign='center';
+g.fillText(s,x,y);
+}
+
+function arrow(x,y,X,Y){
+let a=Math.atan2(Y-y,X-x);
+g.strokeStyle='#fff9';
+g.lineWidth=3;
+g.beginPath();
+g.moveTo(x,y);
+g.lineTo(X,Y);
+g.lineTo(X-12*Math.cos(a-.5),Y-12*Math.sin(a-.5));
+g.moveTo(X,Y);
+g.lineTo(X-12*Math.cos(a+.5),Y-12*Math.sin(a+.5));
+g.stroke();
+}
+
+function draw(){
+let i=Math.min(5,Math.floor(t/10)),
+u=t%10,
+m=Math.min(1,Math.max(0,(u-2)/3));
+
+g.fillStyle='#171a20';
+g.fillRect(0,0,800,480);
+
+ellipse(400,240,390,230,'#454c50');
+ellipse(400,240,365,208,'#68767b');
+
+for(let j=0;j<40;j++){
+let a=j*2.399,r=.3+j%7*.1;
+ellipse(400+340*r*Math.cos(a),
+240+190*r*Math.sin(a),
+15+j%19,8+j%9,
+j%2?'#627176':'#718086');
+}
+
+for(let j=0;j<32;j++){
+let a=j*6.283/32;
+ellipse(400+365*Math.cos(a),
+240+208*Math.sin(a),
+16,10,'#414d55');
+}
+
+if(i===2)
+ellipse(160,160,54,54,
+u<5?'#e94b4b77':'#b2e4ff88','#ff8870');
+
+if(i===4)
+ellipse(400,240,150,150,'#e94b4b55','#ff7960');
+
+g.save();
+g.translate(400,240);
+if(i===5)g.rotate(-m);
+
+ellipse(-42,0,25,40,'#9bb3c7');
+ellipse(42,0,25,40,'#9bb3c7');
+ellipse(0,0,39,50,'#526c87');
+ellipse(0,24,24,25,'#c4d7e5');
+ellipse(-10,20,4,4,'#6de8ff');
+ellipse(10,20,4,4,'#6de8ff');
+
+g.restore();
+text('CHILLHOWL',400,170,15);
+
+players.forEach(([x,y,k],j)=>{
+let ox=x,oy=y;
+
+if(i===1){
+let a=j*6.283/10;
+x+=(400+260*Math.cos(a)-x)*m;
+y+=(240+175*Math.sin(a)-y)*m;
+ellipse(x,y,35,35,'#8be85b22','#a8df75');
+}
+
+if(i===2&&j===5){
+x+=m*110;
+y+=m*35;
+}
+
+if(i===3){
+let f=u<4?u*.15:Math.max(0,.6-(u-4)*.18);
+x+=(400-x)*f;
+y+=(240-y)*f;
+}
+
+if(i===4){
+let a=Math.atan2(y-240,x-400);
+x+=(400+270*Math.cos(a)-x)*m;
+y+=(240+180*Math.sin(a)-y)*m;
+}
+
+if(i===5&&j<2){
+x+=(players[1-j][0]-x)*m;
+y+=(players[1-j][1]-y)*m;
+text(j===0?'STACKS':'TAUNT',x,y+42,13);
+}
+
+if(Math.hypot(x-ox,y-oy)>10&&u<6)
+arrow(ox,oy,x,y);
+
+ellipse(x,y,20,20,colors[k],'#242b34');
+text(icons[k],x,y+7,22);
+});
+
+$('step').textContent=`Mechanic ${i+1} / 6 • ${Math.floor(t)} / 60 s`;
+$('name').textContent=scenes[i][0];
+$('what').textContent=scenes[i][1];
+$('tip').textContent=scenes[i][2];
+$('seek').value=t;
+$('scene').value=i;
+}
+
+function loop(n){
+let dt=Math.min(.1,(n-last)/1000||0);
+last=n;
+if(playing){
+t+=dt*+$('speed').value;
+if(t>=60){
+t=59.99;
+playing=false;
+$('play').textContent='↻ Replay';
+}
+draw();
+}
+requestAnimationFrame(loop);
+}
+
+$('play').onclick=()=>{
+if(t>=59.9)t=0;
+playing=!playing;
+$('play').textContent=playing?'Ⅱ Pause':'▶ Play';
+draw();
+};
+
+$('seek').oninput=e=>{
+t=+e.target.value;
+draw();
+};
+
+$('scene').onchange=e=>{
+t=+e.target.value*10;
+draw();
+};
+
+$('prev').onclick=()=>{
+t=Math.max(0,(Math.floor(t/10)-1)*10);
+draw();
+};
+
+$('next').onclick=()=>{
+t=Math.min(50,(Math.floor(t/10)+1)*10);
+draw();
+};
+
+draw();
+requestAnimationFrame(loop);
+</script>
+</html>
