@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.75 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.76 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -275,7 +275,7 @@ if(!wall){for(let q of images){circle(q[0],q[1],14,'#7e69d1','#d4b9ff');label('I
 if(!(k==='dsPortal'&&u>6)){circle(boss[0],boss[1],23,'#a65baf','#f5c4fc');label("DEL'LYNAR",boss[0],boss[1]-32,12,'#fff')}
 // Guard against invalid animation coordinates so one bad sprite never blanks the raid.
 try{pp=pp.map((q,j)=>[Number.isFinite(q&&q[0])?q[0]:base[j][0],Number.isFinite(q&&q[1])?q[1]:base[j][1],Number.isInteger(q&&q[2])&&q[2]>=0&&q[2]<=3?q[2]:base[j][2]])}catch(err){pp=base.map(q=>q.slice());console.error('Dellynar player positions:',err)}
-if(orb&&u>=burstAt){let loss=ease((u-burstAt)/0.65);for(let q of pp){let x=q[0]-19,y=q[1]-27;g.fillStyle='#1b1e24';g.fillRect(x-1,y-1,40,7);g.fillStyle='#51c979';g.fillRect(x,y,38*(1-0.3*loss),5);g.fillStyle='#a23d48';g.fillRect(x+38*(1-0.3*loss),y,38*0.3*loss,5)}label('HEALTH BARS — ILLUSTRATIVE DAMAGE',400,117,11,'#d9f5df')}
+if(orb&&u>=8.4){let loss=ease((u-8.4)/0.65);for(let q of pp){let x=q[0]-19,y=q[1]-27;g.fillStyle='#1b1e24';g.fillRect(x-1,y-1,40,7);g.fillStyle='#51c979';g.fillRect(x,y,38*(1-0.3*loss),5);g.fillStyle='#a23d48';g.fillRect(x+38*(1-0.3*loss),y,38*0.3*loss,5)}label('HEALTH BARS — ILLUSTRATIVE DAMAGE',400,117,11,'#d9f5df')}
 for(let j=0;j<10;j++){let q=pp[j]||base[j],x=Number.isFinite(q[0])?q[0]:base[j][0],y=Number.isFinite(q[1])?q[1]:base[j][1],role=base[j][2];circle(x,y,11,['#398ce8','#ed6248','#ba65df','#60b950'][role],'#171a20');label(['T','M','R','H'][role],x,y+4,10,'#fff')}
 if(k==='dsStart'){label('I = ARCANE IMAGE (IMMUNE)',400,407,13,'#e4caff');label('MELEE-SIDE SOAK GROUP',265,112,13,'#ffe0b3');label('RANGED-SIDE SOAK GROUP',535,112,13,'#ffe0b3')}
 label('ILLUSTRATIVE — NOT EXACT TIMINGS OR DISTANCES',400,462,12,'#dfcce6');
