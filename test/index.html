@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.82 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.83 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -289,7 +289,21 @@ else label('ARCANE CASCADE — MOVE 8+ YD AWAY',400,76,15,'#ffe2ae');
 [0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],17,'#b674f322','#e8c8ff'));
 if(radius>0.01)images.forEach(q=>{circle(q[0],q[1],radius,'#7e69d1','#d4b9ff');if(radius>6)label('I',q[0],q[1]+4,Math.max(7,11*radius/14),'#fff')});
 }
-if(k==='dsRune'){[0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],17,'#b674f322','#e8c8ff'));let q=pp[6];let pulse=u<1?0.5+0.5*ease(u):u<1.6?1:Math.max(0,1-(u-1.6)/1.2);if(pulse>0){circle(q[0],q[1],32,'rgba(231,184,91,'+(0.12+0.22*pulse)+')','#ffdd86')}label(u<1?'RUNIC TEMPEST — 5 YD MARK':u<1.6?'RUNIC TEMPEST — EXPLOSION':'RUNIC TEMPEST — HOLD POSITION',400,79,15,'#ffe2ae')}
+if(k==='dsRune'){
+// Continue smoothly from the exact end positions of the previous Arcane Images scene.
+const chosen=[2,5,8,9],offsets=[[-48,-35],[48,-35],[-48,35],[48,35]];
+const from=base.map((q,j)=>{let p=q.slice();if(j===1)p=[449,237,0];let hit=chosen.indexOf(j);if(hit>=0)p=[q[0]+offsets[hit][0],q[1]+offsets[hit][1],q[2]];if(j===0)p=[q[0]-65,q[1]+30,q[2]];return p});
+const back=ease(Math.min(1,u/3.2));
+pp=pp.map((q,j)=>mix(from[j],q,back));
+pp[1]=[449,237,0]; // Tank 2 retains aggro until the next Orb.
+images=chosen.map(j=>[base[j][0],base[j][1]]);
+images.forEach(q=>circle(q[0],q[1],44,'#c38aff30','#e5c4ff'));
+[0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],17,'#b674f322','#e8c8ff'));
+let q=pp[6],appear=ease(Math.min(1,u/0.75));
+let pulse=u<1?appear:u<1.6?1:Math.max(0,1-(u-1.6)/1.2);
+if(pulse>0){circle(q[0],q[1],32*pulse,'rgba(231,184,91,'+(0.12+0.22*pulse)+')','#ffdd86')}
+label(u<1?'RUNIC TEMPEST — 5 YD MARK':u<1.6?'RUNIC TEMPEST — EXPLOSION':'RUNIC TEMPEST — HOLD POSITION',400,79,15,'#ffe2ae')
+}
 if(wall){let x=k==='dsWallStart'?140:k==='dsWallMove'?140+470*ease(u/8):610;boss=[x,237];images=[[x,90],[x,160],[x,314],[x,384]];pp=pp.map(q=>[k==='dsWallStart'?q[0]+(q[0]<400?40:-40)*ease(u/6):k==='dsWallMove'?mix([q[0],q[1]],[690,80+(q[2]===0?145:q[2]===3?65:q[2]===1?240:320)],ease(u/4))[0]:690,q[1],q[2]]);if(k!=='dsWallStart'){for(let z=140;z<x;z+=75){pools.push(z);for(let y of [90,160,237,314,384])circle(z,y,29,'#b765e344','#c991ff')}}if(k==='dsWallMove')for(let y of [90,160,237,314,384])circle(x,y,42,'#e5b5f444','#f8d6ff');label(k==='dsWallStart'?'TELEPORT — RUN TO FAR WALL':k==='dsWallMove'?'SWEEPING WALL — KEEP AHEAD':'WAIT UNTIL MANA POOLS FADE',400,35,14,'#ffe2ae')}
 if(k==='dsReset'){arrow(670,240,510,240);label('REFORM BOTH ORB GROUPS',400,80,15,'#ffe2ae')}
 if(k==='dsStop'||k==='dsPortal'){let hp=k==='dsPortal'?Math.max(.09,.11-.03*v):.12;g.fillStyle='#30263c';g.fillRect(317,36,166,12);g.fillStyle='#f28aa8';g.fillRect(317,36,166*hp,12);label(k==='dsStop'?'TIME STOP — RAID STUNNED':'OPEN PORTAL — ENCOUNTER COMPLETE',400,79,15,'#ffe2ae');if(k==='dsStop'){pp.forEach(q=>circle(q[0],q[1],17,'#a9d9ff44','#c9ecff'))}else{circle(400,237,50+v*8,'#7c4cbd88','#e4baff');label('PORTAL',400,296,14,'#fff');if(u>6)boss=[400,237]}}
