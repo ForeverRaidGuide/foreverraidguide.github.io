@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.76 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.77 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -261,7 +261,7 @@ if(k==='dsSwap'){
 let settle=ease(Math.min(1,u/6)),from=base.map(q=>q.slice());
 from[0]=[145,237,0];from[1]=[449,224,0];
 [2,3,4].forEach((j,n)=>{from[j]=[325-n*50,237,1]});
-pp=pp.map((q,j)=>{let p=mix(from[j],q,settle);return[p[0],p[1],q[2]]});
+pp=pp.map((q,j)=>{let destination=j===1?[449,237,0]:q,p=mix(from[j],destination,settle);return[p[0],p[1],q[2]]});
 [0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],19,'#b674f366','#e8c8ff'));
 label(u<6?'RETURN TO FORMATION — T2 HOLDS BOSS':'30s ARCANE VULNERABILITY — DO NOT RE-SOAK',400,82,13,'#ffe1b1');
 if(u>=6)arrow(pp[1][0],pp[1][1]-12,420,225)
