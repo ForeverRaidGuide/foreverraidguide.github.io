@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.81 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.82 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -277,6 +277,8 @@ pp=pp.map((q,j)=>{
  let p=q.slice();if(j===1)p=[449,237,0];
  const hit=chosen.indexOf(j);
  if(hit>=0){const offset=[[-48,-35],[48,-35],[-48,35],[48,35]][hit];p=[q[0]+offset[0]*spread,q[1]+offset[1]*spread,q[2]]}
+ // Tank 1 also clears the nearby Arcane Image's 8-yard danger zone.
+ if(j===0)p=[q[0]-65*spread,q[1]+30*spread,q[2]];
  return p
 });
 boss=[400,237];
