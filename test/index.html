@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.70 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.71 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -251,10 +251,18 @@ let q=pp[other];circle(q[0],q[1],19,'#4ba4ff55','#a8ddff');
 arrow(q[0],q[1]-12,400+(orb1?20:-20),226);
 label('T'+(other+1)+' TAUNT',q[0],q[1]-34,12,'#aee2ff');
 }else label('T'+(other+1)+' MOVES IN',400,111,12,'#aee2ff');
-if(u>=burstAt){g.fillStyle='#cfacff33';g.fillRect(0,0,800,480);label('RAID-WIDE BURST — 1 CHARGE',400,70,14,'#ffe2ae')}
+if(u>=burstAt){let pulse=Math.max(0,1-(u-burstAt)/1.5);g.fillStyle='rgba(207,172,255,'+(0.18*pulse)+')';g.fillRect(0,0,800,480);label('RAID-WIDE BURST — ALL 10 HIT',400,70,14,'#ffe2ae');for(let q of pp)circle(q[0],q[1],14+13*pulse,'rgba(255,155,160,'+(0.13+0.32*pulse)+')','#ffb1ba')}
 }
 }
-if(k==='dsSwap'){[0,2,3,4].forEach(j=>{circle(pp[j][0],pp[j][1],19,'#b674f366','#e8c8ff')});label('30s ARCANE VULNERABILITY — DO NOT RE-SOAK',400,82,13,'#ffe1b1');arrow(505,205,440,215)}
+if(k==='dsSwap'){
+let settle=ease(Math.min(1,u/6)),from=base.map(q=>q.slice());
+from[0]=[145,237,0];from[1]=[449,224,0];
+[2,3,4].forEach((j,n)=>{from[j]=[325-n*50,237,1]});
+pp=pp.map((q,j)=>{let p=mix(from[j],q,settle);return[p[0],p[1],q[2]]});
+[0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],19,'#b674f366','#e8c8ff'));
+label(u<6?'RETURN TO FORMATION — T2 HOLDS BOSS':'30s ARCANE VULNERABILITY — DO NOT RE-SOAK',400,82,13,'#ffe1b1');
+if(u>=6)arrow(pp[1][0],pp[1][1]-12,420,225)
+}
 if(k==='dsImages'){images=[[255,210],[545,210],[335,330],[465,330]];images.forEach(q=>circle(q[0],q[1],44,'#c38aff30','#e5c4ff'));pp[2][1]-=40;pp[5][1]-=40;pp[8][1]+=30;pp[9][1]+=30;boss=[400,200];label('ARCANE CASCADE — STAY 8+ YD AWAY',400,76,15,'#ffe2ae')}
 if(k==='dsRune'){let q=pp[6],target=[560,365];pp[6]=[...mix(q,target,ease(u/6)),2];circle(pp[6][0],pp[6][1],32,'#e7b85b55','#ffdd86');label('RUNIC TEMPEST — 5 YD',400,79,15,'#ffe2ae')}
 if(wall){let x=k==='dsWallStart'?140:k==='dsWallMove'?140+470*ease(u/8):610;boss=[x,237];images=[[x,90],[x,160],[x,314],[x,384]];pp=pp.map(q=>[k==='dsWallStart'?q[0]+(q[0]<400?40:-40)*ease(u/6):k==='dsWallMove'?mix([q[0],q[1]],[690,80+(q[2]===0?145:q[2]===3?65:q[2]===1?240:320)],ease(u/4))[0]:690,q[1],q[2]]);if(k!=='dsWallStart'){for(let z=140;z<x;z+=75){pools.push(z);for(let y of [90,160,237,314,384])circle(z,y,29,'#b765e344','#c991ff')}}if(k==='dsWallMove')for(let y of [90,160,237,314,384])circle(x,y,42,'#e5b5f444','#f8d6ff');label(k==='dsWallStart'?'TELEPORT — RUN TO FAR WALL':k==='dsWallMove'?'SWEEPING WALL — KEEP AHEAD':'WAIT UNTIL MANA POOLS FADE',400,35,14,'#ffe2ae')}
