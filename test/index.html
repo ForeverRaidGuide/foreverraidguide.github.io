@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.104 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.105 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -353,15 +353,18 @@ const base=[[400,81,0],[445,115,0],[345,160,1],[380,171,1],[419,171,1],[325,266,
 const swapped=base.map(q=>q.slice());swapped[0]=[445,115,0];swapped[1]=[400,81,0];
 const easeMove=(a,b,start,dur)=>mix(a,b,ease((u-start)/dur));
 const party=(cx,cy)=>{const offsets=[[-12,-36],[14,-36],[-32,-7],[-6,-9],[22,-9],[-34,39],[0,43],[34,38],[-17,17],[17,17]];return offsets.map((o,j)=>[cx+o[0],cy+o[1],base[j][2]])};
-const darkGroups=[party(195,205),party(260,315),party(390,355),party(525,305)];
-const poolSites=[[195,205],[260,315],[390,355]];
+const darkGroups=[party(195,205),party(260,315),party(390,380),party(525,305)];
+const poolSites=[[195,205],[260,315],[390,380]];
 const avatarPosition=[510,169],avatarStart=[[510,136,0],[400,81,0],[470,206,1],[507,217,1],[539,205,1],[451,257,2],[510,268,2],[567,253,2],[420,292,3],[584,296,3]];
 const avatarSwapped=avatarStart.map(q=>q.slice());avatarSwapped[0]=[400,81,0];avatarSwapped[1]=[510,136,0];
 const beamEnd=swapped.map(q=>q.slice());beamEnd[6]=[635,335,2];beamEnd[7]=[605,180,2];
 let p=base.map(q=>q.slice()),boss=[400,115],showBoss=true,avatar=null,avatarHp=0,spirits=[],beam=[],pools=[],dark=false,warning=null,caption='';
 if(k==='soStart'){caption='TANK BACK TO WALL — MELEE AT FLANK'}
 if(k==='soStrike'){
-p=base.map((q,j)=>easeMove(q,swapped[j],2,6.2));
+p=base.map((q,j)=>{if(j>1)return q.slice();
+ const waypoint=j===0?[441,52,0]:[389,137,0];
+ return u<5?easeMove(q,waypoint,1.2,3.8):easeMove(waypoint,swapped[j],5,3.1);
+});
 caption=u<3?'FORCEFUL KICK → SHADOW STRIKE':'T2 TAUNTS — T1 HAS 95% ARMOUR LOSS';
 if(u>=3&&u<7)arrow(445,117,400,92)
 }
@@ -374,8 +377,8 @@ caption='BLINK / FAN OF KNIVES — STAY SPREAD'
 }
 if(k==='soBlinkReturn'){
 p=swapped.map(q=>q.slice());
-if(u<3){p[1]=easeMove(swapped[1],[468,245,0],0,3);boss=[468,279]}
-else{boss=easeMove([468,279],[400,115],3,5);p[1]=[boss[0],boss[1]-34,0]}
+if(u<3.5){p[1]=u<1.7?easeMove(swapped[1],[504,186,0],0,1.7):easeMove([504,186,0],[468,245,0],1.7,1.8);boss=[468,279]}
+else{boss=easeMove([468,279],[400,115],3.5,4.8);p[1]=[boss[0],boss[1]-34,0]}
 caption=u<3?'T2 COLLECTS SONYA AFTER BLINK':'T2 LEADS SONYA BACK TO WALL';
 }
 if(k==='soDark'){
