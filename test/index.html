@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.98 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.99 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -379,9 +379,9 @@ if(['soDark','soBarrage','soBarrage2','soTraps'].includes(k)){
 if(k==='soReturn'){
  for(const q of [[255,275],[350,275],[445,275]])pools.push(q);
  const from=group.map((q,j)=>[q[0]+285,q[1],base[j][2]]);
- // Exit via the upper, clear lane instead of running straight through the pools.
+ // Stay within the oval: first gather on the clean right side, then return only after pools fade.
  p=from.map((q,j)=>{
-   const via=[q[0],Math.max(75,q[1]-200),q[2]],to=base[j];
+   const via=[590+(j%3)*14,175+Math.floor(j/3)*22,q[2]],to=base[j];
    return u<5?mix(q,via,ease(u/5)):mix(via,to,ease((u-5)/4))
  });
  label(u<5?'DARKNESS ENDS — SHADOW POOLS FADING':'POOLS CLEARED — RESET FORMATION',400,56,15,'#ffe1ac')
