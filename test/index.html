@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.93 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.94 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -359,7 +359,7 @@ if(['soDark','soBarrage','soBarrage2','soTraps'].includes(k)){
  dark=true;
  // A stable ten-person cluster moves east in three consecutive short dodges.
  // Each stage begins at the exact position where the previous stage ended.
- const offset=(dx)=>group.map(q=>[q[0]+dx,q[1],q[2]]);
+ const offset=(dx)=>group.map((q,j)=>[q[0]+dx,q[1],base[j][2]]);
  const lane=[offset(0),offset(90),offset(175),offset(245)];
  const sites=[[350,225],[440,225],[525,225]];
  if(k==='soDark'){p=base.map((q,j)=>mix(q,lane[0][j],ease(u/7)));label('ENVELOPING SHADOWS — STACK AND HEAL',400,56,14,'#ffe1ac')}
@@ -377,7 +377,7 @@ if(['soDark','soBarrage','soBarrage2','soTraps'].includes(k)){
 }
 if(k==='soReturn'){
  for(const q of [[350,225],[440,225],[525,225]])pools.push(q);
- const from=group.map(q=>[q[0]+245,q[1],q[2]]);
+ const from=group.map((q,j)=>[q[0]+245,q[1],base[j][2]]);
  // Exit via the upper, clear lane instead of running straight through the pools.
  p=from.map((q,j)=>{
    const via=[q[0],Math.max(85,q[1]-155),q[2]],to=base[j];
