@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.89 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.90 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -313,13 +313,24 @@ if(wall){let x=k==='dsWallStart'?140:k==='dsWallMove'?140+470*ease(u/8):610;boss
 if(k==='dsReset'){
 const safe=[[660,220],[660,254],[679,174],[691,193],[704,225],[679,288],[691,270],[704,249],[697,207],[697,267]];
 const move=(a,b,start,duration)=>mix(a,b,ease(Math.max(0,Math.min(1,(u-start)/duration))));
-boss=move([610,237],[400,237],2,6);
-images=[[boss[0],90],[boss[0],160],[boss[0],314],[boss[0],384]];
-pp=pp.map((q,j)=>move([...safe[j],q[2]],q,j===0?0.5:j===1?2.5:3.5,j===0?4.5:5.5));
+const progress=Math.max(0,Math.min(1,(u-3.5)/5.5));
+boss=move([610,237],[400,237],3.5,5.5);
+images=[[225,120],[575,120],[225,365],[575,365]];
+pp=pp.map((q,j)=>{
+const origin=[...safe[j],q[2]];
+if(j===0){
+if(u<2.5)return origin;
+if(u<4.5)return move(origin,[565,211,0],2.5,2);
+return [boss[0]-53,211,0];
+}
+if(j===1)return move(origin,[boss[0]+53,211,0],4.1,4.7);
+return move(origin,q,4.1,5.4);
+});
 if(u<2)label('MANA POOLS FADE — WAIT',400,80,15,'#ffe2ae');
-else if(u<7)label('T1 LEADS BOSS BACK — RAID FOLLOWS',400,80,15,'#ffe2ae');
+else if(u<4.5)label('T1 MOVES IN TO PICK UP BOSS',400,80,15,'#ffe2ae');
+else if(u<9)label('T1 LEADS BOSS BACK — RAID FOLLOWS',400,80,15,'#ffe2ae');
 else label('REFORM BOTH ORB GROUPS',400,80,15,'#ffe2ae');
-if(u>=2&&u<7)arrow(boss[0]+28,237,boss[0]+68,237)
+if(u>=4.5&&u<9)arrow(boss[0]-20,237,boss[0]-65,237);
 }
 if(k==='dsStop'||k==='dsPortal'){let hp=k==='dsPortal'?Math.max(.09,.11-.03*v):.12;g.fillStyle='#30263c';g.fillRect(317,36,166,12);g.fillStyle='#f28aa8';g.fillRect(317,36,166*hp,12);label(k==='dsStop'?'TIME STOP — RAID STUNNED':'OPEN PORTAL — ENCOUNTER COMPLETE',400,79,15,'#ffe2ae');if(k==='dsStop'){pp.forEach(q=>circle(q[0],q[1],17,'#a9d9ff44','#c9ecff'))}else{circle(400,237,50+v*8,'#7c4cbd88','#e4baff');label('PORTAL',400,296,14,'#fff');if(u>6)boss=[400,237]}}
 if(k!=='dsImages'&&k!=='dsRune'){for(let q of images){circle(q[0],q[1],14,'#7e69d1','#d4b9ff');label('I',q[0],q[1]+4,11,'#fff')}}
