@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.105 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.106 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -377,8 +377,8 @@ caption='BLINK / FAN OF KNIVES — STAY SPREAD'
 }
 if(k==='soBlinkReturn'){
 p=swapped.map(q=>q.slice());
-if(u<3.5){p[1]=u<1.7?easeMove(swapped[1],[504,186,0],0,1.7):easeMove([504,186,0],[468,245,0],1.7,1.8);boss=[468,279]}
-else{boss=easeMove([468,279],[400,115],3.5,4.8);p[1]=[boss[0],boss[1]-34,0]}
+if(u<3.5){p[1]=u<1.2?easeMove(swapped[1],[510,83,0],0,1.2):easeMove([510,83,0],[510,245,0],1.2,2.3);boss=[468,279]}
+else{boss=easeMove([468,279],[400,115],3.5,4.8);p[1]=[boss[0]+42*(1-ease((u-3.5)/4.8)),boss[1]-34,0]}
 caption=u<3?'T2 COLLECTS SONYA AFTER BLINK':'T2 LEADS SONYA BACK TO WALL';
 }
 if(k==='soDark'){
@@ -415,8 +415,13 @@ caption=u<5?'AFTER FIRST DARKNESS — ONE RAVEN BEAM':'AFTER SECOND DARKNESS —
 if(k==='soAvatar'){
 p=beamEnd.map((q,j)=>easeMove(q,avatarStart[j],.4,5.3));
 if(u>6){
-const swap=ease((u-6)/3.1);
-p[0]=mix([510,136,0],[400,81,0],swap);p[1]=mix([400,81,0],[510,136,0],swap);
+if(u<7.5){
+p[0]=easeMove([510,136,0],[490,82,0],6,1.5);
+p[1]=easeMove([400,81,0],[440,148,0],6,1.5);
+}else{
+p[0]=easeMove([490,82,0],[400,81,0],7.5,1.7);
+p[1]=easeMove([440,148,0],[510,136,0],7.5,1.7);
+}
 }
 avatar=u>=1?avatarPosition:null;avatarHp=1;
 pools=poolSites.slice();
