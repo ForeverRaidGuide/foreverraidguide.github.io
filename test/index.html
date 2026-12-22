@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.111 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.112 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -87,7 +87,7 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
 #dual section{margin:10px 0;padding:14px}#dual h2{font-size:19px;margin:4px 0}#dual p{margin:6px 0}
 #dual article+article section{border:1px solid #4b8176}#barrow.testing>#seek+div{justify-content:center}
 @media(max-width:800px){#dual{grid-template-columns:1fr;gap:8px}#dual section{font-size:14px}#dual header{margin-bottom:5px}}
-</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.111 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
+</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.112 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
 const $=id=>document.getElementById(id),g=$('arena').getContext('2d');
 function chooseRaid(id){document.getElementById('hyjal').hidden=id!=='hyjal';window.hyjalReset?.();
   // Navigation must work independently of either animation player's state.
@@ -572,8 +572,19 @@ if(!dead){if(active){c.setLineDash([4,6]);line(K,P[target],'#ffdc8199');c.setLin
 spider(K,17,'#dab5ff','K',t)}
 let poison=(t>=62&&t<68)||(t>=73&&t<79),hit=(t>=53&&t<58)||(t>=73&&t<78);
 if(i===2||i===8||i===9)for(let j=1;j<5;j++)if(Math.hypot(P[j][0]-K[0],P[j][1]-K[1])<90)dot(mix(P[j],K,(t*2)%1),4,'#ffa87c');
-if(active&&swap)for(let j=5;j<8;j++)if(j!==target)dot(mix(P[j],K,(t*1.75+j*.3)%1),4,'#e4baff');
-if(caught){web(c,P[target],34);bar([P[target][0],P[target][1]-40],1-E(42,46),64);for(let j of [5,6])dot(mix(P[j],P[target],(t*2+j*.35)%1),4,'#fff')}
+if(caught){web(c,P[target],34);bar([P[target][0],P[target][1]-40],1-E(42,46),64)}
+if(!dead){
+ const aim=caught?P[target]:swap?K:A;
+ for(let j=5;j<=7;j++){
+  if(active&&j===target)continue;
+  const from=P[j],distance=Math.hypot(aim[0]-from[0],aim[1]-from[1]);
+  const flight=(t*.94+(j-5)/3)%1;
+  const point=q=>mix(from,aim,(17+(distance-17-(caught?31:swap?18:24))*q)/distance);
+  dot(point(Math.max(0,flight-.055)),2.5,'#cd8aff88');
+  dot(point(flight),5,'#b06cff','#edcfff');
+  dot(point(flight),2,'#fff');
+ }
+}
 if((t>50&&t<53)||(t>70&&t<73)){dot(P[0],22,'#7bdfff3a','#a7eaff');label([400,60],'Dreadful Pierce','#ffbeaf');bar([400,74],E(i*10,i*10+3),112,'#ffab80')}
 P.forEach((p,j)=>{
 let a=t<70?62:73,clean=a+1.2+j*.37,loss=(poison?.29*(1-E(clean,clean+1)):0)+(hit&&j===0?.5*(1-E(t<70?54:74,t<70?58:78)):0)+(caught&&j===target?.4:0);
