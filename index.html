@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><!-- ALPHA 0.12.128 --><style>
+</style><!-- ALPHA 0.12.130 --><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -223,7 +223,7 @@ const bitterColdExplanation="<b>What are Bitter Cold stacks?</b><p>Each Rime Sla
 const gemGuide=(()=>{
 const c=$('arena').getContext('2d'),tags=['T1','T2','M1','M2','M3','R1','R2','R3','H1','H2'];
 const tips=[
-['Clear the room and assign tanks','Two tanks, two healers and six DPS. T1 faces the boss into the wall. T2 waits behind Amethrax on the movement side.','Move clockwise after each large crystal appears. Confirm aggro after every taunt and agree on backup coverage if one fails.'],
+['Clear the room and assign tanks','Two tanks, two healers and six DPS. T1 faces the boss into the wall. T2 waits on the right. Melee form a tight arc along the flanks and back.','Move clockwise after each large crystal appears. Confirm aggro after every taunt and agree on backup coverage if one fails.'],
 ['Geode Pulse · 1 of 2','The first pulse hits everyone with Arcane damage, followed by five seconds of additional damage.','Heal through the ticks. Moving farther away will not avoid the pulse.'],
 ['Geode Pulse · 2 of 2','A second wave hits the entire raid before the first large crystal forms.','Top up the raid. Wait for the crystal to appear before moving the boss.'],
 ['Amethyst Attunement · move right','Small crystals pull inward. A permanent Unstable Amethyst forms under Amethrax.','T1 leads along the wall just far enough to clear the red zone. Next, T1 takes hits 1 and 3, T2 takes hit 2. Taunt after each hit.'],
@@ -249,13 +249,14 @@ let last=-1;
 function paint(i,u){
 {last=i;[$('name').textContent,$('what').textContent,$('tip').textContent]=tips[i]}
 let t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),x=154+114*drops.reduce((v,a)=>v+E(a+.6,a+5),0),B=[x,148],hp=100-84*E(0,110)-16*E(110,119),active=hits.filter(a=>t>=a+.45).length%2;
-let P=[[x,88],[x+56,182],[x-27,205],[x+17,213],[x+61,224],[x-98,316],[x+52,389],[x+150,296],[x-29,311],[x+80,309]];
+const clearLeft=drops.reduce((v,a)=>v+E(a-1.5,a)-E(a+3.8,a+5),0);
+let P=[[x,88],[x+55,144],[x-43+9*clearLeft,182+22*clearLeft],[x,203],[x+43,182],[x-98,316],[x+52,389],[x+150,296],[x-29,311],[x+80,309]];
 let impact=hits.findIndex(a=>t>=a&&t<a+2.85),dt=t-hits[impact],strike=impact%3+1;
 if(active) [P[0],P[1]]=[P[1],P[0]];
 if(impact>=0){
  let old=impact%2,r=ease((dt-.15)/2.35),q=ease((dt-.12)/1.35);
- P[old]=[x+56*r+85*Math.sin(Math.PI*r),88+94*r-13*Math.sin(Math.PI*Math.min(1,dt/.64))];
- P[1-old]=[x+56*(1-q)+19*Math.sin(Math.PI*q),182-94*q];
+ P[old]=[x+55*r+85*Math.sin(Math.PI*r),88+56*r-29*Math.sin(Math.PI*r)-13*Math.sin(Math.PI*Math.min(1,dt/.64))];
+ P[1-old]=[x+55*(1-q)+19*Math.sin(Math.PI*q),144-56*q];
 }
 c.drawImage(floor,0,0);
 bar([400,10],hp/100,204);label([400,29],'Amethrax · '+Math.ceil(hp)+'%','#e4c8ff',16);
@@ -268,6 +269,10 @@ let pulse=[13,23,63,73].find(a=>t>=a-3&&t<a+7),loss=0,msg='';
 if(pulse){let r=E(pulse,pulse+2);if(r>0&&r<1)dot(B,690*r,'#c48bff33','#e3baff',3);loss=.32*(E(pulse,pulse+.3)-E(pulse+1,pulse+6.8))+.07*Math.max(0,Math.sin((t-pulse)*6.28))*(t>=pulse&&t<pulse+5);msg=t<pulse?'Casting Geode Pulse':t<pulse+5?'Arcane damage · heal through the ticks':'Recover before the next cast'}
 let next=hits.findIndex(a=>t>=a-.8&&t<a+.17);
 if(next>=0){c.beginPath();c.moveTo(...B);c.arc(...B,88,-2.03,-1.11);c.closePath();c.fillStyle='#ff745396';c.fill();if(next%3===2)dot(P[next%2],22,'#8fe9ff55','#9feeff',3)}
+if(hp)for(let j=2;j<=4;j++){
+ const f=(t*1.25+j/3)%1;
+ if(f<.31){c.beginPath();c.moveTo(...mix(P[j],B,.22));c.lineTo(...mix(P[j],B,.42+.11*Math.sin(Math.PI*f/.31)));c.strokeStyle='#ffce89';c.lineWidth=4;c.stroke()}
+}
 if(hp){dot(B,28,'#59406e','#deacff',3);label(B,'A','#fff',22);dot([x,123],5,'#ffe39f');dot(P[active],19,'transparent','#ffdf88');
 for(let j=5;j<8;j++){let f=(t*.96+j/3)%1;dot(mix(P[j],B,f*.84+.08),4,'#c28aff','#f1ddff')}}
 if(impact>=0){let old=impact%2;msg='Hit '+strike+'/3 · T'+(old+1)+(dt<.45?' knocked back':' → T'+(2-old)+' taunts');if(dt>.45&&dt<1.7)dot(mix(P[1-old],B,ease((dt-.45)/1.25)),6,'#ffda78')}
