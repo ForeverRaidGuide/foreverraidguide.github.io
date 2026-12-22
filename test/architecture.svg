@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-labelledby="title">
+<title id="title">Forever Raid Guide før og etter oppryddingen</title>
+<rect width="960" height="580" fill="#141922"/>
+<g font-family="system-ui,sans-serif" fill="#f0f4fa">
+<text x="40" y="46" fill="#8ce5c6" font-weight="bold" letter-spacing="2">FOREVER RAID GUIDE    /    0.13.0 DEV</text>
+<text x="40" y="98" font-size="34" font-weight="bold">Slik er koden organisert</text>
+<g fill="#212a37" stroke="#455265"><rect x="40" y="134" width="323" height="320" rx="16"/><rect x="405" y="134" width="515" height="320" rx="16"/></g>
+<path d="M372 292h23l-8 -8m8 8-8 8" fill="none" stroke="#ffda96" stroke-width="3"/>
+<g fill="#ffda96" font-size="21" font-weight="bold"><text x="64" y="175">Før · 0.12.130</text><text x="430" y="175">Etter · 0.13.0 DEV</text></g>
+<g font-family="monospace" font-size="18" fill="#8ce5c6">
+<text x="64" y="222">index.html</text>
+<text x="430" y="222">index.html</text><text x="430" y="260">guide.css</text><text x="430" y="298">app.js</text><text x="430" y="336">player.js</text><text x="430" y="374">drawing.js</text><text x="430" y="412">feedback.js</text><text x="430" y="440">bosses/</text>
+</g>
+<g font-size="17">
+<text x="64" y="261">Utseende og menyer</text><text x="64" y="298">Tre separate avspillere</text><text x="64" y="335">Alle ti kamper og tekster</text><text x="64" y="372">Tegning og tilbakemeldinger</text><text x="64" y="418" fill="#adbccf">Alt samlet i én fil</text>
+<text x="598" y="222">Sidestruktur og raidkort</text><text x="598" y="260">Utseende og mobilvisning</text><text x="598" y="298">Raidvalg og størrelse</text><text x="598" y="336">Én felles avspiller</text><text x="598" y="374">Felles tegneverktøy</text><text x="598" y="412">Tilbakemelding med riktig raid</text><text x="598" y="440">Én fil per kamp med tekst og animasjon</text>
+</g>
+<text x="40" y="504" font-size="21" font-weight="bold" fill="#8ce5c6">10 kamper   ·   124 steg   ·   5 084 sammenligninger</text>
+<text x="40" y="543" font-size="17">Samme stegtekst og tegnekommandoer på alle kontrollerte tidspunkter.</text>
+</g></svg>
