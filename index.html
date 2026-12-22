@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><!-- ALPHA 0.12.108 --><style>
+</style><!-- ALPHA 0.12.123 --><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -28,14 +28,14 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
 @media(min-width:800px){#arena,#oa{width:min(100%,var(--raid-animation-width,720px))}}
 @media(max-width:799px){.raid-animation-size{display:none}}
 </style><style>
-/* ALPHA 0.12.10 DEV: center animation and its controls as one desktop column */
+
 @media(min-width:800px){
  #arena,#oa{width:min(100%,var(--raid-animation-width,800px))}
  .raid-animation-size,#seek,#oseek,#barrow>div:has(>button),#onyxia>div:has(>button),#barrow>p,#onyxia>p{width:min(100%,var(--raid-animation-width,800px));margin-left:auto;margin-right:auto}
  .raid-animation-size input[type=range]{flex:1;width:auto;max-width:none;min-width:100px}
 }
 </style><style>
-/* ALPHA 0.12.11 DEV — desktop-only unified guide column */
+
 @media (min-width:800px){
  #barrow,#onyxia{--guide-width:min(100%,var(--raid-animation-width,800px))}
  #barrow>section,#onyxia>section,
@@ -59,7 +59,7 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
  #barrow>#seek+div+p+small,#onyxia>#oseek+div+p+small{line-height:1.5}
 }
 </style><style>
-/* ALPHA 0.12.12 DEV — desktop navigation aligned near the guide */
+
 @media(min-width:800px){
  #back-raids{display:block;margin-left:max(16px,calc((100% - var(--raid-animation-width,800px))/2 - 130px));margin-right:0}
  #barrow>div:first-child,#barrow>#boss,#onyxia>h2,#onyxia>h2+small{
@@ -76,7 +76,7 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
 #mechanic-explainer .stack-table th,#mechanic-explainer .stack-table td{padding:6px 9px;border-bottom:1px solid #394756;text-align:left}
 #mechanic-explainer .stack-table th{color:#f1ce8a}
 </style><style>
-/* ALPHA 0.12.16 DEV — align home page intro with centered raid cards on desktop */
+
 @media(min-width:800px){
  #raid-home>h2,#raid-home>p{box-sizing:border-box;width:min(100%,680px);margin-left:auto;margin-right:auto}
 }
@@ -211,298 +211,595 @@ data[3][3].forEach(s=>{if(s[3]==='cleanse'){s[0]='Clear Power Overwhelming';s[1]
 function safePoint(q,h,used=[],B=null){let best=null,score=Infinity;for(let x=55;x<=745;x+=10)for(let y=45;y<=435;y+=10){if(Math.hypot((x-400)/340,(y-240)/195)>1||h.some(v=>Math.hypot(x-v[0],y-v[1])<(v[2]||48)+20)||used.some(v=>Math.hypot(x-v[0],y-v[1])<35)||(B&&Math.hypot(x-B[0],y-B[1])<174))continue;let d=Math.hypot(x-q[0],y-q[1]);if(d<score){score=d;best=[x,y,q[2]]}}return best||q.slice()}
 function fixTarget(i){let n=data[2][3].slice(0,i+1).filter(s=>s[3]==='kite').length;return [7,5,9][Math.max(0,n-1)%3]}
 let b=0,t=0,playing=false,last=0,frames=[];const colors=['#398ce8','#ed6248','#ba65df','#60b950'],icons=['T','M','R','H'];
-function circle(x,y,r,c,s){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();if(s){g.strokeStyle=s;g.lineWidth=2;g.stroke()}}function label(s,x,y,n=16,c='#fff'){g.fillStyle=c;g.font='bold '+n+'px system-ui';g.textAlign='center';g.fillText(s,x,y)}function oval(x,y,a,b,c){g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fillStyle=c;g.fill()}function arrow(x,y,X,Y){let a=Math.atan2(Y-y,X-x);g.strokeStyle='#fff9';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.lineTo(X-10*Math.cos(a-.5),Y-10*Math.sin(a-.5));g.moveTo(X,Y);g.lineTo(X-10*Math.cos(a+.5),Y-10*Math.sin(a+.5));g.stroke()}
-function copy(p){return p.map(a=>a.slice())}function bound(a){let r=Math.hypot((a[0]-400)/340,(a[1]-240)/195);if(r>1){a[0]=400+(a[0]-400)/r;a[1]=240+(a[1]-240)/r}}
 const mix=(a,z,m)=>a.map((v,i)=>v+(z[i]-v)*m), ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-function formation(B,angle){if(b===0){let n=[Math.cos(angle),Math.sin(angle)],v=[-n[1],n[0]],at=(d,l,k)=>[B[0]+n[0]*d+v[0]*l,B[1]+n[1]*d+v[1]*l,k];return [at(65,0,0),at(15,75,0),at(-65,-75,1),at(-75,0,1),at(-65,75,1),at(-140,-155,2),at(-140,155,2),at(-215,0,2),at(-145,-45,3),at(-145,45,3)].map(q=>{bound(q);return q})}if(b===4){let n=[Math.cos(angle),Math.sin(angle)],v=[-n[1],n[0]],at=(d,l,k)=>[B[0]+n[0]*d+v[0]*l,B[1]+n[1]*d+v[1]*l,k];return [at(54,0,0),at(-65,0,0),at(-65,46,1),at(-35,79,1),at(5,88,1),at(-125,25,2),at(-143,78,2),at(-165,123,2),at(-185,5,3),at(-198,57,3)].map(q=>{bound(q);return q})}if(b===3)return [[400,185,0],[325,125,1],[475,125,1],[320,175,1],[480,175,0],[205,375,2],[595,375,2],[400,405,2],[300,375,3],[500,375,3]];if(b===1)return [[400,110,0],[320,210,1],[480,210,1],[350,280,1],[450,280,1],[175,240,2],[625,240,2],[200,350,2],[355,350,3],[445,350,3]];let n=[Math.cos(angle),Math.sin(angle)],s=[-n[1],n[0]],at=(d,l,k)=>[B[0]+n[0]*d+s[0]*l,B[1]+n[1]*d+s[1]*l,k];return [at(65,0,0),at(15,75,data[b][2]===2?0:1),at(-65,-55,1),at(-75,0,1),at(-65,55,1),at(-135,-125,2),at(-145,110,2),at(-175,-35,2),at(-150,-45,3),at(-150,45,3)].map(a=>{bound(a);return a})}
-function spread(p,gap){for(let n=0;n<65;n++)for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){let x=p[j][0]-p[i][0],y=p[j][1]-p[i][1],d=Math.hypot(x,y)||1;if(d<gap){let f=(gap-d)/2;if(p[i][2]===0&&p[j][2]!==0)f*=2;else {p[i][0]-=x/d*f;p[i][1]-=y/d*f}p[j][0]+=x/d*f;p[j][1]+=y/d*f;bound(p[i]);bound(p[j])}}return p}
-function escapeSmash(a,B){let used=[];return a.map(q=>{let best=null,score=Infinity;for(let x=65;x<=735;x+=5)for(let y=50;y<=430;y+=5){if((q[2]===0&&x<Math.min(B[0]+175,535))||Math.hypot((x-400)/340,(y-240)/195)>1||Math.hypot(x-B[0],y-B[1])<174||used.some(v=>Math.hypot(x-v[0],y-v[1])<39))continue;let d=Math.hypot(x-q[0],y-q[1]);if(d<score){score=d;best=[x,y,q[2]]}}if(!best){for(let x=65;x<=735;x+=5)for(let y=50;y<=430;y+=5){if(Math.hypot((x-400)/340,(y-240)/195)>1||Math.hypot(x-B[0],y-B[1])<174||used.some(v=>Math.hypot(x-v[0],y-v[1])<30))continue;let d=Math.hypot(x-q[0],y-q[1]);if(d<score){score=d;best=[x,y,q[2]]}}}if(!best)throw Error('No safe position');used.push(best);return best})}
-function build(){if(b===5||b===6||b===7){frames=data[b][3].map((x,i)=>({k:x[3],i}));return}let B=b===0||b===4?[400,110]:b===3?[400,115]:[400,210],angle=-Math.PI/2,p=formation(B,angle),haz=[],tank=0;frames=data[b][3].map(s=>{let a=copy(p),z=copy(p),old=B.slice(),ang=angle,k=s[3],h=haz.map(x=>x.slice()),mid=null;if(k==='spread'&&b!==1)spread(z,b===3?88:76);if(k==='ice'){let q=z[5];q[0]+=q[0]<400?85:-85;q[1]+=40;bound(q);}if(k==='pull'){mid=a.map(q=>[B[0]+(q[0]-B[0])*.30,B[1]+(q[1]-B[1])*.30,q[2]]);z=escapeSmash(a,B)}if(k==='out'){z=copy(a);haz.push([...B,150])}if(k==='relocate'){B=old[0]>500?[400,370]:[650,195];angle=old[0]>500?Math.PI/2:-.35;z=formation(B,angle);z= z.map(q=>{if(Math.hypot(q[0]-old[0],q[1]-old[1])<170){q[1]=Math.max(q[1],300);bound(q)}return q});}if(k==='swap'){let other=1-tank;z[other]=[...a[tank].slice(0,2),0];z[tank]=[...a[other].slice(0,2),0];tank=other}if(k==='amethyst'&&b===4)haz.push([...B,57]);if(k==='rotate'){if(b===4){angle+=0.26;B=[400+290*Math.cos(angle),240+130*Math.sin(angle)];z=formation(B,angle);if(tank===1){let q=z[0];z[0]=z[1];z[1]=q}}else{haz.push(B.slice());angle+=Math.PI/2;B=[400+220*Math.cos(angle),240+125*Math.sin(angle)];z=formation(B,angle)}}if(k==='breaker'){if(b===4){let other=1-tank;let base=formation(B,angle);z=copy(a);z[other]=base[0].slice();z[tank]=base[1].slice();tank=other}else{mid=copy(a);mid[tank][1]-=45;bound(mid[tank]);let other=1-tank;z[other]=[...a[tank].slice(0,2),0];z[tank]=[...a[other].slice(0,2),0];tank=other}}if(b===3){if(k==='welladds'){z=formation(B,angle);z[4]=[400,310,0]}if(k==='wellcleanse'){z[4]=formation(B,angle)[4];z[5]=[260,315,2];z[6]=[540,315,2];z[7]=[400,315,2]}if(k==='welltank'){z=formation(B,angle)}if(k==='wellpower2'){z=formation(B,angle)}if(k==='wellburn'){z=formation(B,angle)}}if(b===3&&k==='tankcleanse'){z=formation(B,angle)}if(b===3&&k==='burn'){z[0]=[400,185,0]}if(k==='cleanse'&&b!==3){z[6]=[590,340,z[6][2]];z[7]=[200,340,z[7][2]];z[8]=[400,385,z[8][2]]}if(k==='kite'){z[7]=[650,290,z[7][2]]} if(k==='bubble'){z=formation(B,angle)}if(k==='totems'||k==='alltotems'||k==='bubble'||k==='adds'||k==='web'||k==='tears'||k==='balance'){let targets=k==='tears'?[[200,340],[400,385],[590,340]]:k==='bubble'?[[a[8][0],a[8][1]]]:k==='web'?[[a[7][0],a[7][1]]]:k==='adds'?[[570,290]]:k==='balance'?[[290,210]]:[[230,125],[570,125]];z.forEach((q,j)=>{if(q[2]!==1)return;let v=targets[0],dx=q[0]-v[0],dy=q[1]-v[1],d=Math.hypot(dx,dy)||1;q[0]=v[0]+dx/d*55;q[1]=v[1]+dy/d*55;bound(q)});if(k==='adds')z[0]=[B[0]+45,B[1]-55,0]}if(k==='bubble'||k==='web'||k==='totems'||k==='alltotems'){z=copy(a);}if(b===0){let used=[];z=z.map(q=>{let v=safePoint(q,haz,used,k==='pull'||k==='out'?old:null);used.push(v);return v})}p=copy(z);return {a,z,mid,k,old,B:B.slice(),ang,angle,h,tank}})}
-function safeRoute(a,z,B,u,radius=168){let hit=false;for(let i=0;i<=20;i++){let q=mix(a,z,i/20);if(Math.hypot(q[0]-B[0],q[1]-B[1])<radius)hit=true}if(!hit)return mix(a,z,u);let via=[Math.max(a[0],z[0],400),Math.max(a[1],z[1],310),a[2]];bound(via);return u<.5?mix(a,via,u*2):mix(via,z,(u-.5)*2)}
 const bitterColdExplanation="<b>What are Bitter Cold stacks?</b><p>Each Rime Slam adds one Bitter Cold stack. Each stack increases damage taken from subsequent Rime Slams by 2%.<table class=\"stack-table\"><thead><tr><th>Stacks</th><th>Extra Rime Slam damage</th></tr></thead><tbody><tr><td>5</td><td>+10%</td></tr><tr><td>10</td><td>+20%</td></tr><tr><td>15</td><td>+30%</td></tr><tr><td>20</td><td>+40%</td></tr><tr><td>25</td><td>+50%</td></tr></tbody></table><p>Stacks persist through the fight, including after a tank swap. Coordinate swaps and defensive cooldowns based on tank survival and healer mana.</p></p>";
-function drawDellynar(){
-const scenes=data[6][3],i=Math.min(scenes.length-1,Math.floor(t/10)),u=t%10,k=scenes[i][3],v=ease(u/9),orb1=k==='dsOrb1',orb2=k==='dsOrb2',orb=orb1||orb2,wall=['dsWallStart','dsWallMove','dsWallWait'].includes(k);
-g.fillStyle='#161922';g.fillRect(0,0,800,480);oval(400,237,355,199,'#403b51');oval(400,237,324,175,'#63586e');
-for(let j=0;j<8;j++){g.strokeStyle='#a89bb344';g.lineWidth=2;g.beginPath();g.arc(400,237,60+j*17,0,Math.PI*2);g.stroke()}
-const base=[[295,210,0],[505,210,0],[312,164,1],[312,248,1],[272,208,1],[488,164,2],[488,248,2],[528,208,2],[258,308,3],[542,308,3]];
-let pp=base.map(x=>x.slice()),boss=[400,237],images=[[225,120],[575,120],[225,365],[575,365]],pools=[];
-if(orb){
-let side=orb1?-1:1,tid=orb1?0:1,other=1-tid,group=orb1?[2,3,4]:[5,6,7];
-let castEnd=3.5,orbStart=3.5,tauntStart=4.2,burstAt=8.4;
-let run=ease(Math.min(1,Math.max(0,(u-0.35)/(castEnd-0.35)))),orbProg=Math.max(0,Math.min(1,(u-orbStart)/(burstAt-orbStart)));
-let tankAtBoss=[400+side*55,237],tankFar=[400+side*255,237];
-pp[tid]=[...mix(tankAtBoss,tankFar,run),0];
-let xs=[400+side*75,400+side*125,400+side*175];
-let lineUp=ease(Math.min(1,Math.max(0,u/2.5)));
-group.forEach((j,n)=>{let p=mix(base[j],[xs[n],237,base[j][2]],lineUp);pp[j]=p});
-if(u<castEnd){arrow(tankAtBoss[0],tankAtBoss[1]-14,400,237);label('T'+(tid+1)+' HAS AGGRO',tankAtBoss[0],tankAtBoss[1]-30,11,'#aee2ff')}
-if(u<castEnd){
-let barX=328,barY=171,progress=u/castEnd;
-g.fillStyle='#1d1729';g.fillRect(barX-2,barY-2,148,19);
-g.fillStyle='#9f71dc';g.fillRect(barX,barY,144*progress,15);
-g.strokeStyle='#e6c8ff';g.lineWidth=1.5;g.strokeRect(barX,barY,144,15);
-label('ARCANE ORB — CASTING',400,barY-10,12,'#ffe3b1');
-label('T'+(tid+1)+' RUN THROUGH SOAK GROUP',400,100,14,'#ffe3b1');
-}else{
-let x=400+side*255*orbProg;
-if(u<burstAt){circle(x,237,17,'#d6b3ff99','#f8e7ff');label('ORB',x,205,12,'#fff');arrow(400,237,pp[tid][0],237)}
-for(let n=0;n<3;n++)if(orbProg>(75+n*50)/255){circle(xs[n],237,18,'#ae79f655','#f2d4ff');label('V',xs[n],268,11,'#ffe3aa')}
-label('ORB LOCKED ON T'+(tid+1),400,91,13,'#ffe3ad');
-let approach=ease(Math.max(0,Math.min(1,(u-orbStart)/1.3))),original=base[other];
-pp[other]=[original[0]+(400-original[0])*0.53*approach,original[1]+(237-original[1])*0.53*approach,0];
-if(u>=tauntStart){
-let q=pp[other];circle(q[0],q[1],19,'#4ba4ff55','#a8ddff');
-arrow(q[0],q[1]-12,400+(orb1?20:-20),226);
-label('T'+(other+1)+' TAUNT',q[0],q[1]-34,12,'#aee2ff');
-}else label('T'+(other+1)+' MOVES IN',400,111,12,'#aee2ff');
-if(u>=burstAt){let pulse=Math.max(0,1-(u-burstAt)/1.5);g.fillStyle='rgba(207,172,255,'+(0.18*pulse)+')';g.fillRect(0,0,800,480);label('RAID-WIDE BURST — ALL 10 HIT',400,70,14,'#ffe2ae');for(let q of pp)circle(q[0],q[1],14+13*pulse,'rgba(255,155,160,'+(0.13+0.32*pulse)+')','#ffb1ba')}
+const gemGuide=(()=>{
+const c=$('arena').getContext('2d'),tags=['T1','T2','M1','M2','M3','R1','R2','R3','H1','H2'];
+const tips=[
+['Clear the room and assign tanks','Two tanks, two healers and six DPS. T1 faces the boss into the wall. T2 waits behind Amethrax on the movement side.','Move clockwise after each large crystal appears. Confirm aggro after every taunt and agree on backup coverage if one fails.'],
+['Geode Pulse · 1 of 2','The first pulse hits everyone with Arcane damage, followed by five seconds of additional damage.','Heal through the ticks. Moving farther away will not avoid the pulse.'],
+['Geode Pulse · 2 of 2','A second wave hits the entire raid before the first large crystal forms.','Top up the raid. Wait for the crystal to appear before moving the boss.'],
+['Amethyst Attunement · move right','Small crystals pull inward. A permanent Unstable Amethyst forms under Amethrax.','T1 leads along the wall just far enough to clear the red zone. Next, T1 takes hits 1 and 3, T2 takes hit 2. Taunt after each hit.'],
+['Crystal Breaker · T1 → T2 → T1','Each frontal strike knocks the tank back and resets their threat. Jagged Wounds increases Crystal Breaker damage by 50% per stack.','T2 taunts after hit 1, T1 after hit 2 and T2 after hit 3. T1 uses a defensive for the third hit. Check aggro every time.'],
+['Amethyst Expulsion · move again','Small crystals scatter and another permanent crystal forms under the boss.','T2 moves Amethrax along the wall. Stay behind the boss and clear the crystal before resuming attacks.'],
+['Geode Pulse · 1 of 2','The cycle repeats. Both red zones remain dangerous.','Heal through the initial hit and the following five seconds. Leave the next section of wall free.'],
+['Geode Pulse · 2 of 2','The second pulse hits everyone. T2 still has aggro.','Heal up before Attunement. Keep the next tank close and the raid behind Amethrax.'],
+['Amethyst Attunement · third crystal','Wait for the new crystal, then follow T2 clockwise around the room.','T2 will take the first and third hits this time. T1 prepares to taunt after the first hit.'],
+['Crystal Breaker · T2 → T1 → T2','The same three strikes repeat with the tank roles reversed. Only the active tank stands in front.','T1 taunts after hit 1, T2 after hit 2 and T1 after hit 3. T2 uses a defensive for hit 3.'],
+['Amethyst Expulsion · fourth crystal','Another crystal stays on the floor as the smaller shards move outward.','T1 moves the boss to the next clear spot. Save space for further cycles.'],
+['Finish the encounter','Repeat two pulses, Attunement, three Breakers and Expulsion until Amethrax falls.','Keep moving after each crystal and confirm every taunt, even at low boss health.']
+];
+const floor=document.createElement('canvas');floor.width=800;floor.height=480;
+const g=floor.getContext('2d'),bg=g.createRadialGradient(395,195,12,400,210,455);bg.addColorStop(0,'#4a3b59');bg.addColorStop(1,'#161829');g.fillStyle=bg;g.fillRect(0,0,800,480);
+for(let n=0;n<8;n++)for(let j=-1;j<10;j++){g.strokeStyle='#ba9ec51f';g.strokeRect(j*88+(n%2)*44,57+n*56,88,56)}
+for(let n=0;n<20;n++){g.fillStyle=n%2?'#554668':'#483c5b';g.fillRect(n*40,43,39,15)}
+function gem([x,y],r){for(let j of [-1,1]){c.fillStyle=j<0?'#d0a4ff':'#9450da';c.beginPath();c.moveTo(x,y-r);c.lineTo(x+j*r*.58,y);c.lineTo(x,y+r);c.closePath();c.fill()}}
+function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
+function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
+const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),drops=[33,53,83,103],hits=[41,44,47,91,94,97];
+let last=-1;
+function paint(i,u){
+{last=i;[$('name').textContent,$('what').textContent,$('tip').textContent]=tips[i]}
+let t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),x=154+114*drops.reduce((v,a)=>v+E(a+.6,a+5),0),B=[x,148],hp=100-84*E(0,110)-16*E(110,119),active=hits.filter(a=>t>=a+.45).length%2;
+let P=[[x,88],[x+56,182],[x-27,205],[x+17,213],[x+61,224],[x-98,316],[x+52,389],[x+150,296],[x-29,311],[x+80,309]];
+let impact=hits.findIndex(a=>t>=a&&t<a+2.85),dt=t-hits[impact],strike=impact%3+1;
+if(active) [P[0],P[1]]=[P[1],P[0]];
+if(impact>=0){
+ let old=impact%2,r=ease((dt-.15)/2.35),q=ease((dt-.12)/1.35);
+ P[old]=[x+56*r+85*Math.sin(Math.PI*r),88+94*r-13*Math.sin(Math.PI*Math.min(1,dt/.64))];
+ P[1-old]=[x+56*(1-q)+19*Math.sin(Math.PI*q),182-94*q];
 }
-}
-if(k==='dsSwap'){
-let settle=ease(Math.min(1,u/6)),from=base.map(q=>q.slice());
-from[0]=[145,237,0];from[1]=[449,224,0];
-[2,3,4].forEach((j,n)=>{from[j]=[325-n*50,237,1]});
-pp=pp.map((q,j)=>{let destination=j===1?[449,237,0]:q,p=mix(from[j],destination,settle);return[p[0],p[1],q[2]]});
-[0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],19,'#b674f366','#e8c8ff'));
-label(u<6?'RETURN TO FORMATION — T2 HOLDS BOSS':'30s ARCANE VULNERABILITY — DO NOT RE-SOAK',400,82,13,'#ffe1b1');
-if(u>=6)arrow(pp[1][0],pp[1][1]-12,420,225)
-}
-if(k==='dsImages'){
-// Four illustrative targets; image spawn positions are deterministic for a repeatable tutorial.
-const chosen=[2,5,8,9],landing=chosen.map(j=>[base[j][0],base[j][1]]);
-const shrink=ease(Math.min(1,u/1.25)),grow=ease(Math.max(0,Math.min(1,(u-1.25)/1.25)));
-const arrived=u>=1.25;
-images=arrived?landing:[[225,120],[575,120],[225,365],[575,365]];
-const spread=ease(Math.max(0,Math.min(1,(u-2.5)/2.8)));
-pp=pp.map((q,j)=>{
- let p=q.slice();if(j===1)p=[449,237,0];
- const hit=chosen.indexOf(j);
- if(hit>=0){const offset=[[-48,-35],[48,-35],[-48,35],[48,35]][hit];p=[q[0]+offset[0]*spread,q[1]+offset[1]*spread,q[2]]}
- // Tank 1 also clears the nearby Arcane Image's 8-yard danger zone.
- if(j===0)p=[q[0]-65*spread,q[1]+30*spread,q[2]];
- return p
+c.drawImage(floor,0,0);
+bar([400,10],hp/100,204);label([400,29],'Amethrax · '+Math.ceil(hp)+'%','#e4c8ff',16);
+drops.forEach((a,j)=>{
+ let center=[154+j*114,148],v=E(a-3,a+.3),radius=j%2?26+v*210:236-v*215;
+ if(t>=a-3&&t<a+.6)for(let n=0;n<6;n++){let angle=.18+n*.55;gem([center[0]+radius*Math.cos(angle),148+radius*Math.sin(angle)],10)}
+ if(t>=a){dot(center,38,'#ef49584a','#ff808c');gem(center,26)}
 });
-boss=[400,237];
-const radius=arrived?14*grow:14*(1-shrink);
-if(arrived&&grow>0)landing.forEach(q=>circle(q[0],q[1],44*grow,'#c38aff30','#e5c4ff'));
-if(u<2.5)label(u<1.25?'ARCANE IMAGES — VANISH':'ARCANE IMAGES — TELEPORT TO PLAYERS',400,76,14,'#ffe2ae');
-else label('ARCANE CASCADE — MOVE 8+ YD AWAY',400,76,15,'#ffe2ae');
-[0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],17,'#b674f322','#e8c8ff'));
-if(radius>0.01)images.forEach(q=>{circle(q[0],q[1],radius,'#7e69d1','#d4b9ff');if(radius>6)label('I',q[0],q[1]+4,Math.max(7,11*radius/14),'#fff')});
+let pulse=[13,23,63,73].find(a=>t>=a-3&&t<a+7),loss=0,msg='';
+if(pulse){let r=E(pulse,pulse+2);if(r>0&&r<1)dot(B,690*r,'#c48bff33','#e3baff',3);loss=.32*(E(pulse,pulse+.3)-E(pulse+1,pulse+6.8))+.07*Math.max(0,Math.sin((t-pulse)*6.28))*(t>=pulse&&t<pulse+5);msg=t<pulse?'Casting Geode Pulse':t<pulse+5?'Arcane damage · heal through the ticks':'Recover before the next cast'}
+let next=hits.findIndex(a=>t>=a-.8&&t<a+.17);
+if(next>=0){c.beginPath();c.moveTo(...B);c.arc(...B,88,-2.03,-1.11);c.closePath();c.fillStyle='#ff745396';c.fill();if(next%3===2)dot(P[next%2],22,'#8fe9ff55','#9feeff',3)}
+if(hp){dot(B,28,'#59406e','#deacff',3);label(B,'A','#fff',22);dot([x,123],5,'#ffe39f');dot(P[active],19,'transparent','#ffdf88');
+for(let j=5;j<8;j++){let f=(t*.96+j/3)%1;dot(mix(P[j],B,f*.84+.08),4,'#c28aff','#f1ddff')}}
+if(impact>=0){let old=impact%2;msg='Hit '+strike+'/3 · T'+(old+1)+(dt<.45?' knocked back':' → T'+(2-old)+' taunts');if(dt>.45&&dt<1.7)dot(mix(P[1-old],B,ease((dt-.45)/1.25)),6,'#ffda78')}
+if(next>=0)msg='Crystal Breaker '+(1+next%3)+'/3'+(next%3===2?' · Defensive now':'');
+if(drops.some(a=>t>=a&&t<a+5))msg='T'+(active+1)+' · Move right →';
+P.forEach((p,j)=>{let dmg=loss+(impact>=0&&impact%2===j?.57*(1-ease((dt-.3)/2)):0);dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#121622');label(p,tags[j],'#121622',13);if(dmg>.01)bar([p[0],p[1]-23],1-dmg)});
+if(hp)label([115,27],'Aggro · T'+(active+1),'#ffdf88');
+if(!hp)msg='Amethrax defeated';
+label([400,449],msg,'#ffe5b5',17)
 }
-if(k==='dsRune'){
-// Images first shrink away from players, then grow back at their original spots.
-// Only after the danger circles vanish do players return to formation.
-const chosen=[2,5,8,9],offsets=[[-48,-35],[48,-35],[-48,35],[48,35]];
-const from=base.map((q,j)=>{let p=q.slice();if(j===1)p=[449,237,0];let hit=chosen.indexOf(j);if(hit>=0)p=[q[0]+offsets[hit][0],q[1]+offsets[hit][1],q[2]];if(j===0)p=[q[0]-65,q[1]+30,q[2]];return p});
-const back=ease(Math.max(0,Math.min(1,(u-1.2)/3.1)));
-pp=pp.map((q,j)=>mix(from[j],q,back));pp[1]=[449,237,0];
-const origin=[[225,120],[575,120],[225,365],[575,365]];
-const landing=chosen.map(j=>[base[j][0],base[j][1]]);
-const vanish=1-ease(Math.min(1,u/1.15)),reappear=ease(Math.max(0,Math.min(1,(u-1.15)/1.05)));
-images=u<1.15?landing:origin;
-const imageScale=u<1.15?vanish:reappear;
-if(u<1.15)landing.forEach(q=>circle(q[0],q[1],44*vanish,'rgba(195,138,255,'+(0.3*vanish)+')','#e5c4ff'));
-if(imageScale>0.01)images.forEach(q=>{circle(q[0],q[1],14*imageScale,'#7e69d1','#d4b9ff');if(imageScale>0.45)label('I',q[0],q[1]+4,11*imageScale,'#fff')});
-[0,2,3,4].forEach(j=>circle(pp[j][0],pp[j][1],17,'#b674f322','#e8c8ff'));
-const runeTime=u-4.4,q=pp[6];
-let pulse=runeTime<0?0:runeTime<0.75?ease(runeTime/0.75):runeTime<1.5?1:Math.max(0,1-(runeTime-1.5)/1.1);
-if(pulse>0)circle(q[0],q[1],32*pulse,'rgba(231,184,91,'+(0.12+0.22*pulse)+')','#ffdd86');
-label(u<1.15?'ARCANE IMAGES — VANISH':u<2.2?'ARCANE IMAGES — TELEPORT BACK':u<4.4?'RETURN TO FORMATION':runeTime<1.5?'RUNIC TEMPEST — 5 YD':'RUNIC TEMPEST — HOLD POSITION',400,79,15,'#ffe2ae');
+return {paint,tips}
+})();
+
+const wellGuide=(()=>{
+const c=$('arena').getContext('2d'),B=[400,125],home=[[400,194],[328,110],[472,110],[338,166],[462,166],[221,370],[579,370],[400,413],[316,369],[484,369]],tags=['MT','M1','M2','M3','OT','R1','R2','R3','H1','H2'],marks=[[260,280],[400,280],[540,280]],inks=['#ffce62','#ff8680','#69caff'];
+const tips=[
+['The Well stays in place. MT holds the edge, melee and OT take the sides, and healers cover the centre.','Assign OT to the Tears. The diamond, triangle and square mark three separate kill spots.'],
+['An empty melee area triggers repeated raid damage from Violent Swell.','Keep at least one player inside the dashed line, even when MT leaves to clear stacks.'],
+['Three players gain Power Overwhelming. Spells cost no resources and each stack grants 3% haste. Frost damage rises with stacks.','Blue rings show the 8-yard danger zone. Stay put if clear. Only the carrier benefits, but nearby allies take damage too.'],
+['Hydraulic Press hits MT hard. The blue rings stay on the same three players.','Prepare a defensive before the hit. Heal MT promptly while watching the carriers.'],
+['Merciless Flood deals Frost damage to the whole raid. Players with high stacks are especially vulnerable.','Top everyone up before the cast. Coordinate healing cooldowns and call an early cleanse if needed.'],
+['Three Corrupted Tears appear. OT picks them up while MT holds the Well.','Give OT time to establish threat. Keep damage on the Well until the first Tear is in position.'],
+['Each dead Tear leaves a green pool. Stacked pools can be wasted by a single player.','Follow OT from square to triangle to diamond. Kill one Tear per marker and leave the pools for carriers.'],
+['Each pool clears one carrier and disappears on contact. The number above a blue ring shows current stacks.','Healers call the order. Clear sooner if damage becomes unsafe. The counts here are examples.'],
+['As soon as your blue ring disappears, return to your spot. OT is back beside the Well.','Keep the melee area occupied. Watch for the next set of carriers.'],
+['This time H1, MT and H2 get Power Overwhelming. The targets can change each cycle.','Stay 8 yards from other players. If MT needs a pool, melee must stay in range.'],
+['OT repeats the pickup and leads the Tears to separate markers. This second wave is shown faster.','Focus the marked Tear. Keep the route to the middle pool clear for MT.'],
+['MT takes the centre pool while melee stay inside the dashed line. H1 and H2 use their own sides.','Use damage cooldowns below 20%. Keep healing through Flood and clear dangerous stacks.'],
+['Berserk is expected around five minutes. This example shows a kill before the deadline.','Maintain spacing and cover the tank. Keep handling Tears if another wave arrives.'],
+['The Well is defeated. The raid kept melee covered and preserved a separate pool for every carrier.','MT holds the Well. OT positions Tears. DPS split the kills. Healers call the cleanses.']
+];
+const floor=document.createElement('canvas');floor.width=800;floor.height=480;
+const g=floor.getContext('2d'),bg=g.createRadialGradient(400,150,12,400,200,465);bg.addColorStop(0,'#285260');bg.addColorStop(.6,'#203944');bg.addColorStop(1,'#101d2a');g.fillStyle=bg;g.fillRect(0,0,800,480);
+for(let j=0;j<8;j++)for(let n=-1;n<7;n++){let x=n*139+j%2*69,y=j*62;g.strokeStyle='#728e9029';g.strokeRect(x,y,138,61)}
+for(let side of [-1,1])for(let n=0;n<24;n++){let x=400+side*(350+26*Math.sin(n*.46)),y=n*22;g.fillStyle=['#0f2430','#142837','#29454e'][n%3];g.beginPath();g.ellipse(x,y,43,26,n,0,7);g.fill()}
+function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
+function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
+const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));
+let last=-1;
+return function(i,u){
+{last=i;$('name').textContent=data[3][3][i][0];$('what').textContent=tips[i][0];$('tip').textContent=tips[i][1]}
+const t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),second=t>=90,v=second?(t-100)*2:t-50,V=(a,b)=>ease((v-a)/(b-a)),hp=100-80*E(0,110)-20*E(110,130),P=home.map(q=>q.slice()),carriers=second?[8,0,9]:[5,7,6],calls=second?[115,112.6,117.5]:[72,75,78],killed=[18,15,12],stacks={};
+let ot=mix(home[4],[539,236],V(0,4));ot=mix(ot,[400,236],V(12,13.8));ot=mix(ot,[260,236],V(15,16.8));ot=mix(ot,[470,234],V(18,21));ot=mix(ot,home[4],V(21,22.5));P[4]=ot;
+c.drawImage(floor,0,0);bar([400,13],hp/100,196);label([400,31],'Well of Sorrow · '+Math.ceil(hp)+'%','#cbf7ff',15);
+c.setLineDash([7,6]);dot(B,87,'#a3e7ff08',i===1||i===11?'#ffe29a':'#f3dd9caa');c.setLineDash([]);
+dot(B,46,'#132637','#979781',5);dot(B,39,'#186774','#4f939a');
+for(let n=0;n<3;n++)dot(B,8+(t*9+n*10)%30,'transparent','#a5eff955');
+label(B,hp?'W':'✓','#f2ffff',22);
+if(i===1||i===11)label([167,93],'Keep 1 in melee','#ffe29a',15);
+let aim=B;
+marks.forEach(([x,y],j)=>{
+let q=marks[j],id=carriers[j],at=calls[j],start=second?90:20,move=E(at-1.8,at+.7)-E(at+.8,at+3.1);
+P[id]=mix(home[id],q,move);
+let used=Math.hypot(P[id][0]-x,P[id][1]-y)<=26&&t>=at-1.8||t>=at+.7;
+if(t>=start&&!used)stacks[id]=1+Math.floor((t-start)/(second?1.4:3));
+let pool=v>=killed[j]&&!used;
+if(pool)dot(q,26,'#42e78088','#8effad',3);
+label([x,y],['◆','▲','■'][j],inks[j],22);
+if(v>=0&&v<killed[j]){
+ let delay=(2-j)*.8,add=mix([[95,202],[601,75],[703,212]][j],[ot[0]+(j-1)*32,ot[1]+23],V(delay,6+delay));
+ let hit=killed[j]-1.4;
+ add=mix(add,q,V(hit-1.3,hit));
+ if(v>=hit)aim=add;
+ dot(add,14,'#863c58','#ffadba');label(add,'T','#fff',12);bar([add[0],add[1]-23],1-V(hit,killed[j]))
 }
-if(wall){let x=k==='dsWallStart'?140:k==='dsWallMove'?140+470*ease(u/8):610;boss=[x,237];images=[[x,90],[x,160],[x,314],[x,384]];pp=pp.map((q,j)=>{const safe=[[660,220],[660,254],[679,174],[691,193],[704,225],[679,288],[691,270],[704,249],[697,207],[697,267]];let destination=[...safe[j],q[2]];return k==='dsWallStart'?mix(q,destination,ease(Math.min(1,u/7))):destination});if(k!=='dsWallStart'){for(let z=140;z<x;z+=75){pools.push(z);for(let y of [90,160,237,314,384])circle(z,y,29,'#b765e344','#c991ff')}}if(k==='dsWallMove')for(let y of [90,160,237,314,384])circle(x,y,42,'#e5b5f444','#f8d6ff');label(k==='dsWallStart'?'TELEPORT — RUN TO FAR WALL':k==='dsWallMove'?'SWEEPING WALL — KEEP AHEAD':'WAIT UNTIL MANA POOLS FADE',400,35,14,'#ffe2ae')}
-if(k==='dsReset'){
-const safe=[[660,220],[660,254],[679,174],[691,193],[704,225],[679,288],[691,270],[704,249],[697,207],[697,267]];
-const move=(a,b,start,duration)=>mix(a,b,ease(Math.max(0,Math.min(1,(u-start)/duration))));
-const progress=Math.max(0,Math.min(1,(u-3.5)/5.5));
-boss=move([610,237],[400,237],3.5,5.5);
-images=[[225,120],[575,120],[225,365],[575,365]];
-pp=pp.map((q,j)=>{
-const origin=[...safe[j],q[2]];
-if(j===0){
-if(u<2.5)return origin;
-if(u<4.5)return move(origin,[565,211,0],2.5,2);
-return [boss[0]-53,211,0];
-}
-if(j===1)return move(origin,[boss[0]+53,211,0],4.1,4.7);
-return move(origin,q,4.1,5.4);
 });
-if(u<2)label('MANA POOLS FADE — WAIT',400,80,15,'#ffe2ae');
-else if(u<4.5)label('T1 MOVES IN TO PICK UP BOSS',400,80,15,'#ffe2ae');
-else if(u<9)label('T1 LEADS BOSS BACK — RAID FOLLOWS',400,80,15,'#ffe2ae');
-else label('REFORM BOTH ORB GROUPS',400,80,15,'#ffe2ae');
-if(u>=4.5&&u<9)arrow(boss[0]-20,237,boss[0]-65,237);
-}
-if(k==='dsStop'||k==='dsPortal'){let hp=k==='dsPortal'?Math.max(.09,.11-.03*v):.12;g.fillStyle='#30263c';g.fillRect(317,36,166,12);g.fillStyle='#f28aa8';g.fillRect(317,36,166*hp,12);label(k==='dsStop'?'TIME STOP — RAID STUNNED':'OPEN PORTAL — ENCOUNTER COMPLETE',400,79,15,'#ffe2ae');if(k==='dsStop'){pp.forEach(q=>circle(q[0],q[1],17,'#a9d9ff44','#c9ecff'))}else{circle(400,237,50+v*8,'#7c4cbd88','#e4baff');label('PORTAL',400,296,14,'#fff');if(u>6)boss=[400,237]}}
-if(k!=='dsImages'&&k!=='dsRune'){for(let q of images){circle(q[0],q[1],14,'#7e69d1','#d4b9ff');label('I',q[0],q[1]+4,11,'#fff')}}
-if(!(k==='dsPortal'&&u>6)){circle(boss[0],boss[1],23,'#a65baf','#f5c4fc');label("DEL'LYNAR",boss[0],boss[1]-32,12,'#fff')}
-// Guard against invalid animation coordinates so one bad sprite never blanks the raid.
-try{pp=pp.map((q,j)=>[Number.isFinite(q&&q[0])?q[0]:base[j][0],Number.isFinite(q&&q[1])?q[1]:base[j][1],Number.isInteger(q&&q[2])&&q[2]>=0&&q[2]<=3?q[2]:base[j][2]])}catch(err){pp=base.map(q=>q.slice());console.error('Dellynar player positions:',err)}
-if(orb&&u>=8.4){let loss=ease((u-8.4)/0.65);for(let q of pp){let x=q[0]-19,y=q[1]-27;g.fillStyle='#1b1e24';g.fillRect(x-1,y-1,40,7);g.fillStyle='#51c979';g.fillRect(x,y,38*(1-0.3*loss),5);g.fillStyle='#a23d48';g.fillRect(x+38*(1-0.3*loss),y,38*0.3*loss,5)}label('HEALTH BARS — ILLUSTRATIVE DAMAGE',400,117,11,'#d9f5df')}
-for(let j=0;j<10;j++){let q=pp[j]||base[j],x=Number.isFinite(q[0])?q[0]:base[j][0],y=Number.isFinite(q[1])?q[1]:base[j][1],role=base[j][2];circle(x,y,11,['#398ce8','#ed6248','#ba65df','#60b950'][role],'#171a20');label(['T','M','R','H'][role],x,y+4,10,'#fff')}
-if(k==='dsStart'){label('I = ARCANE IMAGE (IMMUNE)',400,407,13,'#e4caff');label('MELEE-SIDE SOAK GROUP',265,112,13,'#ffe0b3');label('RANGED-SIDE SOAK GROUP',535,112,13,'#ffe0b3')}
-label('ILLUSTRATIVE — NOT EXACT TIMINGS OR DISTANCES',400,462,12,'#dfcce6');
-$('step').textContent='Step '+(i+1)+'/'+scenes.length;$('name').textContent=scenes[i][0];$('what').textContent=scenes[i][1];$('tip').textContent=scenes[i][2];$('mechanic-explainer').hidden=true;$('scene').value=i;$('seek').value=t;
-}
-function drawRavusDarlissa(){let scenes=data[5][3],i=Math.min(scenes.length-1,Math.floor(t/10)),u=t%10,k=scenes[i][3],m=ease(u/8),L=[165,230],R=[635,230];g.fillStyle='#171a20';g.fillRect(0,0,800,480);oval(400,240,385,222,'#3d3444');oval(400,240,356,196,'#65576b');for(let x of [85,715]){g.fillStyle='#88748c';g.fillRect(x-35,125,70,240)}let players=[[225,230,0],[575,230,0],[270,190,1],[530,190,1],[265,275,1],[535,275,1],[305,320,2],[495,320,2],[400,160,3],[400,320,3]];if(i>=5){circle(85,340,34,'#ed4d7755','#ff9bbb');if(i>=8)circle(715,340,34,'#ed4d7755','#ff9bbb')}if(k==='rdStart'){L=mix([345,230],L,m);R=mix([455,230],R,m);arrow(345,230,L[0],L[1]);arrow(455,230,R[0],R[1])}circle(L[0],L[1],23,'#a45a83','#eeb2d3');circle(R[0],R[1],23,'#8151ac','#e4b5ff');label('RAVUS',L[0],L[1]-37,15);label('DARLISSA',R[0],R[1]-37,15);if(k==='rdNova'){circle(L[0],L[1],125,'#b44c9c33','#e7a2df');circle(R[0],R[1],125,'#b44c9c33','#e7a2df');label('PASSION NOVA — AVOID BOTH RADII',400,84,15,'#ffdded')}if(k==='rdRavish'){for(let j of [0,1])circle(players[j][0],players[j][1],35,'#ee555544','#ff9a9a');label('RAVISH — HEAL BOTH TANKS',400,80,16,'#ffcfaa')}if(k==='rdBang'||k==='rdPools'){for(let j of [6,7]){let end=j===6?[85,340]:[715,340],q=k==='rdBang'?mix(players[j],end,m):mix(end,players[j],m);players[j]=[q[0],q[1],2];if(k==='rdBang'){circle(q[0],q[1],30,'#e74b7d55','#ff9db8');arrow(q[0],q[1],end[0],end[1])}else{circle(end[0],end[1],35,'#e74b7d55','#ff9db8');arrow(q[0],q[1],j===6?305:495,320)}}label(k==='rdPools'?'RETURN TO YOUR GROUP — AVOID POOLS':'OUT WITH A BANG — DROP AT WALL',400,82,15,'#ffd1c1')}if(k==='rdCharm'){let approaching=u<3.5,freed=u>=7;for(let j of [4,5]){let boss=j===4?L:R,start=players[j],end=[boss[0]+(j===4?55:-55),boss[1]+24],charmPos=mix(start,end,0.42),q=approaching?mix(start,charmPos,ease(u/3.5)):freed?mix(charmPos,start,ease((u-7)/2.8)):charmPos;players[j]=[q[0],q[1],1];if(!freed){circle(q[0],q[1],25,'#cb63ed77','#f3c0ff');arrow(q[0],q[1],boss[0],boss[1])}let health=1-0.5*ease((u-3.5)/3.5);g.fillStyle='#241d2c';g.fillRect(q[0]-28,q[1]-39,56,8);g.fillStyle=freed?'#7be8a0':'#e3a3ff';g.fillRect(q[0]-28,q[1]-39,56*health,8);label(freed?'FREED — 50% HP':approaching?'CHARMED': 'DPS TO 50% HP',q[0],q[1]-48,11,freed?'#a5e3a0':'#ffe2b5');if(!approaching&&!freed)for(let n of j===4?[2,6]:[3,7]){g.strokeStyle='#ffdb86';g.lineWidth=2;g.beginPath();g.moveTo(players[n][0],players[n][1]);g.lineTo(q[0],q[1]);g.stroke()}}circle(L[0],L[1],48,'#f3484822','#ff8080');circle(R[0],R[1],48,'#f3484822','#ff8080');label(approaching?'CHARMED — MOVING TOWARD BOSSES':freed?'FREED — RETURN TO RAID':'FOCUS CHARMED PLAYERS — BREAK AT 50%',400,80,15,'#ffe5a0')}for(let j=0;j<players.length;j++){let q=players[j];circle(q[0],q[1],11,['#398ce8','#ed6248','#ba65df','#60b950'][q[2]],'#171a20');label(q[2]===0?'T':q[2]===1?'M':q[2]===2?'R':'H',q[0],q[1]+4,10,'#fff')}g.fillStyle='#29222f';g.fillRect(294,16,212,29);label('SHARED HEALTH',400,36,14);g.fillStyle='#704456';g.fillRect(313,50,174,9);g.fillStyle='#e87786';g.fillRect(313,50,174*(i===scenes.length-1?Math.max(0,(1-(scenes.length-1)*.085)*(1-ease(u/9))):1-i*.085),9);label('ILLUSTRATIVE — NOT EXACT TIMINGS OR DISTANCES',400,461,12,'#dfcce6');$('step').textContent='Step '+(i+1)+'/'+scenes.length;$('name').textContent=scenes[i][0];$('what').textContent=scenes[i][1];$('tip').textContent=scenes[i][2];$('mechanic-explainer').hidden=true;$('scene').value=i;$('seek').value=t}
-function drawSonya(){
-const scenes=data[7][3],i=Math.min(scenes.length-1,Math.floor(t/10)),u=t%10,k=scenes[i][3];
-g.fillStyle='#151922';g.fillRect(0,0,800,480);
-oval(400,240,352,201,'#393747');oval(400,240,324,176,'#625769');
-const base=[[400,81,0],[445,115,0],[345,160,1],[380,171,1],[419,171,1],[325,266,2],[380,288,2],[455,287,2],[345,321,3],[443,321,3]];
-const swapped=base.map(q=>q.slice());swapped[0]=[445,115,0];swapped[1]=[400,81,0];
-const easeMove=(a,b,start,dur)=>mix(a,b,ease((u-start)/dur));
-const party=(cx,cy)=>{const offsets=[[-12,-36],[14,-36],[-32,-7],[-6,-9],[22,-9],[-34,39],[0,43],[34,38],[-17,17],[17,17]];return offsets.map((o,j)=>[cx+o[0],cy+o[1],base[j][2]])};
-const darkGroups=[party(195,205),party(260,315),party(390,380),party(525,305)];
-const poolSites=[[195,205],[260,315],[390,380]];
-const avatarPosition=[510,169],avatarStart=[[510,136,0],[400,81,0],[470,206,1],[507,217,1],[539,205,1],[451,257,2],[510,268,2],[567,253,2],[420,292,3],[584,296,3]];
-const avatarSwapped=avatarStart.map(q=>q.slice());avatarSwapped[0]=[400,81,0];avatarSwapped[1]=[510,136,0];
-const beamEnd=swapped.map(q=>q.slice());beamEnd[6]=[635,335,2];beamEnd[7]=[605,180,2];
-let p=base.map(q=>q.slice()),boss=[400,115],showBoss=true,avatar=null,avatarHp=0,spirits=[],beam=[],pools=[],dark=false,warning=null,caption='';
-if(k==='soStart'){caption='TANK BACK TO WALL — MELEE AT FLANK'}
-if(k==='soStrike'){
-p=base.map((q,j)=>{if(j>1)return q.slice();
- const waypoint=j===0?[441,52,0]:[389,137,0];
- return u<5?easeMove(q,waypoint,1.2,3.8):easeMove(waypoint,swapped[j],5,3.1);
+if(hp>0)for(let j=5;j<8;j++){if(!second&&Math.abs(t-calls[carriers.indexOf(j)])<2)continue;let f=(t*.97+j/3)%1;dot(mix(P[j],aim,f),4,'#bf83ff','#f0d4ff')}
+let flood=(t>=40&&t<49)||(t>=110&&t<119),cast=t<100?42:111;
+if(flood){let r=E(cast,cast+2);if(r>0&&r<1)dot(B,530*r,'#6bcaff22','#91eaff');label([632,92],'Merciless Flood','#b8efff');bar([632,109],E(cast-2,cast),125,'#85d8ff')}
+if(i===3){label([623,103],'Hydraulic Press','#bfedff');bar([623,120],E(31,34),130,'#8acaff');if(u<4)dot(P[0],21,'#71cfff33','#84dfff')}
+P.forEach((p,j)=>{
+let n=stacks[j]||0,loss=(j===0?.57*(E(34,34.4)-E(35,39)):0)+.32*(E(cast,cast+.6)-E(cast+1,cast+6))+n*.013*(1+.45*Math.sin(t*2));
+if(n){dot(p,38,'#5fcbfc18','#70dbff');label([p[0],p[1]-36],'×'+n,'#cff7ff',14)}
+dot(p,15,['#68aaff','#ff7960','#d58aff','#8bdd78'][(tags[j]==='MT'||tags[j]==='OT')?0:'TMRH'.indexOf(tags[j][0])],'#0b1720');label(p,tags[j],'#0b1720',12);if(loss>.01)bar([p[0],p[1]-25],1-loss)
 });
-caption=u<3?'FORCEFUL KICK → SHADOW STRIKE':'T2 TAUNTS — T1 HAS 95% ARMOUR LOSS';
-if(u>=3&&u<7)arrow(445,117,400,92)
+let msg=!hp?'Well of Sorrow defeated':i===2?'Power Overwhelming · keep 8 yd clear':v>=0&&v<18?aim===B?'OT positions Tears':'Focus one Tear':i===7||i===11?'Green pool clears blue ring':i===12?'Finish before Berserk':'';
+if(msg)label([400,465],msg,'#d1f4eb',15)
 }
-if(k==='soBlink'){
-p=swapped.map(q=>q.slice());
-boss=u<1?[400,115]:u<3?[468,279]:[468,279];
-if(u<1.5)circle(468,279,16+26*ease(u/1.5),'#b85fe722','#e0abf8');
-if(u>2&&u<7)circle(468,279,54,'#bb7ad02e','#e2a8fc');
-caption='BLINK / FAN OF KNIVES — STAY SPREAD'
+})();
+
+const spiderGuide=(()=>{
+const c=$('arena').getContext('2d'),A=[400,215],home=[[400,154],[338,204],[367,265],[433,265],[462,204],[348,386],[400,380],[452,386],[370,427],[430,427]],tags=['T1','M1','M2','M3','M4','R1','R2','R3','H1','H2'];
+const tips=[
+['T1 holds Arrax in the centre. Melee cover her sides and rear. Ranged and healers group 25–35 yards south.','Assign R3 to slow Khalith and R1 as backup. Keep the circular route clear of white webs.'],
+['Khalith ignores threat and chases the gold-ringed player for about 20 seconds. Anyone can be chosen, even T1.','Call your name and run. Everyone else leaves the route clear. Watch for a new target as Fixate ends.'],
+['Loop close to Arrax so melee can hit Khalith as she passes. The white patches slow players.','Stay ahead of Khalith. Keep damage on Arrax between passes.'],
+['R3 is now the target, so R1 takes over the slow. Keep Khalith slowed throughout the fight.','Warriors can use Hamstring, hunters Wing Clip, shamans Frost Shock or Earthbind, and rogues Crippling Poison.'],
+['If Khalith catches the runner, Coiled Gallows traps them. This example shows a missed slow.','Break the cocoon immediately. Heal the trapped player, restore the slow and switch back to Arrax.'],
+['Arrax uses Dreadful Pierce roughly every 15 seconds, even while Khalith is chasing someone else.','T1 uses a defensive or receives a shield before the hit. Healers restore tank health immediately.'],
+['Ruinous Blight hits everyone, then poisons the raid for 15 seconds. The poison ticks every 3 seconds.','Paladins, druids and shamans cleanse promptly. Heal the initial hit and keep the kite going.'],
+['Pierce can land alongside Blight. Watch T1 take both hits while the runner keeps moving.','Shield T1 before the overlap. Prioritise a tank heal and cleanse, then stabilise the raid.'],
+['Arrax has more health. Focus her while melee hit Khalith on each pass.','Compare both bars. Shift damage to the healthier spider if the gap grows.'],
+['Bring both spiders low before committing to the kill. Keep refreshing the slow.','If Arrax dies first, Khalith should already be close to death. Save enough damage to finish her.'],
+['Arrax falls first in this example. Everyone switches to Khalith.','Melee follow Khalith immediately. The marked player keeps moving and the assigned slow stays active.'],
+['The surviving spider can enrage after roughly 10 seconds. Arrax attacks harder and faster, while Khalith accelerates.','Finish Khalith before enrage. The warning shows the risk if the second kill is late.'],
+['Both spiders are down. The last two kills should be only seconds apart.','One tank on Arrax. Keep Khalith slowed, free trapped players, cleanse Blight and coordinate the finish.']
+];
+const floor=document.createElement('canvas');floor.width=800;floor.height=480;
+const g=floor.getContext('2d'),bg=g.createRadialGradient(400,240,32,400,240,421);bg.addColorStop(0,'#403850');bg.addColorStop(.68,'#272539');bg.addColorStop(1,'#0d101a');g.fillStyle=bg;g.fillRect(0,0,800,480);
+for(let j=0;j<124;j++){let a=j*2.4;g.beginPath();g.ellipse(400+(404+j%22)*Math.cos(a),240+(248+j%16)*Math.sin(a),30,15+j%17,a,0,7);g.fillStyle=['#171924','#25263b','#34324b'][j%3];g.fill();g.strokeStyle='#49445e';g.stroke()}
+function web(d,[x,y],r){d.save();d.translate(x,y);d.strokeStyle='#edf1ff99';d.lineWidth=1.5;for(let n=1;n<=4;n++){d.beginPath();for(let j=0;j<=10;j++){let a=j*Math.PI/5;d.lineTo(Math.cos(a)*r*n/4,Math.sin(a)*r*n/4)}d.stroke()}for(let j=0;j<5;j++){d.rotate(Math.PI/5);d.beginPath();d.moveTo(-r,0);d.lineTo(r,0);d.stroke()}d.restore()}
+for(let v of [[144,172,55],[636,310,54],[177,335,37],[633,147,40]])web(g,v,v[2]);
+function dot([x,y],r,f,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=2;c.stroke()}}
+function line(a,b,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
+function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,8);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
+function spider([x,y],r,f,n,t){for(let side of [-1,1])for(let j=0;j<4;j++){let dy=(j-1.5)*r*.64,m=[x+side*r*1.27,y+dy];line([x,y],m,f,3);line(m,[x+side*(r*1.55+Math.sin(t*6+j)*2),y+dy*1.35+4],f,3)}dot([x,y],r,'#241c31',f);label([x,y],n,f,17)}
+const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),runners=[6,7,5,6,7,5];
+function path(s){let a=s*Math.PI/10;return [400+122*Math.sin(a),215+119*Math.cos(a)]}
+let last=-1;
+return function(i,u){
+{last=i;$('name').textContent=data[2][3][i][0];$('what').textContent=tips[i][0];$('tip').textContent=tips[i][1]}
+let t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),cycle=Math.min(5,Math.max(0,Math.floor((t-10)/20))),d=t-10-cycle*20,target=runners[cycle],caught=t>=42&&t<46,dead=t>=114,swap=t>=106,active=t>=10&&!dead;
+let phase=t<42?t:t<46?42:t<50?42+(t-46)*2:t;
+let s=phase-10,lag=2-1.10*E(40,42)+1.10*E(46,47),K=path(s-lag);
+if(t<10)K=path(-2);
+if(dead)K=path(102);
+let P=home.map((p,j)=>{if(!active&&t<114)return p;
+if(j===target)return mix(p,path(Math.min(s,104)),E(10+cycle*20,12+cycle*20)*(1-E(114,119)));
+if(cycle&&j===runners[cycle-1])return mix(path(0),p,ease(d/2));
+if(j<5){let theta=[-1.57,3.14,2.27,1.25,.22][j];let q=[K[0]+50*Math.cos(theta),K[1]+50*Math.sin(theta)];return mix(p,q,E(106,108)*(1-E(114,119)))}
+return p});
+let hpA=1-.69*E(0,80)-.25*E(80,100)-.06*E(100,106),hpK=1-.52*E(10,80)-.4*E(80,100)-.02*E(100,106)-.06*E(106,114);
+c.drawImage(floor,0,0);
+for(let [x,n,h,f] of [[246,'Arrax',hpA,'#f8ad93'],[554,'Khalith',hpK,'#ceabff']]){bar([x,34],h,208,f);label([x,19],n+' · '+(h<.00001?'0':Math.ceil(h*100))+'%',f)}
+if(!swap)spider(A,23,'#ffb79b','A',t);
+if(!dead){if(active){c.setLineDash([4,6]);line(K,P[target],'#ffdc8199');c.setLineDash([]);dot(P[target],21,'#ffc44a24','#ffcd56');if(t<40||t>=46)dot(K,24,'#6ddcff18','#86dfff')}
+spider(K,17,'#dab5ff','K',t)}
+let poison=(t>=62&&t<68)||(t>=73&&t<79),hit=(t>=53&&t<58)||(t>=73&&t<78);
+if(i===2||i===8||i===9)for(let j=1;j<5;j++)if(Math.hypot(P[j][0]-K[0],P[j][1]-K[1])<90)dot(mix(P[j],K,(t*2)%1),4,'#ffa87c');
+if(caught){web(c,P[target],34);bar([P[target][0],P[target][1]-40],1-E(42,46),64)}
+if(!dead){
+ const aim=caught?P[target]:swap?K:A;
+ for(let j=5;j<=7;j++){
+  if(active&&j===target)continue;
+  const from=P[j],distance=Math.hypot(aim[0]-from[0],aim[1]-from[1]);
+  const flight=(t*.94+(j-5)/3)%1;
+  const point=q=>mix(from,aim,(17+(distance-17-(caught?31:swap?18:24))*q)/distance);
+  dot(point(Math.max(0,flight-.055)),2.5,'#cd8aff88');
+  dot(point(flight),5,'#b06cff','#edcfff');
+  dot(point(flight),2,'#fff');
+ }
 }
-if(k==='soBlinkReturn'){
-p=swapped.map(q=>q.slice());
-if(u<3.5){p[1]=u<1.2?easeMove(swapped[1],[510,83,0],0,1.2):easeMove([510,83,0],[510,245,0],1.2,2.3);boss=[468,279]}
-else{boss=easeMove([468,279],[400,115],3.5,4.8);p[1]=[boss[0]+42*(1-ease((u-3.5)/4.8)),boss[1]-34,0]}
-caption=u<3?'T2 COLLECTS SONYA AFTER BLINK':'T2 LEADS SONYA BACK TO WALL';
+if((t>50&&t<53)||(t>70&&t<73)){dot(P[0],22,'#7bdfff3a','#a7eaff');label([400,60],'Dreadful Pierce','#ffbeaf');bar([400,74],E(i*10,i*10+3),112,'#ffab80')}
+P.forEach((p,j)=>{
+let a=t<70?62:73,clean=a+1.2+j*.37,loss=(poison?.29*(1-E(clean,clean+1)):0)+(hit&&j===0?.5*(1-E(t<70?54:74,t<70?58:78)):0)+(caught&&j===target?.4:0);
+if(poison&&t<clean)dot(p,19,'#98f94140','#abef58');
+dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#141622');label(p,tags[j],'#101828',13);
+if(loss>.001)bar([p[0],p[1]-25],1-loss)});
+if(active){label([122,228],'Fixate · '+tags[target],'#ffdc83',17);label([122,251],caught?'Break cocoon':t>=40&&t<42?'Slow lost':'Slow · '+(target===7?'R1':'R3'),caught?'#ffab93':'#99e7ff')}
+if(poison)label([679,224],'Cleanse poison','#c1f482');
+if(swap&&!dead){label([400,194],'Switch to Khalith','#ffdf97',18);label([400,221],'Enrage risk · ~'+Math.ceil(10-(t-106))+'s','#ffab95')}
+if(dead)label([400,215],'Both spiders defeated','#a8f3ce',21)
 }
-if(k==='soDark'){
-dark=true;showBoss=u<1.3;
-p=swapped.map((q,j)=>easeMove(q,darkGroups[0][j],0,8));
-caption='75% / 50% / 25% — THREE DARKNESSES; ONE EXAMPLE SHOWN';
+})();
+
+const elderGuide=(()=>{
+const c=$('arena').getContext('2d'),B=[400,176],home=[[400,109],[340,186],[375,231],[425,231],[460,186],[137,288],[663,288],[400,394],[297,350],[503,350]],tot=[[254,244],[546,244],[254,126],[546,126]],names=['Fire','Water','Wind','Earth'],colors=['#ff8053','#58ceff','#bfabff','#f4c575'],tags=['T1','M1','M2','M3','M4','R1','R2','R3','H1','H2'];
+const tips=[
+['One tank holds Tangleclaw in place. Four melee spread behind him. Two healers cover the centre and three ranged spread out.','Assign the tank to collect Rumblers. Save damage and healing cooldowns for 30%.'],
+['Chain Lightning jumps to nearby players. Watch how the bolt stops at R1.','Keep at least 5 yards apart, including when switching targets.'],
+['Two random totems appear, usually around 15 seconds in and roughly every 45 seconds after that. This pair is Fire and Water.','Switch to Fire. Only single-target attacks damage totems. Cleave and AoE will miss them.'],
+['Flame Nova hits everyone. Each Kindling Flame stack adds 20% of the base damage to the next pulse.','Kill Fire first. Heal the raid between pulses and watch for a Water bubble.'],
+['Crushing Waters traps H1 and deals periodic damage. The bubble survives the death of Water Totem.','Ranged attack the bubble immediately while melee finish Water. Heal H1 until free.'],
+['The next pair is Wind and Earth. Each successful boss melee hit adds 10% attack speed while Wind is alive.','Use a tank defensive. Focus Wind to remove the speed buff. The tank picks up the Rumblers.'],
+['Earth summons more Rumblers over time. Their numbers grow while the totem lives.','Keep the adds on T1. Kill Earth with single-target attacks and the whole pack disappears.'],
+['New pairs can appear in any combination. Here Wind threatens the tank while Water traps R2.','Ranged break the bubble. Melee focus Wind first if the tank is struggling, otherwise prioritise Water.'],
+['Any surviving totem will heal to full at 30%. Here the raid holds boss damage at 32% to finish Fire.','Clear dangerous totems before pushing. The surviving Earth Totem illustrates the heal.'],
+['At 30%, Totemic Resurgence restores Earth to full health and summons the three missing totems.','Use cooldowns now. Burn Fire first, break bubbles and keep the tank alive.'],
+['With Fire down, finish Water, Wind and Earth. If the tank is in danger, take Wind before Water.','Keep picking up Rumblers until Earth falls. Move back to your spread positions.'],
+['Return to Tangleclaw and stay spread for Chain Lightning. More pairs can still appear.','Only ignore a final pair if the raid can finish the boss safely. Otherwise repeat the same priority.']
+];
+const floor=document.createElement('canvas');floor.width=800;floor.height=480;
+const g=floor.getContext('2d'),bg=g.createRadialGradient(400,210,5,400,210,438);bg.addColorStop(0,'#4c4a36');bg.addColorStop(1,'#102d27');g.fillStyle=bg;g.fillRect(0,0,800,480);
+g.save();g.translate(400,240);g.scale(1.64,1);
+for(let r=44;r<=220;r+=44){for(let j=0;j<16;j++){let a=(j+r/88)*Math.PI/8;g.beginPath();g.arc(0,0,r,a,a+Math.PI/8);g.arc(0,0,r-44,a+Math.PI/8,a,true);g.closePath();g.strokeStyle='#191f1e69';g.stroke()}}
+for(let r of [214,220]){g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle='#ad955f';g.stroke()}g.restore();
+for(let j=0;j<200;j++){let a=j*2.4;g.beginPath();g.ellipse(400+(386+j%51)*Math.cos(a),240+(238+j%31)*Math.sin(a),9+j%18,8+j%8,a,0,7);g.fillStyle=['#18362e','#254938','#37543a','#1c392c'][j%4];g.fill()}
+function dot([x,y],r,f,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=2;c.stroke()}}
+function line(a,b,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
+function bar([x,y],hp,w=32){c.fillStyle='#111a1d';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=hp<.48?'#ff9366':'#87dc94';c.fillRect(x-w/2,y,w*Math.max(0,hp),5)}
+const mix=(a,b,r)=>a.map((x,j)=>x+(b[j]-x)*r);
+// Element, spawn, start of melee movement, first hit, defeat.
+const waves=[[0,20,22,26,39],[1,20,39,43,46],[2,50,50,53,59],[3,50,59,63,67],[2,70,70,72,75],[1,70,75,77,78.5],[0,81,81,83,87],[3,81,103,106,108],[0,90,90,93,99],[1,90,99,101,102],[2,90,102,103,104.5]];
+const route=[[0,-1],[22,-1],[26,0],[39,0],[43,1],[46,1],[49,-1],[50,-1],[53,2],[59,2],[63,3],[67,3],[70,-1],[72,2],[75,2],[77,1],[78.5,1],[80,-1],[81,-1],[83,0],[87,0],[89,-1],[90,-1],[93,0],[99,0],[101,1],[102,1],[103,2],[104.5,2],[106,3],[108,3],[110,-1],[121,-1]];
+function slot(k,j){if(k<0)return home[j];let [x,y]=tot[k],a=[2.86,2.03,1.11,.28][j-1];return [x+52*Math.cos(a),y+52*Math.sin(a)]}
+return function(i,u){
+const t=i*10+u,E=(a,b)=>{let r=Math.min(1,Math.max(0,(t-a)/(b-a)));return r*r*(3-2*r)};
+$('name').textContent=data[1][3][i][0];$('what').textContent=tips[i][0];$('tip').textContent=tips[i][1];
+let ix=route.findIndex(v=>v[0]>t),[a,k]=route[ix-1],[b,l]=route[ix],r=E(a,b);
+let p=home.map((v,j)=>{if(j<1||j>4)return v;let q=mix(slot(k,j),slot(l,j),r);if(k>=0&&l>=0&&k!==l)q[1]+=(k>=2||l>=2?132:25)*Math.sin(Math.PI*r);if(k!==l&&(k<0||l<0))q[1]+=86*Math.sin(Math.PI*r);return q});
+let hp=100-23*E(0,20)-18*E(46,50)-15*E(67,70)-12*E(78.5,81)-2*E(89,90)-30*E(110,119);
+c.drawImage(floor,0,0);bar([400,18],hp/100,184);label([400,41],'Elder Tangleclaw · '+Math.ceil(hp)+'%','#ffe3a7',16);
+let bubble=[[40,48,8],[71,74,6],[94,98,9]].find(([x,y])=>t>=x&&t<y),lightning=[[12,5],[113,7]].find(([x])=>t>=x&&t<x+3);
+if(lightning){let [x,j]=lightning;for(let n=0;n<9;n++){let q=z=>{let v=mix(B,p[j],z/9);v[1]+=z%2*13;return v};line(q(n),q(n+1),'#a4f3ff',4)}}
+let damage=0,speed=0,focus='',adds=0;
+for(let [id,start,go,hit,end] of waves){
+if(t<start||t>=end)continue;
+let q=tot[id],f=colors[id],life=1-E(hit,end),age=t-start;
+if(id===3&&start===81)life-=.55*(E(87,89)-E(90,90.55));
+if(id===0){let pulse=Math.floor(age/3);if(pulse){let d=age%3;damage=(.11+.022*(pulse-1))*(1-d/3);c.save();c.globalAlpha=.35*(1-d/3);dot(q,d*245,'#ff714838',f);c.restore()}}
+if(id===2)speed=Math.floor(age/1.6);
+if(id===3){adds=4+Math.min(3,Math.floor(age/5));for(let n=0;n<adds;n++){let v=(n-3)*.62,z=mix(q,[400+66*Math.sin(v),109-41*Math.cos(v)],E(start+(n<4?n*.27:(n-3)*5),start+(n<4?n*.27:(n-3)*5)+2.4));dot(z,9,'#8c693f','#e7c795');label(z,'R','#fff',10)}}
+if(t>=go&&t<end){focus=names[id];dot(q,27,'#fff1','#ffe4a5');if(t>=hit)for(let j=5;j<=7;j++){if(bubble)continue;dot(mix(p[j],q,(t*1.7+j*.31)%1),4,f)}}
+c.save();c.translate(...q);let scale=.15+.85*E(start,start+.6);c.scale(scale,scale);line([0,-3],[0,16],f,9);line([-12,15],[12,15],f,4);dot([0,-7],13,'#17232b',f);label([0,-7],names[id][0],f,14);bar([0,-28],life,46);label([0,-43],names[id],f);c.restore()
 }
-if(['soBarrage','soBarrage2','soTraps'].includes(k)){
-dark=true;
-const idx=k==='soBarrage'?0:k==='soBarrage2'?1:2;
-p=darkGroups[idx].map((q,j)=>easeMove(q,darkGroups[idx+1][j],.6,3.2));
-for(let n=0;n<idx;n++)pools.push(poolSites[n]);
-boss=[poolSites[idx][0]-21,poolSites[idx][1]-8];showBoss=u<3.9;
-if(u<4){warning=[poolSites[idx][0],poolSites[idx][1],54]}else pools.push(poolSites[idx]);
-if(k==='soTraps'){for(const pos of [[350,119],[615,213],[485,419]]){circle(pos[0],pos[1],18,'#9a57c244','#dfb0ff');label('TRAP',pos[0],pos[1]-25,10,'#f1d9ff')}}
-if(showBoss){g.fillStyle='#2d1939';g.fillRect(boss[0]-42,boss[1]-54,84,7);g.fillStyle='#c89bf3';g.fillRect(boss[0]-42,boss[1]-54,84*ease(u/3.8),7)}
-caption=['SHADOW BARRAGE 1 / 3 — MOVE ON CAST','SHADOW BARRAGE 2 / 3 — BAIT & DODGE','SHADOW BARRAGE 3 / 3 — AVOID TRAPS'][idx];
+if(hp){line(B,p[0],'#ffc678',3);dot(B,28,'#723d2b','#f5c58a');label(B,'ET','#ffebba',18)}
+if(bubble){let [x,y,j]=bubble;dot(p[j],32,'#46c9ff55','#80e4ff');bar([p[j][0],p[j][1]-43],1-E(x,y),56);for(let n=5;n<=7;n++)if(j!==n)dot(mix(p[n],p[j],(t*1.8+n*.3)%1),5,'#c6edff')}
+p.forEach((q,j)=>{let loss=damage+(lightning?.[1]===j?.32*(1-E(lightning[0]+1,lightning[0]+3)):0)+(j===0&&speed?.23+.13*Math.sin(t*(3+speed*.15)):0)+(bubble?.[2]===j?.33:0);
+if(!j&&speed)dot(q,21,'#ffbd5922','#ffbd59');dot(q,15,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#14201c');label(q,tags[j],'#101824',13);if(loss>0)bar([q[0],q[1]-24],1-loss)});
+let msg=!hp?'Elder Tangleclaw defeated':bubble?'Break bubble · '+tags[bubble[2]]:i===9&&u<3?'30% · Earth restored to full health':focus?'Focus · '+focus+' Totem':lightning?'Chain Lightning · no jump':i===8&&t<87?'Hold at 32% until Fire falls':'';
+if(msg)label([400,444],msg,'#ffdf98',18);
+if(i===3&&t<39)label([120,192],'Pulse +'+Math.max(0,Math.floor((t-20)/3)-1)*20+'%','#ffae83');
+if(speed)label([134,199],'Speed +'+speed*10+'%','#dfceff');
+if(adds)label([664,199],adds+' Rumblers','#ffdf98')
 }
-if(k==='soReturn'){
-p=darkGroups[3].map((q,j)=>{
-const via=party(560,155)[j];
-return u<4.6?easeMove(q,via,0,4.6):easeMove(via,swapped[j],4.6,4.6)
+})();
+
+const frostGuide=(()=>{
+const canvas=$('arena'),ctx=canvas.getContext('2d');
+const copyText=[
+['Clear the room first. T1 faces Chillhowl away from the raid near the edge.','Two tanks, two healers and six DPS. Keep the next tank close to T1 and both healers central.'],
+['Leave at least 5 yards between players, even in melee.','Melee fan out behind Chillhowl. Hold your spot so others can keep their distance.'],
+['Rime Slam adds a permanent stack of Bitter Cold to the active tank.','Each stack adds 2% to future Rime Slams. Heal T1 and plan defensives before the next hit.'],
+['Spikes erupt under random players and hit anyone within 5 yards.','Stay spread. A small adjustment is enough if someone moves too close.'],
+['Chillhowl turns toward a ranged player. The shadow marks the landing spot.','Move more than 5 yards away. Return once the snowball lands.'],
+['Frigid Squall pulls everyone in while Blizzard damages the raid.','Top up before the pull. Run straight out past 20 yards before the channel ends. Both tanks exit right.'],
+['Furious Smash hits the area around Chillhowl and leaves Snowdrift.','Stay outside the ring through impact. Wait for the tank to move the boss.'],
+['The blue patch stays dangerous. T1 leads the boss along the edge to clean ground.','Follow around the ice. Keep the front clear for tanks.'],
+['T2 taunts when T1 needs relief. The stack counts shown are examples.','Agree on the swap based on damage and healer mana. T1 keeps the stacks after the swap.'],
+['Set up behind the boss again. The next spikes can hit while the raid is still recovering.','Check 5-yard spacing before resuming DPS. Leave room for the next escape.'],
+['The mechanics repeat until Chillhowl falls. Repeated cycles are shortened here.','Keep swapping tanks, dodging snowballs and moving to clean ground after each Smash.']
+];
+let prev=-1;
+const floor=document.createElement('canvas');floor.width=800;floor.height=480;
+const g=floor.getContext('2d'),gradient=g.createRadialGradient(380,230,10,400,240,440);
+gradient.addColorStop(0,'#345269');gradient.addColorStop(1,'#101d30');g.fillStyle=gradient;g.fillRect(0,0,800,480);
+for(let j=0;j<105;j++){let a=j*2.4,x=400+397*Math.cos(a),y=240+240*Math.sin(a),r=14+j%19;g.beginPath();g.moveTo(x-r,y);g.lineTo(x,y-r);g.lineTo(x+r,y+4);g.lineTo(x+6,y+r);g.closePath();g.fillStyle=['#182b40','#233b50','#43637b'][j%3];g.fill();g.strokeStyle='#52788e';g.stroke()}
+for(let j=0;j<175;j++){g.fillStyle='#c7efff55';g.fillRect(j*137%790,j*j*17%465,2,2)}
+const start=[[325,92],[376,108],[277,182],[325,210],[373,182],[174,263],[476,263],[325,378],[262,295],[388,295]],end=[[644,111],[659,161],[535,164],[549,207],[599,216],[276,334],[681,321],[499,407],[433,311],[553,318]],exit=[[482,115],[497,164],[182,222],[325,327],[458,245],[127,298],[521,296],[325,408],[231,358],[419,358]],names=['T1','T2','M1','M2','M3','R1','R2','R3','H1','H2'];
+function dot([x,y],r,f,s,w=2){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=f;ctx.fill();if(s){ctx.strokeStyle=s;ctx.lineWidth=w;ctx.stroke()}}
+function line(a,b,f,w=2){ctx.strokeStyle=f;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+function word(p,v,f='#fff',n=15){ctx.font='bold '+n+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=f;ctx.fillText(v,...p)}
+function bar([x,y],k,w=32){ctx.fillStyle='#0b1521';ctx.fillRect(x-w/2-1,y-1,w+2,8);ctx.fillStyle=k<.55?'#ffa777':'#7ee9ac';ctx.fillRect(x-w/2,y,w*k,6)}
+const lerp=(a,b,r)=>a.map((x,j)=>x+(b[j]-x)*r);
+function paint(i,u){
+{$('name').textContent=data[0][3][i][0];prev=i;$('what').textContent=copyText[i][0];$('tip').textContent=copyText[i][1]}
+const time=i*10+u,E=(a,b)=>{let r=Math.max(0,Math.min(1,(time-a)/(b-a)));return r*r*(3-2*r)},origin=[325,150],B=lerp(origin,[591,150],E(71,77)),P=start.map((p,j)=>{
+let q=lerp(p,lerp(origin,p,.22),E(50,51.6));
+if(j===5)q[0]-=56*(E(42,45)-E(47,49.5));
+q=lerp(q,exit[j],E(51.6,56));
+if(j===2||j===3){let way=j===2?[426,320]:[489,285];let a=j===2?[211,314]:[383,340];return lerp(lerp(lerp(q,a,E(71,73)),way,E(73,76)),end[j],E(76,79))}
+return lerp(q,end[j],j<2?E(70,75):E(73,79))
 });
-pools=poolSites.slice();showBoss=u>=1.2;caption='DARKNESS ENDS — POOLS STAY; RESET BY CLEAN ROUTE';
+ctx.drawImage(floor,0,0);
+let hp=100-74*E(0,100)-26*E(100,108);
+bar([400,17],hp/100,186);word([400,39],'Chillhowl  ·  '+Math.ceil(hp)+'%','#dcf6ff');
+if(time>=50&&time<63){dot(origin,130,time<60?'#78dfff24':'#ff775566',time<60?'#91e4ff':'#ff976c',3);word([325,445],time<60?'Run beyond 20 yd':'Furious Smash','#ffe3af',18)}
+if(time>=62){let r=130*E(62,63);dot(origin,r,'#6bcafa66','#a6edff');for(let j=0;j<12;j++){let a=j*Math.PI/6;line(origin,[325+r*.92*Math.cos(a),150+r*.92*Math.sin(a)],'#b6eeff62',3)}if(time>65)word([325,204],'Snowdrift','#e4faff')}
+if(i===7&&u<6)dot([591,150],24,'#80ffad33','#71f1ac');
+if(i===1||i===9)P.forEach(p=>dot(p,32,'#a1e8ff0c','#b8f4ff44',1));
+if(i===3&&u<7)for(let j of [2,6,8]){let [x,y]=P[j];dot(P[j],32,'#addfff42','#c5edff');for(let dx of [-18,18])line([x+dx,y+8],[x+dx*.8,y-28*E(31,32)],'#acf2ff',6)}
+if(i===4&&u<7){let a=start[5];dot(a,33,'#071328aa','#ffc172');if(u<5.9)dot(lerp(B,a,E(41,46)),11,'#efffff','#9ce5ff');else dot(a,32,'#ddf7ffaa')}
+let active=time>=83?1:0,focus=i===4&&u<6?start[5]:P[active],angle=Math.atan2(focus[1]-B[1],focus[0]-B[0]);
+if(hp>0){line(B,P[active],'#ffd783',3);dot(B,26,'#694153','#f7ca9f',3);word(B,'C','#fff',22);dot([B[0]+25*Math.cos(angle),B[1]+25*Math.sin(angle)],5,'#ffdf93')}
+if(i===8&&u>1&&u<6){line(P[1],B,'#ffef8b',4);word([597,66],u<3?'T2 · Taunt':'T2 · Aggro','#ffef8b',18)}
+if(i===2||i===8){word([130,56],'Bitter Cold','#b5efff');word([130,79],'T1 × '+(i===2?(u<3?0:1):12)+'    T2 × '+(time>=87?1:0))}
+if(i===5){bar([153,66],E(50,60),150);word([153,49],'Frigid Squall','#fff',13)}
+P.forEach((p,j)=>{let dmg=(j===0?.55*(E(22.8,23.1)-E(24,28)):j===1?.5*(E(86.8,87.2)-E(88,90)):0)+([2,6,8].includes(j)?.29*(E(31,32)-E(34,38)):0)+.36*(E(50,56)-E(57,64));
+if(j===active&&hp)dot(p,19,'transparent','#ffde8c');
+dot(p,15,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(names[j][0])],'#0d192b');word(p,names[j],'#101828',13);if(dmg>.001)bar([p[0],p[1]-25],1-dmg)});
+if(!hp)word([400,240],'Chillhowl defeated','#afffd2',24)
 }
-if(k==='soBeam'){
-p=swapped.map(q=>q.slice());p[6]=easeMove(swapped[6],beamEnd[6],0,5.3);
-if(u>=4.8)p[7]=easeMove(swapped[7],beamEnd[7],4.8,4.1);
-beam.push([100,145,p[6][0],p[6][1]]);
-if(u>=5)beam.push([691,139,p[7][0],p[7][1]]);
-pools=poolSites.slice();
-caption=u<5?'AFTER FIRST DARKNESS — ONE RAVEN BEAM':'AFTER SECOND DARKNESS — TWO BEAMS';
+function twins(i,u){
+const tips=[
+['Split the pull','Use two tanks, two healers and six DPS. Both bosses share one health bar.','Each tank takes one boss straight to the opposite platform. Split DPS evenly and keep healers in range of both tanks.'],
+['Love Crazed','The pair gain attack speed and hit harder if they get too close.','Keep at least 40 yards between bosses. Melee stay behind their own boss. Healers stand off centre, outside both novas when possible.'],
+['Passion Nova','Both bosses cast for 2 seconds, then deal Shadow damage within 30 yards. The tinted circles show who will be hit.','Stay clear of the overlap. Healers top up both groups after the hit.'],
+['Ravish','Both tanks take a heavy physical hit. A healer may be mind-controlled during a later hit.','Top up both tanks before Ravish. Use a defensive if healing is limited.'],
+['Out With a Bang','Two marked players have 6 seconds before they explode. Anyone within 15 yards can be hit.','Run to separate wall spots. Keep the red circles clear of teammates and wait for the explosion.'],
+['Wicked Discharge','Each explosion leaves a damaging pool. The dark red areas stay dangerous.','Return to your own group immediately. Drop later marks beside old pools to save space.'],
+['Primal Attraction','Each boss controls one player and draws them in. The red rings show the danger zone. Heartbreak kills a player who gets too close.','Melee follow and strike as they walk. Slow, root or stun them to buy time. Use direct damage to break each charm at about 50% HP. Avoid DoTs. Stop attacking when they are free and heal them.'],
+['Repeat · protect the tanks','The same abilities repeat and can overlap. Watch for Ravish while someone is charmed.','Keep both tanks healthy. If a charmed player gets close, move the boss back a few steps while staying in healing range.'],
+['Shared health · finish','Damage to either boss lowers the same health bar. Both fall together.','Stay on your side until the end. Keep moving marks out and breaking charms even at low health.']];
+['name','what','tip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
+const E=(a,b)=>{const v=Math.min(1,Math.max(0,(u-a)/(b-a)));return v*v*(3-2*v)},lerp=(a,b,k)=>a.map((v,j)=>v+(b[j]-v)*k);
+const hp=Math.max(0,1-(i+(i===8?Math.min(1,u/8):u/10))/9),pull=i?1:E(.3,6),bang=i===4,ch=i===6,hit=i===3||i===7,nova=i===2;
+const grad=ctx.createLinearGradient(0,0,800,0);['#482536','#211d34','#37264c'].forEach((c,j)=>grad.addColorStop(j/2,c));ctx.fillStyle=grad;ctx.fillRect(0,0,800,480);
+for(let y=70;y<=410;y+=34)line([22,y],[778,y],'#ffdbec0b');
+ctx.strokeStyle='#a68a8666';ctx.strokeRect(22,64,756,352);
+dot([400,240],111,'#140e2122','#d1b1de22');dot([400,240],100,'transparent','#d1b1de22');
+bar([400,39],hp,260);word([400,21],'Shared health · '+Math.ceil(hp*100)+'%','#ffe4ec',17);
+let msg=['Pull apart immediately','40+ yd apart','Passion Nova · 30 yd','Ravish · both tanks','Move to the wall','Return clear of the pools','Break both charms','Ravish · heal both tanks','Keep attacking'][i];
+const P=[],B=[],ids=['T','M','M','R','H'],cols=['#68aaff','#ff7960','#ff7960','#d58aff','#8bdd78'];
+for(let s=0;s<2;s++){
+ const pos=(x,y)=>[s?800-x:x,y],x=353-179*pull,b=pos(x,230),c=s?'#d9afff':'#ffabc1';B.push(b);
+ dot(pos(174,230),99,'#0e0e2233',c+'55');dot(pos(174,230),91,'transparent',c+'33');
+ if(!i&&pull<.99)line(b,pos(174,230),c+'88',3);
+ if(nova){const r=195;dot(b,r,u<3?'#d766aa22':u<3.6?'#ff77ad66':'#cf79aa16',c+'bb');if(u>=3&&u<4)dot(b,r*E(3,4),'transparent',c,4);if(u>=1&&u<3)bar([b[0],130],(u-1)/2,96)}
+ if(ch&&u<6.5)dot(b,97.5,'#ed365522','#ff757d');
+ if(hp){line(b,pos(x,175),'#ffce8a',3);dot(b,25,s?'#603689':'#883553',c);word(b,s?'D':'R','#fff',21);word(pos(x,98),s?'Darlissa':'Ravus',c,17)}
+ const home=pos(300,320),wall=pos(80,372),target=pos(800-174,230);
+ let r=bang?lerp(home,wall,E(.4,5)):i===5?lerp(wall,home,E(0,4)):home;
+ if(ch){const end=lerp(home,target,.24);r=lerp(home,end,Math.min(1,u/6.5)-E(6.5,9.6));if(u<6.5){line(r,target,'#ffb7ea77');dot(r,21,'#c759de66','#ffc5ff')}}
+ if(bang&&u<6){dot(r,97.5,'#ff52601f','#ff859a');msg='Out With a Bang · '+Math.ceil(6-u)+'s'}
+ if(i>=5||bang&&u>=6){dot(wall,33,'#791c40','#ff8499');dot(wall,23,'#44172c','#bc456c');if(bang){msg='Explosion · move clear';if(u<7)dot(wall,97.5*E(6,7),'#ff798044','#ffc0bc')}}
+ const group=[pos(x,175),pos(x-23,276),pos(x+23,276),r,pos(378,116)];
+ if(ch){
+ const run=E(.1,2.1)-E(6.5,9.4);
+ group[1]=lerp(group[1],[r[0]+(s?44:-44),r[1]+17],run);
+ group[2]=lerp(group[2],[r[0]+(s?23:-23),r[1]-40],run)
+ }
+ P.push(group)
 }
-if(k==='soAvatar'){
-p=beamEnd.map((q,j)=>easeMove(q,avatarStart[j],.4,5.3));
-if(u>6){
-if(u<7.5){
-p[0]=easeMove([510,136,0],[490,82,0],6,1.5);
-p[1]=easeMove([400,81,0],[440,148,0],6,1.5);
-}else{
-p[0]=easeMove([490,82,0],[400,81,0],7.5,1.7);
-p[1]=easeMove([440,148,0],[510,136,0],7.5,1.7);
-}
-}
-avatar=u>=1?avatarPosition:null;avatarHp=1;
-pools=poolSites.slice();
-caption=u<5?'AVATAR SPAWNS — SONYA STUNNED 5s':u<6?'SONYA −99% DAMAGE — DPS AVATAR':'SHADOW STRIKE — TANKS SWAP BOSSES';
-}
-if(k==='soSpirits'){
-p=avatarSwapped.map(q=>q.slice());
-avatar=avatarPosition;avatarHp=1-ease(u/9.6);
-const spots=[[618,218],[632,296],[578,340]];
-spirits=spots.slice(0,u<1?0:u<3.6?1:u<6.8?2:3);
-pools=poolSites.slice();
-caption='UNATTACKABLE SPIRITS — SHADOW SPHERES; BURN AVATAR';
-}
-if(k==='soFinish'){
-p=avatarSwapped.map((q,j)=>easeMove(q,base[j],.8,5.9));
-pools=poolSites.slice();
-caption=u<6?'ASSIMILATE — 10s STUN / +15% DAMAGE TAKEN':'FINISH SONYA — KEEP DODGING IF STUN ENDS';
-}
-if(dark){g.fillStyle='#09091b77';g.fillRect(0,0,800,480)}
-if(pools.length){for(const pos of pools)circle(pos[0],pos[1],51,'#21122dc9','#ab75c3');label('SHADOW POOLS PERSIST FOR THE ENTIRE FIGHT',400,95,12,'#f8d2ff')}
-if(warning){circle(warning[0],warning[1],warning[2],'#bb5bdf30','#ecc7ff')}
-for(const beamCoords of beam){const v=beamCoords;g.strokeStyle='#ed8ad7';g.lineWidth=6;g.beginPath();g.moveTo(v[0],v[1]);g.lineTo(v[2],v[3]);g.stroke()}
-if(showBoss){
-circle(boss[0],boss[1],24,'#8952ad','#e8bfff');
-label('SONYA',boss[0],boss[1]-33,13);
-let hp=k==='soAvatar'||k==='soSpirits'?.20:k==='soFinish'?.20*(1-ease((u-2)/7)):[1,.92,.85,.80,.75,.75,.75,.75,.75,.50][Math.min(i,9)];
-g.fillStyle='#271e31';g.fillRect(boss[0]-38,boss[1]-51,76,7);
-g.fillStyle='#e47aa9';g.fillRect(boss[0]-38,boss[1]-51,76*hp,7);
-if(k==='soAvatar'&&u<5)circle(boss[0],boss[1],43,'#b68af030','#e3beff');
-}
-if(avatar){
-circle(avatar[0],avatar[1],21,'#a43e8e','#ffaddf');
-label('AVATAR',avatar[0],avatar[1]-32,12);
-g.fillStyle='#241b2c';g.fillRect(avatar[0]-37,avatar[1]-51,74,8);
-g.fillStyle=avatarHp<.3?'#fb7477':'#f4a0d0';g.fillRect(avatar[0]-37,avatar[1]-51,74*avatarHp,8);
-label(Math.round(avatarHp*100)+'%',avatar[0]+53,avatar[1]-44,11,'#fff');
-}
-for(const q of spirits){
-circle(q[0],q[1],13,'#8064af','#dbc2ff');label('S',q[0],q[1]+4,11);
-const target=p.reduce((best,v,j)=>{const dist=Math.hypot(v[0]-q[0],v[1]-q[1]);return dist<best.d?{j,d:dist}:best},{j:0,d:Infinity}).j;
-const dest=p[target],progress=(u*1.7)%1;
-circle(q[0]+(dest[0]-q[0])*progress,q[1]+(dest[1]-q[1])*progress,5,'#d8aaff','#fff0ff');
-}
-p.forEach((q,j)=>{
-circle(q[0],q[1],11,colors[q[2]],'#151922');label(icons[q[2]],q[0],q[1]+4,11);
-let health=1;
-if(dark)health=.7;
-if(k==='soStrike'&&j===0)health=1-.65*ease((u-1)/3);
-if(k==='soBeam'&&beam.some(b=>{const dx=b[2]-b[0],dy=b[3]-b[1],w=Math.max(0,Math.min(1,((q[0]-b[0])*dx+(q[1]-b[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(q[0]-b[0]-w*dx,q[1]-b[1]-w*dy)<13}))health=Math.max(.25,1-u*.075);
-if(k==='soSpirits')health=Math.max(.35,1-u*.065);
-if(health<1){g.fillStyle='#252630';g.fillRect(q[0]-14,q[1]-22,28,5);g.fillStyle=health<.5?'#f67876':'#81da86';g.fillRect(q[0]-14,q[1]-22,28*health,5)}
+const shot=(a,b,k,c)=>{dot(lerp(a,b,k),4,c,'#fff',1)};
+for(let s=0;s<2;s++)P[s].forEach((p,j)=>{
+ let h=1;
+ if(nova&&j!==4)h-=.31*(E(3,3.25)-E(4,8));
+ if(hit&&!j){h-=.57*(E(2,2.25)-E(3,7));if(u>1.6&&u<2.5)line(B[s],p,'#ff785b',7)}
+ if(j===3&&bang)h-=.36*(E(6,6.2)-E(7,10));
+ if(ch&&j===3){h-=.5*(E(2.1,6.5)-E(7,9.9));msg=u<2.1?'Melee · close the gap':u<6.5?'Direct damage · no DoTs':'Freed · heal and return'}
+ if(hp&&pull===1){
+ if(j===3&&!ch&&!bang&&i!==5)shot(p,B[s],(u*1.25+s*.5)%1,'#d68aff');
+ if(j===1||j===2){if(ch&&u>=.1&&u<9.4){
+ const q=P[s][3],phase=((u-2.1)*1.55+(j-1)*.5)%1;
+ if(u>=2.1&&u<6.5&&phase<.42){
+ const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);
+ if(d<52){
+ const angle=Math.atan2(dy,dx)+1.5*(phase/.42-.5);
+ const tip=[p[0]+32*Math.cos(angle),p[1]+32*Math.sin(angle)];
+ line(lerp(p,q,.26),tip,'#ffbb6d',5);line(lerp(p,q,.31),tip,'#fff3cb',2)
+ }
+ }
+ }else if((u*2+j*.5)%1<.32)line(p,B[s],'#ffb077',3)}
+ if(j===4&&((hit&&u>2.5&&u<7)||(nova&&u>3.5&&u<8)||(ch&&u>6.5)||(bang&&u>6)))shot(p,P[s][hit?0:nova?1:3],(u*1.4)%1,'#83ff99')
+ }
+ dot(p,15,cols[j],'#111421');word(p,ids[j]+(j===1||j===2?s*2+j:s+1),'#101828',13);
+ if(h<1||ch&&j===3)bar([p[0],p[1]-26],h)
 });
-if(k==='soFinish'&&u>9.2){g.fillStyle='#161921e8';g.fillRect(273,205,255,47);label('SONYA DEFEATED',400,234,21,'#a5e3a0')}
-label(caption,400,57,14,'#ffe0a6');
-label('ILLUSTRATIVE — NOT EXACT TIMINGS OR DISTANCES',400,460,12,'#dfcce6');
+word([400,448],hp?msg:'Ravus and Darlissa defeated',hp?'#ffdfa8':'#9efbc0',18)
+}
+function song(i,u){
+const tips=[
+['Set up two Orb groups','Two tanks, two healers and six DPS. The four purple I markers are immune Arcane Images. Their circles show Arcane Cascade.','T1 starts on the left. Assign three melee to T1 and three ranged to T2. Healers stay off the Orb lanes.'],
+['Arcane Orb · T1','The Orb starts with four charges. Each blocker takes a hit and removes one charge. At least one remains.','T1 runs straight out as the cast begins. M1–M3 line up. When the Orb reaches T1, everyone takes damage and T2 taunts.'],
+['Arcane Vulnerability','The violet rings mark T1 and the three blockers. For 30 seconds, another Orb hit deals 500% more damage to them.','T2 holds the boss. Heal the entire raid and keep the first group out of the next Orb.'],
+['Arcane Images · move clear','The four images relocate to players. Arcane Cascade repeatedly hits anyone within 8 yards.','Leave the purple circles immediately. Move the boss if necessary to keep the next Orb lane clear.'],
+['Runic Tempest','The golden ring marks a player who can damage nearby allies within 5 yards.','Give the marked player room. Heal them and keep clear of Arcane Cascade while repositioning.'],
+['Arcane Orb · T2','The second Orb follows T2. R1–R3 take the three hits while the first group stays clear.','T2 runs out on cast. T1 steps in and taunts on impact. Heal everyone before the wall.'],
+['Inexorable Advance · run now','After two Orbs, the boss and all four images teleport to one edge. Their landing blasts hit within about 10 yards.','Run straight to the opposite wall as soon as they teleport. Keep healers central along the safe edge.'],
+['Inexorable Advance · hold','The line advances in jumps. Each blast leaves a pool of Overflowing Mana.','Hold the far edge. The last jump stops short of the wall. Keep healing and stay out of the pools.'],
+['Overflowing Mana','The line has stopped, but the pools can still hurt you.','Wait for the pools to clear. T1 then approaches first to pick up the boss.'],
+['Reform the groups','T1 brings the boss back to the centre. Both groups return to their assigned sides.','Repeat the two Orbs and the wall. Check vulnerability before each soak. Additional cycles are condensed here.'],
+['Time Stop · 10%','At about 10% health, Time Stop stuns the entire raid for 12 seconds.','Use damage cooldowns before this point. Once time stops, the raid cannot act.'],
+['Open Portal · victory','Del’lynar opens a portal and escapes. The encounter ends with health remaining.','The escape counts as a kill. There is no final burn.']];
+['name','what','tip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
+const z=i*10+u,C=x=>Math.min(1,Math.max(0,x)),E=(a,b)=>{let f=C((z-a)/(b-a));return f*f*(3-2*f)},L=(a,b,f)=>a.map((v,j)=>v+(b[j]-v)*f);
+const home=[[347,240],[488,240],[349,188],[349,292],[400,300],[542,183],[553,240],[542,297],[300,362],[500,362]],P=home.map(p=>p.slice()),safe=[[670,207],[722,157],[670,104],[670,314],[670,157],[722,104],[722,207],[722,314],[670,261],[722,261]],O=[[185,127],[615,127],[185,362],[615,362]],targets=[2,5,8,9],off=[[0,-62],[-62,-30],[-68,0],[68,0]],B=[400,240],rows=[88,164,240,316,392];
+let msg=tips[i][0],active=z<18.4||z>=58.4?0:1,hp=100-55*C(z/60)-35*E(94,100),loss=Array(10).fill(0),vul=[],orb=null;
+const bg=ctx.createRadialGradient(400,240,10,400,240,465);bg.addColorStop(0,'#393554');bg.addColorStop(1,'#111528');ctx.fillStyle=bg;ctx.fillRect(0,0,800,480);
+ctx.strokeStyle='#8679a3';ctx.strokeRect(22,50,756,380);
+for(let r of [82,92,178,185])dot(B,r,'transparent','#b7aff32b');
+for(let a=0;a<12;a++){let p=[Math.cos(a*Math.PI/6),Math.sin(a*Math.PI/6)];line(p.map((v,j)=>B[j]+92*v),p.map((v,j)=>B[j]+178*v),'#bdacf21c')}
+function image(p,f,zone){if(f<.01)return;if(zone)dot(p,42*f,'#bc83f32b','#cf9cff');dot(p,15*f,'#704caa','#dac7ff');word(p,'I','#fff',15*f)}
+function missile(a,b,f,c){dot(L(a,b,f),4,c,'#fff',1)}
+for(let side of [0,1]){
+ const a=10+40*side,d=side?1:-1,other=1-side,G=side?[5,6,7]:[2,3,4],f=E(a,a+3.5)-E(a+10,a+15),travel=C((z-a-3.5)/4.9);
+ if(z<a)continue;
+ P[side]=L([400+d*53,240],[400+d*270,240],f);
+ P[other]=L(home[other],[400-d*53,240],E(a+3.5,a+5));
+
+ let charges=4;
+ G.forEach((j,k)=>{const dist=85+55*k;
+ if(z<a+15)P[j]=L(home[j],[400+d*dist,240],E(a+.8,a+3.5)-E(a+10,a+15));
+ if(travel*270>=dist){charges--;if(z<a+40)vul.push(j);loss[j]+=.17*(1-E(a+10,a+14))}
+ });
+ if(z>=a+8.4){if(z<a+40)vul.push(side);loss=loss.map(h=>h+.32*(1-E(a+9,a+14)))}
+ if(z<a+3.5){bar([400,136],(z-a)/3.5,146);word([400,119],'Arcane Orb · '+(a+3.5-z).toFixed(1)+'s','#ffdf95');msg='T'+(side+1)+' runs out · line up three blockers'}
+ else if(z<a+8.4){orb=[400+d*270*travel,240];msg='Orb charges · '+charges+' / 4'}
+ else if(z<a+10){msg='Raid-wide burst · T'+(other+1)+' taunts';dot(P[side],20+200*E(a+8.4,a+10),'#dabaff18','#f3d9ff')}
+}
+if(z>=10&&z<25){
+const f=E(10.15,13.5)-E(20,24.8);
+P[4]=L([400,300],[205,240],f);
+P[4][1]+=54*Math.sin(Math.PI*f);
+}
+if(z>=20&&z<25)P[0][1]-=53*Math.sin(Math.PI*E(20,25));
+const spread=E(31.6,34.5)-E(46,49);
+P[0][0]-=66*(E(31,33.4)-E(46,49));
+targets.forEach((j,k)=>{P[j]=P[j].map((v,m)=>v+off[k][m]*spread)});
+
+if(z>=40&&z<50){let f=E(40.8,41.6)-E(45,46);P[6][0]+=74*(E(41,43)-E(46,49));if(f>0)dot(P[6],30*f,'#ffbd3438','#ffdc71');loss[6]=.38*(E(42,43)-E(44,48))}
+const wall=E(60,61),back=E(90,98);
+if(z>=60){
+ const arrive=E(61,68);
+ P.forEach((p,j)=>{
+ const start=j===1?[670,240]:j===5?[485,240]:j===6?[540,240]:j===7?[595,240]:p;
+ P[j]=L(L(start,safe[j],arrive),home[j],E(91,99));if(j===8||j===9){P[j][1]=362-101*(E(65,68)-E(91,94));P[j][0]-=42*Math.sin(Math.PI*(E(65,68)-E(91,94)))}
+ });
+ B[0]=z<61?400:80+165*(E(70,70.7)+E(74,74.7)+E(77,77.7))-175*back;
+ if(z>=91)P[4]=L(safe[4],home[4],E(91,96));if(z>=86)P[0]=z<90?L(safe[0],[522,240],E(86,90)):[B[0]-53,240];
+ if(z>=61&&z<86)for(let k=0;k<4;k++){let a=[61,70.7,74.7,77.7][k];if(z<a)continue;for(let y of rows){const q=[80+165*k,y];dot(q,37*(1-E(82,86)),'#7742ad99','#bb91dc');if(z<a+1.5)dot(q,52,'#f193f555','#ffcfed')}}
+ if(z>=86&&z<91)msg='Pools clear · T1 picks up Del’lynar';
+ if(z>=100)msg=z<110?'Time Stop · raid stunned':z<117?'Open Portal':'Encounter complete';
+}
+O.forEach((p,k)=>{let q=p,f=1,zone=true;
+if(z>=30&&z<46){q=z<31?p:home[targets[k]];f=z<31?1-E(30,31):E(31,32)-E(45,46)}
+else if(z>=46&&z<48)f=E(46,48);
+if(z>=60&&z<91){q=z<61?p:[B[0],rows[k<2?k:k+1]];zone=z<61;f=z<61?1-wall:E(61,61.6)-E(85,86)}
+if(z>=91)f=E(98,100)-E(110,112);
+image(q,f,zone)});
+if(z>=110){let f=E(110,112)-E(116,118);dot([498,240],38*f,'#291046','#b27af2',4);dot([498,240],27*f,'#101128','#e7c5ff');B[0]+=98*E(112,116)}
+if(z<60||z>=86&&z<100){line(B,P[active],'#ffda86',2);
+ if(z<60||z>=98)for(let j=2;j<8;j++){const p=P[j],d=Math.hypot(p[0]-B[0],p[1]-B[1]);if(j<5&&d<82&&(z*1.6+j*.33)%1<.24)line(p,L(p,B,.68),'#ffb789',4);if(j>=5)missile(p,B,(z*1.25+j*.33)%1,'#d586ff')}
+}
+const scale=z<61?1-wall:z<62?E(61,61.6):1-E(115,116);
+if(scale>.01){dot(B,25*scale,'#7d457f','#ffc1e5');word(B,'D','#fff',20*scale)}
+P.forEach((p,j)=>{
+if(vul.includes(j))dot(p,20,'#8853bd55','#dfa6ff');
+if(j===active&&(z<60||z>=86&&z<100))dot(p,18,'transparent','#ffda86');
+dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(names[j][0])],'#101321');word(p,names[j],'#101828',12);
+if(loss[j]>.002)bar([p[0],p[1]-26],1-loss[j],29);
+if(z>=100&&z<117)dot(p,17,'#aaeaff44','#c4efff')
+});
+if(orb){dot(orb,11,'#c693ff99','#fff');dot(orb,5,'#fff')}
+bar([400,33],hp/100,230);word([400,17],'Del’lynar · '+Math.ceil(hp)+'%','#eedaff',16);word([400,454],msg,'#ffe3ae',17)
+}
+function shadow(i,u){
+const z=i*10+u,C=x=>Math.max(0,Math.min(1,x)),E=(a,b)=>{let v=C((z-a)/(b-a));return v*v*(3-2*v)},L=(a,b,f)=>a.map((v,j)=>v+(b[j]-v)*f),W=(a,b,c,d)=>E(a,b)-E(c,d);
+const tips=[
+['Back to the wall','Two tanks, two healers and six DPS. The wall limits the knockback from Forceful Kick.','T1 faces Sonya into the wall. Melee stay on her flanks. Leave two ranged players out wide, at least 13 yards from others.'],
+['Kick → Shadow Strike → taunt','The kick knocks T1 back. Shadow Strike then strips 95% of T1’s armour and deals Shadow damage over 14 seconds.','T2 taunts immediately after the strike. Keep healing T1 through the debuff. Swap after every Shadow Strike.'],
+['Blink · Fan of Knives','Sonya jumps to a player. Nearby allies also take the hit and bleed for 15 seconds.','Keep the outer players isolated. Heal the bleed and let the active tank recover Sonya.'],
+['Return to the wall','T2 still has aggro in this example. Blink alone does not start darkness.','Guide Sonya back to the wall. Resume attacks and keep swapping after each Strike.'],
+['Enveloping Shadows · 75%, 50%, 25%','Three times per fight, Sonya hides for about 22 seconds. Everyone takes Shadow damage each second. One full cycle is shown here.','Stack on the tank away from the wall. Rotate healing cooldowns. Small crossed runes are traps that root nearby players for 6 seconds.'],
+['Shadow Barrage · 1 of 3','Sonya appears at the stack. After a 3-second cast she blasts nearby players, knocks them back and leaves a permanent Shadow Pool.','Move together immediately. Get more than 10 yards clear before impact.'],
+['Shadow Barrage · 2 of 3','The second blast targets the new stack. The first purple pool is still dangerous.','Move to the next clean spot together. Keep the pools close to leave room for later darkness phases.'],
+['Shadow Barrage · 3 of 3','The final cast leaves a third pool. Trap of Night can root the group in the blast.','Avoid the crossed runes and run clear one more time. Keep healing until the room brightens.'],
+['Regroup · save fresh ground','The traps fade. All three pools remain. Repeat the same movement at 50% and 25% in fresh sections of the room.','T2 brings Sonya back to the wall. Spread out again. The next two darkness cycles are skipped in this guide.'],
+['Mark of the Raven','One Guardian Effigy wakes after the first darkness. Later, two beams can track players at once. Anyone caught in a beam takes heavy repeated Shadow damage, including its target.','Run ahead of the beam along a clear edge. Never drag it across the raid. Plan a way back to the stack.'],
+['Avatar of Vengeance','After the third darkness, Sonya takes 99% less damage while the Avatar lives. T1 picks it up beside Sonya.','All DPS switch to the Avatar. After Shadow Strike, T1 taunts Sonya and T2 takes the Avatar. Stun the Avatar to help the swap.'],
+['Spirits of Vengeance','More untargetable spirits appear while the Avatar lives. Shadow Sphere hits nearby players for roughly 750 Shadow damage per hit.','Focus the Avatar. Use healing cooldowns as the bolts build up. Keep swapping after each Strike.'],
+['Assimilate · finish Sonya','The Avatar falls and the spirits vanish. Sonya loses her shield and is stunned for about 10 seconds.','Return to Sonya immediately and burst. If she survives, continue tank swaps, dodge beams and keep spread for knives.']];
+['name','what','tip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
+const home=[[400,77],[481,111],[345,130],[361,173],[439,173],[402,265],[163,206],[641,215],[329,231],[474,231]],swap=home.map(p=>p.slice());[swap[0],swap[1]]=[home[1],home[0]];
+const B=[400,127],A=[536,127],add=[[536,77],[400,77],[490,163],[536,187],[582,163],[548,269],[163,206],[641,215],[329,231],[474,231]],post=add.map(p=>p.slice());[post[0],post[1]]=[add[1],add[0]];
+const offsets=[[16,-33],[-16,-33],[-48,0],[-16,0],[16,0],[16,33],[-48,33],[48,33],[-16,33],[48,0]],stack=(x,y)=>offsets.map(([a,b])=>[x+a,y+b]),sites=[98,222,346,470],team=n=>stack(sites[n],378);
+let P=home.map(p=>p.slice()),boss=B,alpha=1,active=z<13||z>=106?0:1,msg=tips[i][0],loss=Array(10).fill(0);
+const move=(a,b,f)=>a.map((p,j)=>L(p,b[j],f)),hp=100-25*C(z/40)-25*E(82,90)-25*E(92,99)-5*E(99,101)-20*E(120,129),ah=1-.38*E(101,110)-.62*E(110,120);
+const bg=ctx.createRadialGradient(400,225,5,400,225,456);bg.addColorStop(0,'#48364e');bg.addColorStop(1,'#171624');ctx.fillStyle=bg;ctx.fillRect(0,0,800,480);
+for(let x=28;x<765;x+=46){ctx.fillStyle='#766477';ctx.fillRect(x,45,43,10)}
+ctx.strokeStyle='#89758a88';ctx.strokeRect(24,55,752,380);
+for(let r of [120,128,182])dot([400,245],r,'transparent','#ecc4e117');
+function bolt(a,b,f,c){dot(L(a,b,f),4,c,'#fff',1)}
+function cast(txt,f){word([400,68],txt,'#ffdd95',15);bar([400,81],f,150)}
+if(z>=10){
+ P=move(home,swap,E(13,16));P[0][1]-=10*W(11,11.5,13,14);P[1][1]+=48*Math.sin(Math.PI*E(13,16));
+ loss[0]=.58*W(12.7,13,14,19);
+ if(i===1)msg=u<2?'Forceful Kick':u<3?'Shadow Strike':'T2 taunts · heal T1';
+}
+if(z>=20&&z<40){
+ P[0][1]+=55*W(30,32,37,39);
+ const lure=[641,168];alpha=1-W(20.5,21.2,21.2,22);
+ if(z>=21.2)boss=L(lure,B,E(33,39));
+ P[1]=z<33?L(swap[1],[641,118],E(30,33)):[boss[0],boss[1]-50];
+ if(z>=22&&z<25){dot(lure,74,'#ff795a26','#ff9b83');for(let j=0;j<12;j++){let a=j*Math.PI/6;line(lure,[641+73*Math.cos(a)*E(22,23),168+73*Math.sin(a)*E(22,23)],'#ffbb87',2)}}
+ loss[7]=.45*W(22.3,22.9,24,34);
+}
+if(z>=40){
+ const dark=W(40,43,80,83);ctx.fillStyle='rgba(6,2,23,'+dark*.73+')';ctx.fillRect(0,55,800,380);
+ alpha=1-dark;
+ const via=stack(196,275);
+ P=move(move(swap,via,E(40,45)),team(0),E(45,49));
+ if(dark>.01){for(let q of [[118,153],[277,107],[596,289]]){dot(q,14,'#4c255e','#efa6ff');word(q,'×','#ffc6ff',19)}
+ loss=loss.map((v,j)=>dark*(.22+.13*Math.sin(z*2+j*.3)))}
+ for(let n=0;n<3;n++){
+ const a=50+n*10,q=[sites[n],378];
+ if(z<a)continue;
+ P=move(team(n),team(n+1),E(a+.1,a+2.95));
+ if(z<a+3){boss=q;alpha=E(a,a+.4);dot(q,65,'#fb667c33','#ff897d');cast('Shadow Barrage · '+(3-z+a).toFixed(1)+'s',(z-a)/3)}
+ else{dot(q,54,'#251432','#c179ea',3);dot(q,43,'#431e53','#884f9c');if(z<a+4)dot(q,65*(1-E(a+3,a+4)),'#fdbbff66')}
+ }
+ if(z>=80){
+ const mid=stack(501,222);P=move(move(team(3),mid,E(80,84)),swap,E(84,89));
+ boss=L([470,378],B,E(80,88));P[1]=L(team(3)[1],swap[1],E(80,85));P[1][0]-=65*Math.sin(Math.PI*E(80,85));
+ }
+}
+if(z>=90&&z<100){
+ for(let j=0;j<2;j++){
+ const a=90+j*3;if(z<a)continue;
+ const idx=6+j,from=home[idx],to=[j?690:90,294],source=[j?751:49,96],end=L(from,to,E(a+.7,99.5));
+ P[idx]=L(from,to,W(a,a+4,98.3,100));
+ dot(source,16,'#5b3966','#f4a3cf');word(source,'E');
+ if(z<97.7){line(source,end,'#d757aa88',10);line(source,end,'#ffc6e7',3);dot(P[idx],20,'transparent','#ffe492');loss[idx]=.28*W(a,a+.35,a+.5,a+2)}
+ }
+ msg=z<93?'One beam · kite outside':'Two beams · keep both lanes clear'
+}
+if(z>=100){
+ P=move(swap,add,E(100,103));if(z>=106){P=move(add,post,E(106,109));P[0][1]+=31*Math.sin(Math.PI*E(106,109))}
+ loss[1]=.6*W(105.6,106,107,110);
+ if(z<120){dot(B,33,'#ae8bee33','#d8aaff');dot(A,24,'#753f7c','#ffc5fc');word(A,'A','#fff',20);bar([601,21],ah,134);word([601,35],'Avatar · '+Math.ceil(ah*100)+'%','#ebc5ff',12);
+ msg=z<105?'T1 picks up Avatar · switch DPS':z<106?'Shadow Strike · T2':z<110?'Swap both targets · stun Avatar':'Ignore spirits · finish Avatar';
+ line(A,P[1-active],'#98ccff',2);
+ if(z>=106&&z<109)word([536,94],'STUN','#ffe382',13)
+ }
+ if(i===11)[[687,160],[690,296],[272,173],[403,304]].forEach((p,j)=>{
+ const a=110+j*2;if(z<a)return;dot(p,13*E(a,a+.45),'#a487d9','#e2d7ff');let h=[7,7,8,5][j];bolt(p,P[h],((z-a)*1.4)%1,'#dcaaff');loss[h]+=.23*E(a,a+1)*(.85+.15*Math.sin(z*5))
+ });
+ if(z>=120){P=move(post,home,E(120,123.6));loss[7]=.4*(1-E(120,122));loss[8]=loss[5]=.2*(1-E(120,122));if(z<121.3)dot(L(A,B,E(120,121.3)),19*(1-E(120,121.3)),'#d799ff');msg=hp?'Sonya stunned · burn now':'Sonya defeated'}
+}
+const fight=z<40||z>=88&&hp>0,aim=z>=100&&z<120?A:boss;
+if(fight&&alpha>.9){
+ if(z<120)line(boss,P[active],'#ffce82',2);
+ for(let j=2;j<8;j++){const p=P[j],f=(z*1.45+j*.31)%1;if(j>=5)bolt(p,aim,f,'#d58aff');else if(f<.35&&Math.hypot(p[0]-aim[0],p[1]-aim[1])<81)line(p,L(p,aim,.66),'#ffba83',5)}
+}
+if(alpha>.01&&hp){dot(boss,24*alpha,'#883c66','#ffbdd6');word(boss,'S','#fff',19*alpha)}
+P.forEach((p,j)=>{
+ if(j===active&&fight&&z<120)dot(p,19,'transparent','#ffdd89');
+ if((j===0&&z>=13&&z<27)||(j===1&&z>=106&&z<120))dot(p,18,'transparent','#dc93ff');
+ dot(p,13,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(names[j][0])],'#12131f');word(p,names[j],'#111729',12);
+ if(loss[j]>.01){bar([p[0],p[1]-21],1-loss[j],25);if(j<8&&i!==9&&i!==4&&!(i>=5&&i<=8))bolt(P[8+j%2],p,(z+j*.11)%1,'#76ea9a')}
+});
+bar([400,21],hp/100,190);word([400,36],'Sonya · '+Math.ceil(hp)+'%','#ffdae6',14);word([400,458],msg,'#ffe4ad',16)
+}
+return {paint,twins,song,shadow}
+})();
+
+const encounters=[frostGuide.paint,elderGuide,spiderGuide,wellGuide,gemGuide.paint,frostGuide.twins,frostGuide.song,frostGuide.shadow];
+function draw(){
+const scenes=data[b][3],i=Math.min(scenes.length-1,Math.floor(t/10)),u=t%10,k=scenes[i][3];
+g.save();encounters[b](i,u);g.restore();
 $('step').textContent='Step '+(i+1)+'/'+scenes.length;
-$('name').textContent=scenes[i][0];$('what').textContent=scenes[i][1];$('tip').textContent=scenes[i][2];
-const expl=$('mechanic-explainer');
+if(b===7){const expl=$('mechanic-explainer');
 if(k==='soDark'){expl.hidden=false;expl.innerHTML='<b>Repeated darkness — only one cycle animated</b><p>This happens at 75%, 50%, and 25% HP. Each cycle has three Shadow Barrages. Every Shadow Pool remains for the entire fight; use fresh space on later cycles.</p>'}
 else if(k==='soAvatar'){expl.hidden=false;expl.innerHTML='<b>Two-boss tank swap</b><p>Keep Sonya and Avatar close. One tank holds each; on Shadow Strike, exchange targets. DPS focus Avatar while Sonya has 99% damage reduction.</p>'}
 else if(k==='soFinish'){expl.hidden=false;expl.innerHTML='<b>Assimilate</b><p>Sonya is stunned for about 10 seconds and takes 15% more damage. If she survives the stun, normal mechanics continue.</p>'}
-else expl.hidden=true;
-$('scene').value=i;$('seek').value=t;
-}
-function draw(){if(b===7){drawSonya();return}if(b===5){drawRavusDarlissa();return}if(b===6){drawDellynar();return}let scenes=data[b][3],i=Math.min(scenes.length-1,Math.floor(t/10)),u=t%10,f=frames[i],k=f.k,m=ease((u-1)/5),bm=k==='relocate'?ease((u-2)/6):m,B=mix(f.old,f.B,bm),angle=f.ang+(f.angle-f.ang)*bm;let pos=f.a.map((q,j)=>f.mid?u<3?mix(q,f.mid[j],ease(u/3)):mix(f.mid[j],f.z[j],ease((u-3)/4)):mix(q,f.z[j],k==='pull'?ease(u/8):k==='relocate'?bm:m));if(k==='web'){let target=f.a[6];pos[6]=target.slice();pos=pos.map((q,j)=>{if(q[2]!==1)return q;let a=f.a[j],dx=a[0]-target[0],dy=a[1]-target[1],d=Math.hypot(dx,dy)||1,v=[target[0]+dx/d*65,target[1]+dy/d*65,1];return u<7?mix(a,v,ease(u/3)):mix(v,a,ease((u-7)/3))})}if(k==='pull')pos=f.a.map((q,j)=>u<1.5?mix(q,f.mid[j],ease(u/1.5)):mix(f.mid[j],f.z[j],ease((u-1.5)/2.5)));if(k==='relocate')pos=f.a.map((q,j)=>safeRoute(q,f.z[j],f.old,bm));if(k==='rotate')pos=b===4?f.a.map((q,j)=>{let th=f.ang+(f.angle-f.ang)*bm,bb=[400+290*Math.cos(th),240+130*Math.sin(th)],base=formation(bb,th);if(f.a[0][0]===f.z[1][0]&&f.a[0][1]===f.z[1][1]){let t=base[0];base[0]=base[1];base[1]=t}return mix(q,base[j],bm)}):f.a.map((q,j)=>safeRoute(q,f.z[j],f.old,bm,65));if(k==='bubble'){let target=f.a[8];pos[8]=target.slice();pos=pos.map((q,j)=>{if(q[2]!==1)return q;let a=f.a[j],dx=a[0]-target[0],dy=a[1]-target[1],d=Math.hypot(dx,dy)||1;let v=[target[0]+dx/d*60,target[1]+dy/d*60,1];return u<6?mix(a,v,ease(u/3)):mix(v,f.z[j],ease((u-6)/4))})}if(b===2&&i>=1){let a=(t-10)*.22+1.8;let j=fixTarget(i);pos[j]=[B[0]+235*Math.cos(a),B[1]+145*Math.sin(a),pos[j][2]]}if(k==='breaker'&&b===4){const hit=Math.min(2,Math.floor(u/3.333)),phase=u-hit*3.333,first=1-f.tank,receiving=(first+hit)%2,takingOver=1-receiving,base=formation(B,angle),front=base[0],rear=base[1],sw=ease((phase-1.35)/1.4);pos[receiving]=mix(front,rear,sw);pos[takingOver]=mix(rear,front,sw);label(phase<1.35?'CRYSTAL BREAKER — HIT '+(hit+1):phase<2.75?'TAUNT — CONFIRM AGGRO':'NEXT HIT — HOLD',400,75,15,'#ffdc85');label('TANK '+(receiving===0?'A':'B')+' TAKES HIT',400,94,13,'#ffb6a4');if(hit===2)label('DEFENSIVE — THIRD HIT',400,112,13,'#ffe08b');if(phase>=1.35&&phase<2.75)circle(pos[takingOver][0],pos[takingOver][1],27,'#f5b04a22','#ffd47d')} if(k==='breaker'&&b!==4){let hit=Math.min(2,Math.floor(u/3)),v=u%3,active=(hit+(f.tank===1?0:1))%2;let front=[B[0]+Math.cos(angle)*65,B[1]+Math.sin(angle)*65,0],side=[B[0]+75,B[1]+15,0];pos[active]=mix(front,[front[0],front[1]-35,0],ease((v-1)/.7));pos[1-active]=mix(side,front,ease((v-1.5)/1));if(v>2)pos[active]=mix(pos[active],side,ease((v-2)/1));}if(k==='totems'||k==='alltotems'){let ts=k==='alltotems'?[[230,125],[570,125],[230,290],[570,290]]:[[230,125],[570,125]],phase=u*ts.length/10,idx=Math.min(ts.length-1,Math.floor(phase));pos=pos.map((q,j)=>{if(q[2]!==1)return q;let near=v=>{let dx=f.a[j][0]-v[0],dy=f.a[j][1]-v[1],d=Math.hypot(dx,dy)||1;return [v[0]+dx/d*55,v[1]+dy/d*55,1]};let start=idx?near(ts[idx-1]):f.a[j],end=near(ts[idx]);return u>9?mix(end,f.z[j],ease(u-9)):mix(start,end,ease((phase-idx)*3))})}if(b===0&&k!=='pull'){let used=[];pos=pos.map(q=>{let v=f.h.some(h=>Math.hypot(q[0]-h[0],q[1]-h[1])<(h[2]||48)+17)?safePoint(q,f.h,used):q;used.push(v);return v})}g.fillStyle='#171a20';g.fillRect(0,0,800,480);oval(400,240,390,230,'#454b50');oval(400,240,365,208,['#697b83','#827252','#555461','#526c70','#514d70'][b]);for(let j=0;j<32;j++){let a=j*6.283/32;oval(400+365*Math.cos(a),240+208*Math.sin(a),15,10,'#41474b')}f.h.forEach(q=>circle(q[0],q[1],q[2]||48,b===4?'#a38bdf88':'#9ce7ff77','#d1e6ff'));if(k==='ice')circle(f.a[5][0],f.a[5][1],50,u<6?'#ed494955':'#9ce7ff77','#ff9977');if(k==='out'||k==='pull')circle(f.old[0],f.old[1],150,k==='out'&&u>2?'#9ce7ff77':'#ee494933',k==='out'&&u>2?'#d1e6ff':'#ff7960');if(k==='rotate'&&b!==4)circle(f.old[0],f.old[1],48,'#a38bdf88','#d1c3ff');if(b===1&&k==='firetotem'){oval(400,240,350,195,'#e9583025');label('FIRE: RAID-WIDE PULSES',400,65,17,'#ffb49c')}
-if(b===1&&k==='windtotem'){circle(B[0],B[1],85,'#e8d8a02c','#d6c28b');label('WIND: ATTACK SPEED UP',400,65,17,'#ffe1a0')}
-if(b===4&&k==='amPulse'){oval(400,240,345,195,'#a66cff35');label('GEODE PULSE — RAID-WIDE ARCANE + DoT',400,67,14,'#efceff')}if(b===4&&k==='amethyst'){circle(B[0],B[1],60,'#bb6af077','#f2b6ff');label('UNSTABLE AMETHYST — MOVE AWAY',400,66,14,'#efceff')}if(b===4&&k==='amFinish')label('REPEAT CYCLE — PRESERVE SAFE SPACE',400,65,14,'#efceff');if(k==='flood'){oval(400,240,350,195,'#4eb9ed44');label('RAID-WIDE DAMAGE',400,65,18,'#ffb49c')}if(k==='tankhit'){circle(pos[f.tank][0],pos[f.tank][1],39,'#ef535577','#ff8d80');label(b===0?'RIME SLAM / BITTER COLD':'TANK DAMAGE',pos[f.tank][0],pos[f.tank][1]-48,16,'#ffb49c');}if(b===3){g.save();g.beginPath();g.arc(400,115,112,0,Math.PI*2);g.setLineDash([9,7]);g.strokeStyle='#e7d99a';g.lineWidth=2.5;g.stroke();g.restore();label('MELEE RANGE: KEEP 1 INSIDE',400,52,12,'#f1dda3');const active=data[3][3][i][3];const pools=[[260,315],[400,315],[540,315]];const firstTears=i===5||i===6,secondTears=i===10,tearsPresent=firstTears||secondTears;const puddlesVisible=(i===6||i===7||i===11);if(i>=2&&i<=7||i>=9){const carriers=i<=7?[5,6,7]:[6,8,9];carriers.forEach(j=>{const q=pos[j];circle(q[0],q[1],38,'#50c8f31e','#5bdfff')});if(active==='power'||active==='wellpower2')label('THREE CARRIERS — KEEP 8 YARDS APART',400,83,13,'#a6edff')}pools.forEach(([x,y],j)=>{const marks=['◆','▲','■'],colors=['#ffb72c','#ff6c64','#57b8ff'];if(puddlesVisible){circle(x,y,29,'#60d98844','#8ce6a1');}circle(x,y,21,'#121820bb',colors[j]);label(marks[j],x,y+8,25,colors[j]);if(tearsPresent){const progress=active==='welladds'?Math.min(1,u/7):1;const ty=active==='welladds'?260+(y-260)*progress:y;circle(x,ty,14,'#d9616c','#ffb6b6');label('T',x,ty+5,13,'#fff');}});if(active==='wellcleanse')label('CLEANSE IN GREEN POOLS',400,80,13,'#b7f2c2');if(active==='wellburn')label('FINAL BURN — EXPECTED BERSERK ~5:00',400,84,14,'#ffdc85')}
-let targets=[];if(['totems','alltotems','adds','bubble','waterEarth','firetotem','windtotem'].includes(k)){targets=k==='firetotem'?[[230,125,'FIRE','#ed6544']]:k==='windtotem'?[[570,125,'WIND','#ddd']]:k==='waterEarth'?[[230,290,'WATER','#52b9ee'],[570,290,'EARTH','#b99a62']]:k==='alltotems'?[[230,125,'FIRE','#ed6544'],[570,125,'WIND','#ddd'],[230,290,'WATER','#52b9ee'],[570,290,'EARTH','#b99a62']]:k==='adds'?[[570,290,'EARTH','#b99a62']]:k==='bubble'?[[230,290,'WATER','#52b9ee']]:[[230,125,'FIRE','#ed6544'],[570,125,'WIND','#ddd']];targets.forEach(([x,y,s,c],j)=>{if((k==='totems'||k==='alltotems')&&u>(j+1)*10/targets.length)return;if(u>=9.5&&k==='bubble')return;circle(x,y,22,c);label(s,x,y-28,13);if(k==='bubble')hp(x,y+27,u<6?1:1-(u-6)/3.5,48);if(k==='adds')hp(x,y+27,1-u/10,48)});if(k==='adds')for(let j=0;j<3;j++)circle(570+(pos[0][0]-570)*m+j*13,290+(pos[0][1]-290)*m,9,'#b99a62');if(k==='bubble'&&u<6){circle(pos[8][0],pos[8][1],33,'#63cfff77','#a5eaff');label('TRAPPED',pos[8][0],pos[8][1]-40,13);pos.forEach(q=>{if(q[2]===2){g.strokeStyle='#ffdc85';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(pos[8][0],pos[8][1]);g.stroke()}})}if(k==='bubble'&&u>=6){if(u<8)label('BUBBLE BROKEN',pos[8][0],pos[8][1]-35,14,'#a5e3a0');if(u<9.5)pos.forEach(q=>{if(q[2]===1||q[2]===2){g.strokeStyle='#ffdc85';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(230,290);g.stroke()}});else label('WATER DESTROYED',230,260,14,'#a5e3a0')}if(k==='adds')pos.forEach(q=>{if(q[2]===1||q[2]===2){g.strokeStyle='#ffdc85';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(570,290);g.stroke()}})}
-function creature(x,y,name,col,spider=false){if(spider)for(let j=0;j<4;j++)for(let s of [-1,1]){g.strokeStyle='#222';g.lineWidth=5;g.beginPath();g.moveTo(x,y+j*5);g.lineTo(x+s*38,y-25+j*18);g.lineTo(x+s*55,y-30+j*22);g.stroke()}oval(x,y,32,40,col);oval(x,y+20,19,19,'#30363e');label(name,x,y-49,14)}if(b!==3&&!['pull','out'].includes(k)){g.beginPath();g.moveTo(...B);g.arc(B[0],B[1],105,angle-.5,angle+.5);g.closePath();g.fillStyle='#e9574938';g.fill();if(k==='breaker')label('FRONTAL',B[0]+Math.cos(angle)*90,B[1]+Math.sin(angle)*90,12)}creature(...B,b===2?'ARRAX':data[b][0].toUpperCase(),['#9db8cc','#9c8150','#a54d28','#66b5c4','#b4a1df'][b],b===2);if(b===2){let q=pos[fixTarget(i)],a=(t-10)*.22+1.8-.48-Math.min(.65,(t-10)*.014),x=i>=1?B[0]+235*Math.cos(a):290,y=i>=1?B[1]+145*Math.sin(a):210;creature(x,y,'KHALITH','#b77832',true);if(i>=1){arrow(x,y,q[0],q[1]);label('FIXATE / SLOWED',x,y+55,12,'#ffdc85')}if(k==='web'&&u<7){circle(pos[6][0],pos[6][1],32,'#ffffff55','#fff');label('TRAPPED',pos[6][0],pos[6][1]-40,13);for(let j of [2,3,4,5]){let q=pos[j];if(q[2]===0)continue;g.strokeStyle='#ffdc85';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(pos[6][0],pos[6][1]);g.stroke()}}if(k==='web'&&u>=7)label('WEB BROKEN',pos[6][0],pos[6][1]-35,13,'#a5e3a0');if(k==='balance'){label('ARRAX',265,54,13,'#ffdfaa');label('KHALITH',535,54,13,'#ffdfaa');g.fillStyle='#3b4650';g.fillRect(172,63,186,12);g.fillRect(442,63,186,12);let final=i>=10,near=i>=9;g.fillStyle='#d45d4e';g.fillRect(172,63,186*(final?0:near?.08:.30),12);g.fillStyle='#d49c4c';g.fillRect(442,63,186*(i>=12?0:final?.06:near?.09:.28),12);if(i===11)label('ENRAGE ~10s AFTER FIRST DEATH',400,101,15,'#ffb49c');else label('BALANCE BOTH HEALTH BARS',400,101,15,'#a5e3a0')}}
-pos.forEach((q,j)=>{let [x,y,r]=q;if(k==='tearTaunt'&&j===0){for(let j=0;j<3;j++){let a=[200+j*190,340],v=mix(a,[B[0]-50+j*50,B[1]+45],ease(u/5));circle(v[0],v[1],12,'#71b8c7');if(u<5)arrow(v[0],v[1],B[0],B[1]);}if(j===0)label('TAUNT ADDS',x,y-30,14,'#ffdc85')}if(k==='flood')circle(x,y,25,'#ef535544','#ff8d80');if(k==='spread'||k==='poison')circle(x,y,k==='spread'?(b===3?43:36):29,k==='poison'&&u<5?'#c0b33a55':'#8be85b22','#a8df75');let dest=f.z[j];if(k==='relocate'){let next=safeRoute(f.a[j],dest,f.old,Math.min(1,bm+.13));if(Math.hypot(x-next[0],y-next[1])>4)arrow(x,y,next[0],next[1])}else if(!(b===1&&r===1&&['totems','alltotems','firetotem','windtotem'].includes(k))&&k!=='breaker'&&k!=='bubble'&&k!=='web'&&!(b===2&&i>=1&&j===fixTarget(i))&&Math.hypot(x-dest[0],y-dest[1])>9)arrow(x,y,dest[0],dest[1]);if((k==='totems'||k==='alltotems')&&r===2&&targets.length){let v=targets[Math.min(targets.length-1,Math.floor(u/10*targets.length))];g.strokeStyle='#ffd078';g.beginPath();g.moveTo(x,y);g.lineTo(v[0],v[1]);g.stroke()}circle(x,y,17,colors[Math.round(r)],'#242b34');label(icons[Math.round(r)],x,y+5,14);if(r===0)label(j===(k==='breaker'?((Math.min(2,Math.floor(u/3))+(f.tank===1?0:1)+(u%3>2?1:0))%2):f.tank)?'MT':'OT',x,y+32,12);if((k==='swap'&&j===f.tank&&u>3)||(k==='breaker'&&u%3>1.5&&j===((Math.min(2,Math.floor(u/3))+(f.tank===1?0:1)+1)%2)))label('TAUNT',x,y-25,14,'#ffdc85')});
-function hp(x,y,v,w=36){g.fillStyle='#20252b';g.fillRect(x-w/2,y,w,5);g.fillStyle=v<.45?'#ff695e':'#79df89';g.fillRect(x-w/2,y,w*Math.max(0,Math.min(1,v)),5)}
-const impact=u>3&&u<8, recover=ease((u-5)/3);
-pos.forEach(([x,y,r],j)=>{let v=1;if(k==='flood'&&impact)v=.42+.58*recover;if(k==='tankhit'&&j===f.tank&&impact)v=.24+.76*recover;if(k==='breaker'&&r===0&&u%3>1&&u%3<2)v=.48;hp(x,y-24,v);if(k==='swap'&&r===0)label(j===f.tank?'TAUNT':'STACKS REMAIN',x,y-38,11,'#ffdc85');if(b===2&&i>=1&&j===fixTarget(i))label('FIXATE',x,y-35,13,'#ffdc85');if(b===3&&[6,7,8].includes(j)){let prev=data[b][3].slice(0,i+1).map(s=>s[3]),start=prev.lastIndexOf('spread'),clear=prev.lastIndexOf('cleanse');if(start>=0&&start>clear||k==='cleanse'&&u<=6)label('POWER ×'+Math.min(20,Math.max(1,Math.floor((t-start*10)/3)+1)),x,y-35,12,'#ffdc85');if(k==='cleanse'&&u>6)label('CLEARED',x,y-35,12,'#a5e3a0')}});
-if(b!==2)hp(B[0],B[1]-65,Math.max(0,1-t/(scenes.length*10-1)),64);if(b===2){hp(B[0],B[1]-65,Math.max(0,1-t/(scenes.length*10-1)),64);let a=(t-10)*.22+1.8-.48-Math.min(.65,(t-10)*.014);hp(i>=1?B[0]+235*Math.cos(a):290,i>=1?B[1]+145*Math.sin(a)-65:145,Math.max(0,1-t/(scenes.length*10-1)),64)}
-if(k==='bubble'&&u<6)hp(pos[8][0],pos[8][1]+42,1-u/6,58);
-if(k==='web'&&u<7){let [x,y]=pos[6];g.strokeStyle='#fff9';g.lineWidth=1.5;for(let n=0;n<8;n++){let a=n*Math.PI/4;g.beginPath();g.moveTo(x,y);g.lineTo(x+32*Math.cos(a),y+32*Math.sin(a));g.stroke()}for(let r of [12,23,32]){g.beginPath();for(let n=0;n<=8;n++){let a=n*Math.PI/4;g.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}g.stroke()}hp(x,y+40,1-u/7,58)}
-if(b===1&&k==='spread'&&u<3){for(let j=0;j<pos.length;j++)for(let l=j+1;l<pos.length;l++){let a=pos[j],z=pos[l];if(Math.hypot(a[0]-z[0],a[1]-z[1])<76){g.strokeStyle='#f7e96b';g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo((a[0]+z[0])/2+8,(a[1]+z[1])/2-8);g.lineTo(z[0],z[1]);g.stroke()}}}
-if(b===3&&k==='tearTaunt')for(let [x,y] of [[200,340],[400,385],[590,340]])circle(x,y,32,'#67d65b44','#a0e58b');
-if(k==='totems'||k==='alltotems'){let idx=Math.min(targets.length-1,Math.floor(u/10*targets.length)),v=targets[idx];if(v){hp(v[0],v[1]+29,1-(u*targets.length/10)%1,50);label('FOCUS '+v[2],400,92,15,'#ffdc85')}}
-if(b===3&&i===1){label('KEEP MELEE OCCUPIED',400,70,17,'#a5e3a0');circle(B[0],B[1],78,'#ffffff08','#a5e3a0')}let warning={spread:'SPREAD',pull:u<2?'PULLED IN':'RUN OUT',out:'STAY OUT',swap:'TAUNT',breaker:'FRONTAL / TAUNT',bubble:u<6?'BREAK BUBBLE':'KILL WATER TOTEM',adds:'KILL EARTH TOTEM',web:'BREAK WEB',flood:'RAID DAMAGE',tankhit:'TANK DAMAGE',rotate:'MOVE BOSS',cleanse:'CLEAR STACKS'}[k];if(warning){g.fillStyle='#171a20dd';g.fillRect(220,8,360,42);label(warning,400,29,19,'#ffdc85');g.fillStyle='#666';g.fillRect(240,36,320,5);g.fillStyle='#ffb65c';g.fillRect(240,36,320*Math.min(1,u/3),5)}
-if(i===scenes.length-1&&u>8){g.fillStyle='#171a20dd';g.fillRect(180,180,440,100);label('ENCOUNTER COMPLETED!',400,240,25,'#a5e3a0')} g.save();g.font='12px Arial, sans-serif';g.textAlign='center';g.fillStyle='#dfcce6';g.fillText('ILLUSTRATIVE — NOT EXACT TIMINGS OR DISTANCES',400,466);g.restore(); $('step').textContent=`Step ${i+1}/${scenes.length}`;$('name').textContent=scenes[i][0];$('what').textContent=scenes[i][1];$('tip').textContent=scenes[i][2];{const box=$('mechanic-explainer');const chill=b===0&&/Rime Slam|Bitter Cold|Tank handoff/i.test(scenes[i][0]);const title=scenes[i][0];const earth=b===1&&/Earth Totem|Manage the four totems/i.test(title);const fire=b===1&&/Fire Totem/i.test(title);const wind=b===1&&/Wind Totem/i.test(title);const water=b===1&&/Water Totem/i.test(title);const khalith=b===2;const amethraxWarning=b===4&&i===0;const well=b===3;const wellDetails=well?({'Berserk — expected around 5:00':'<b>Hotfix note</b><p>Older guides use 4:00. Blizzard extended Berserk by 60 seconds, so ~5:00 is expected but not yet verified in a recent combat log.</p>'})[title]:null;box.hidden=!(chill||earth||fire||wind||water||amethraxWarning||wellDetails||khalith&&/Fixate|Kite|slows|Gallows|Pierce|Blight|overlap|health bars|synchronized|Arrax dies|Enrage/i.test(title));if(wellDetails){box.innerHTML=wellDetails;}else if(amethraxWarning){box.innerHTML='<b>Community report — possible taunt issues (under investigation)</b><p>Multiple player reports describe unreliable or resisted taunts during Amethrax tank swaps, particularly around Crystal Breaker. We have not confirmed whether this is a bug, hit/resist mechanics, or a timing issue. Check combat logs for resisted/missed taunts, coordinate backup tank coverage, and avoid assuming every taunt will land.</p><p>We are monitoring further reports and official fixes and will update this guide as soon as reliable information becomes available. This is a community report, not a confirmed Blizzard bug.</p>';}else if(khalith){const explanations=[
+else expl.hidden=true;}else{const box=$('mechanic-explainer');const chill=b===0&&/Rime Slam|Bitter Cold|Tank handoff/i.test(scenes[i][0]);const title=scenes[i][0];const earth=b===1&&/Earth Totem|Manage the four totems/i.test(title);const fire=b===1&&/Fire Totem/i.test(title);const wind=b===1&&/Wind Totem/i.test(title);const water=b===1&&/Water Totem/i.test(title);const khalith=b===2;const amethraxWarning=b===4&&i===0;const well=b===3;const wellDetails=well?({'Berserk — expected around 5:00':'<b>Hotfix note</b><p>Older guides use 4:00. Blizzard extended Berserk by 60 seconds, so ~5:00 is expected but not yet verified in a recent combat log.</p>'})[title]:null;box.hidden=!(chill||earth||fire||wind||water||amethraxWarning||wellDetails||khalith&&/Fixate|Kite|slows|Gallows|Pierce|Blight|overlap|health bars|synchronized|Arrax dies|Enrage/i.test(title));if(wellDetails){box.innerHTML=wellDetails;}else if(amethraxWarning){box.innerHTML='<b>Community report — possible taunt issues (under investigation)</b><p>Multiple player reports describe unreliable or resisted taunts during Amethrax tank swaps, particularly around Crystal Breaker. We have not confirmed whether this is a bug, hit/resist mechanics, or a timing issue. Check combat logs for resisted/missed taunts, coordinate backup tank coverage, and avoid assuming every taunt will land.</p><p>We are monitoring further reports and official fixes and will update this guide as soon as reliable information becomes available. This is a community report, not a confirmed Blizzard bug.</p>';}else if(khalith){const explanations=[
 ['Fixate','A random player is chased for approximately 20 seconds; the next target is selected roughly every 21 seconds. Keep Khalith slowed.'],
 ['Kite','Keep Khalith near Arrax for cleave, but away from the chased player. Binding Webs on the ground reduce movement speed by 30%.'],
 ['slows','Assign a primary slower and backup before pulling. The next Fixate can target anyone, including the slower or tank.'],
@@ -515,7 +812,7 @@ if(i===scenes.length-1&&u>8){g.fillStyle='#171a20dd';g.fillRect(180,180,440,100)
 ['Arrax dies','If Arrax dies first, Khalith must already be nearly dead. Switch all damage immediately and maintain the slow.'],
 ['Enrage','The survivor enrages roughly 10 seconds after its partner dies. This is an approximate window, not a guaranteed exact countdown.']
 ];const entry=explanations.find(x=>title.toLowerCase().includes(x[0].toLowerCase()));box.innerHTML=entry?'<b>'+entry[0]+' — mechanic details</b><p>'+entry[1]+'</p>':'';}else if(fire){box.innerHTML='<b>Fire Totem — Flame Nova / Kindling Flame</b><p>Flame Nova hits the whole raid approximately every 3 seconds. Each pulse adds a Kindling Flame stack, increasing subsequent damage by 20% of the base damage per stack (additive, not compounded).</p><p>Illustrative example using 460 base damage: pulse 1 = 460, pulse 2 = 552, pulse 3 = 644, pulse 4 = 736, pulse 5 = 828. Actual damage varies with tuning and mitigation. Kill Fire quickly.</p>';}else if(wind){box.innerHTML='<b>Wind Totem — Furious Assault</b><p>Each successful boss melee hit adds a stack granting 10% increased attack speed. At 5 stacks that is +50%; at 10 stacks, +100% attack speed. The stacks reset when Wind Totem dies. Tank: use defensive cooldowns and call for fast single-target damage on Wind.</p>';}else if(water){box.innerHTML='<b>Water Totem — Crushing Waters</b><p>Traps a player and deals Nature damage every 1.5 seconds. Recent guides report approximately 525 damage per tick after tuning; actual damage may vary. The bubble remains even after Water Totem dies, so other players must destroy it to free the target. Free trapped healers immediately.</p>';}else if(earth){box.innerHTML='<b>Earth Totem — Raging Rumblers</b><p>Earth initially summons 4 small rock elementals, then another roughly every 5 seconds while active. The tank collects them; DPS focus the Earth Totem. All its Rumblers disappear when the totem is destroyed.</p><p><b>Do we need two tanks?</b> One tank can handle the boss and Rumblers; a second is optional.</p>';}else if(chill){box.innerHTML=bitterColdExplanation;}}$('scene').value=i;$('seek').value=t}
-function load(){b=+$('boss').value;t=0;playing=false;$('play').textContent='▶ Play';$('scene').innerHTML='';data[b][3].forEach((s,i)=>$('scene').add(new Option(s[0],i)));$('seek').max=data[b][3].length*10-.01;$('source').href=b===0?'https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl':'https://www.method.gg/wow-forever/raids/the-barrow-deeps/'+data[b][1];build();draw()}data.forEach((d,i)=>$('boss').add(new Option(d[0],i)));[].forEach(([name,label])=>{const opt=new Option(label,'coming-'+name);opt.disabled=true;opt.style.color='#9299a4';$('boss').add(opt)});$('boss').onchange=load;$('play').onclick=()=>{if(t>=+$('seek').max-.1)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';draw()};$('seek').oninput=()=>{t=+$('seek').value;draw()};$('scene').onchange=()=>{t=+$('scene').value*10;draw()};$('prev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('next').onclick=()=>{t=Math.min((data[b][3].length-1)*10,(Math.floor(t/10)+1)*10);draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if(playing){t+=d*+$('speed').value;if(t>=+$('seek').max){t=+$('seek').max;playing=false;$('play').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}load();requestAnimationFrame(loop);
+function load(){b=+$('boss').value;t=0;playing=false;$('play').textContent='▶ Play';$('scene').innerHTML='';data[b][3].forEach((s,i)=>$('scene').add(new Option(b===4?gemGuide.tips[i][0]:s[0],i)));$('seek').max=data[b][3].length*10-.01;$('source').href=b===0?'https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl':'https://www.method.gg/wow-forever/raids/the-barrow-deeps/'+data[b][1];draw()}data.forEach((d,i)=>$('boss').add(new Option(d[0],i)));[].forEach(([name,label])=>{const opt=new Option(label,'coming-'+name);opt.disabled=true;opt.style.color='#9299a4';$('boss').add(opt)});$('boss').onchange=load;$('play').onclick=()=>{if(t>=+$('seek').max-.1)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';draw()};$('seek').oninput=()=>{t=+$('seek').value;draw()};$('scene').onchange=()=>{t=+$('scene').value*10;draw()};$('prev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('next').onclick=()=>{t=Math.min((data[b][3].length-1)*10,(Math.floor(t/10)+1)*10);draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if(playing){t+=d*+$('speed').value;if(t>=+$('seek').max){t=+$('seek').max;playing=false;$('play').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}load();requestAnimationFrame(loop);
 </script></div><script>
 (()=>{const $=id=>document.getElementById(id),g=$('oa').getContext('2d');
 const steps=[
