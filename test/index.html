@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.113 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.114 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -87,7 +87,7 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
 #dual section{margin:10px 0;padding:14px}#dual h2{font-size:19px;margin:4px 0}#dual p{margin:6px 0}
 #dual article+article section{border:1px solid #4b8176}#barrow.testing>#seek+div{justify-content:center}
 @media(max-width:800px){#dual{grid-template-columns:1fr;gap:8px}#dual section{font-size:14px}#dual header{margin-bottom:5px}}
-</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.113 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
+</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.114 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
 const $=id=>document.getElementById(id),g=$('arena').getContext('2d');
 function chooseRaid(id){document.getElementById('hyjal').hidden=id!=='hyjal';window.hyjalReset?.();
   // Navigation must work independently of either animation player's state.
@@ -583,7 +583,7 @@ if(i===3){label([623,103],'Hydraulic Press','#bfedff');bar([623,120],E(31,34),13
 P.forEach((p,j)=>{
 let n=stacks[j]||0,loss=(j===0?.57*(E(34,34.4)-E(35,39)):0)+.32*(E(cast,cast+.6)-E(cast+1,cast+6))+n*.013*(1+.45*Math.sin(t*2));
 if(n){dot(p,38,'#5fcbfc18','#70dbff');label([p[0],p[1]-36],'×'+n,'#cff7ff',14)}
-dot(p,15,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#0b1720');label(p,tags[j],'#0b1720',12);if(loss>.01)bar([p[0],p[1]-25],1-loss)
+dot(p,15,['#68aaff','#ff7960','#d58aff','#8bdd78'][(tags[j]==='MT'||tags[j]==='OT')?0:'TMRH'.indexOf(tags[j][0])],'#0b1720');label(p,tags[j],'#0b1720',12);if(loss>.01)bar([p[0],p[1]-25],1-loss)
 });
 let msg=!hp?'Well of Sorrow defeated':i===2?'Power Overwhelming · keep 8 yd clear':v>=0&&v<18?aim===B?'OT positions Tears':'Focus one Tear':i===7||i===11?'Green pool clears blue ring':i===12?'Finish before Berserk':'';
 if(msg)label([400,465],msg,'#d1f4eb',15)
