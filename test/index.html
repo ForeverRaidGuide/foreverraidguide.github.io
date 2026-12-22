@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.110 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.111 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -87,7 +87,7 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
 #dual section{margin:10px 0;padding:14px}#dual h2{font-size:19px;margin:4px 0}#dual p{margin:6px 0}
 #dual article+article section{border:1px solid #4b8176}#barrow.testing>#seek+div{justify-content:center}
 @media(max-width:800px){#dual{grid-template-columns:1fr;gap:8px}#dual section{font-size:14px}#dual header{margin-bottom:5px}}
-</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.110 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
+</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.111 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
 const $=id=>document.getElementById(id),g=$('arena').getContext('2d');
 function chooseRaid(id){document.getElementById('hyjal').hidden=id!=='hyjal';window.hyjalReset?.();
   // Navigation must work independently of either animation player's state.
@@ -521,7 +521,72 @@ if(i===scenes.length-1&&u>8){g.fillStyle='#171a20dd';g.fillRect(180,180,440,100)
 ['synchronized','Aim to kill both within a few seconds. Do not commit to a kill while the other boss still has significant health.'],
 ['Arrax dies','If Arrax dies first, Khalith must already be nearly dead. Switch all damage immediately and maintain the slow.'],
 ['Enrage','The survivor enrages roughly 10 seconds after its partner dies. This is an approximate window, not a guaranteed exact countdown.']
-];const entry=explanations.find(x=>title.toLowerCase().includes(x[0].toLowerCase()));box.innerHTML=entry?'<b>'+entry[0]+' — mechanic details</b><p>'+entry[1]+'</p>':'';}else if(fire){box.innerHTML='<b>Fire Totem — Flame Nova / Kindling Flame</b><p>Flame Nova hits the whole raid approximately every 3 seconds. Each pulse adds a Kindling Flame stack, increasing subsequent damage by 20% of the base damage per stack (additive, not compounded).</p><p>Illustrative example using 460 base damage: pulse 1 = 460, pulse 2 = 552, pulse 3 = 644, pulse 4 = 736, pulse 5 = 828. Actual damage varies with tuning and mitigation. Kill Fire quickly.</p>';}else if(wind){box.innerHTML='<b>Wind Totem — Furious Assault</b><p>Each successful boss melee hit adds a stack granting 10% increased attack speed. At 5 stacks that is +50%; at 10 stacks, +100% attack speed. The stacks reset when Wind Totem dies. Tank: use defensive cooldowns and call for fast single-target damage on Wind.</p>';}else if(water){box.innerHTML='<b>Water Totem — Crushing Waters</b><p>Traps a player and deals Nature damage every 1.5 seconds. Recent guides report approximately 525 damage per tick after tuning; actual damage may vary. The bubble remains even after Water Totem dies, so other players must destroy it to free the target. Free trapped healers immediately.</p>';}else if(earth){box.innerHTML='<b>Earth Totem — Raging Rumblers</b><p>Earth initially summons 4 small rock elementals, then another roughly every 5 seconds while active. The tank collects them; DPS focus the Earth Totem. All its Rumblers disappear when the totem is destroyed.</p><p><b>Do we need two tanks?</b> One tank can handle the boss and Rumblers; a second is optional.</p>';}else if(chill){box.innerHTML=bitterColdExplanation;}}if(b===0)frostPreview.paint(i,u);if(b===1)elderPreview(i,u);$('scene').value=i;$('seek').value=t}
+];const entry=explanations.find(x=>title.toLowerCase().includes(x[0].toLowerCase()));box.innerHTML=entry?'<b>'+entry[0]+' — mechanic details</b><p>'+entry[1]+'</p>':'';}else if(fire){box.innerHTML='<b>Fire Totem — Flame Nova / Kindling Flame</b><p>Flame Nova hits the whole raid approximately every 3 seconds. Each pulse adds a Kindling Flame stack, increasing subsequent damage by 20% of the base damage per stack (additive, not compounded).</p><p>Illustrative example using 460 base damage: pulse 1 = 460, pulse 2 = 552, pulse 3 = 644, pulse 4 = 736, pulse 5 = 828. Actual damage varies with tuning and mitigation. Kill Fire quickly.</p>';}else if(wind){box.innerHTML='<b>Wind Totem — Furious Assault</b><p>Each successful boss melee hit adds a stack granting 10% increased attack speed. At 5 stacks that is +50%; at 10 stacks, +100% attack speed. The stacks reset when Wind Totem dies. Tank: use defensive cooldowns and call for fast single-target damage on Wind.</p>';}else if(water){box.innerHTML='<b>Water Totem — Crushing Waters</b><p>Traps a player and deals Nature damage every 1.5 seconds. Recent guides report approximately 525 damage per tick after tuning; actual damage may vary. The bubble remains even after Water Totem dies, so other players must destroy it to free the target. Free trapped healers immediately.</p>';}else if(earth){box.innerHTML='<b>Earth Totem — Raging Rumblers</b><p>Earth initially summons 4 small rock elementals, then another roughly every 5 seconds while active. The tank collects them; DPS focus the Earth Totem. All its Rumblers disappear when the totem is destroyed.</p><p><b>Do we need two tanks?</b> One tank can handle the boss and Rumblers; a second is optional.</p>';}else if(chill){box.innerHTML=bitterColdExplanation;}}if(b===0)frostPreview.paint(i,u);if(b===1)elderPreview(i,u);if(b===2)spiderPreview(i,u);$('scene').value=i;$('seek').value=t}
+const spiderPreview=(()=>{
+const c=$('frost').getContext('2d'),A=[400,215],home=[[400,154],[338,204],[367,265],[433,265],[462,204],[348,386],[400,380],[452,386],[370,427],[430,427]],tags=['T1','M1','M2','M3','M4','R1','R2','R3','H1','H2'];
+const tips=[
+['T1 holds Arrax in the centre. Melee cover her sides and rear. Ranged and healers group 25–35 yards south.','Assign R3 to slow Khalith and R1 as backup. Keep the circular route clear of white webs.'],
+['Khalith ignores threat and chases the gold-ringed player for about 20 seconds. Anyone can be chosen, even T1.','Call your name and run. Everyone else leaves the route clear. Watch for a new target as Fixate ends.'],
+['Loop close to Arrax so melee can hit Khalith as she passes. The white patches slow players.','Stay ahead of Khalith. Keep damage on Arrax between passes.'],
+['R3 is now the target, so R1 takes over the slow. Keep Khalith slowed throughout the fight.','Warriors can use Hamstring, hunters Wing Clip, shamans Frost Shock or Earthbind, and rogues Crippling Poison.'],
+['If Khalith catches the runner, Coiled Gallows traps them. This example shows a missed slow.','Break the cocoon immediately. Heal the trapped player, restore the slow and switch back to Arrax.'],
+['Arrax uses Dreadful Pierce roughly every 15 seconds, even while Khalith is chasing someone else.','T1 uses a defensive or receives a shield before the hit. Healers restore tank health immediately.'],
+['Ruinous Blight hits everyone, then poisons the raid for 15 seconds. The poison ticks every 3 seconds.','Paladins, druids and shamans cleanse promptly. Heal the initial hit and keep the kite going.'],
+['Pierce can land alongside Blight. Watch T1 take both hits while the runner keeps moving.','Shield T1 before the overlap. Prioritise a tank heal and cleanse, then stabilise the raid.'],
+['Arrax has more health. Focus her while melee hit Khalith on each pass.','Compare both bars. Shift damage to the healthier spider if the gap grows.'],
+['Bring both spiders low before committing to the kill. Keep refreshing the slow.','If Arrax dies first, Khalith should already be close to death. Save enough damage to finish her.'],
+['Arrax falls first in this example. Everyone switches to Khalith.','Melee follow Khalith immediately. The marked player keeps moving and the assigned slow stays active.'],
+['The surviving spider can enrage after roughly 10 seconds. Arrax attacks harder and faster, while Khalith accelerates.','Finish Khalith before enrage. The warning shows the risk if the second kill is late.'],
+['Both spiders are down. The last two kills should be only seconds apart.','One tank on Arrax. Keep Khalith slowed, free trapped players, cleanse Blight and coordinate the finish.']
+];
+const floor=document.createElement('canvas');floor.width=800;floor.height=480;
+const g=floor.getContext('2d'),bg=g.createRadialGradient(400,240,32,400,240,421);bg.addColorStop(0,'#403850');bg.addColorStop(.68,'#272539');bg.addColorStop(1,'#0d101a');g.fillStyle=bg;g.fillRect(0,0,800,480);
+for(let j=0;j<124;j++){let a=j*2.4;g.beginPath();g.ellipse(400+(404+j%22)*Math.cos(a),240+(248+j%16)*Math.sin(a),30,15+j%17,a,0,7);g.fillStyle=['#171924','#25263b','#34324b'][j%3];g.fill();g.strokeStyle='#49445e';g.stroke()}
+function web(d,[x,y],r){d.save();d.translate(x,y);d.strokeStyle='#edf1ff99';d.lineWidth=1.5;for(let n=1;n<=4;n++){d.beginPath();for(let j=0;j<=10;j++){let a=j*Math.PI/5;d.lineTo(Math.cos(a)*r*n/4,Math.sin(a)*r*n/4)}d.stroke()}for(let j=0;j<5;j++){d.rotate(Math.PI/5);d.beginPath();d.moveTo(-r,0);d.lineTo(r,0);d.stroke()}d.restore()}
+for(let v of [[144,172,55],[636,310,54],[177,335,37],[633,147,40]])web(g,v,v[2]);
+function dot([x,y],r,f,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=2;c.stroke()}}
+function line(a,b,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
+function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,8);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
+function spider([x,y],r,f,n,t){for(let side of [-1,1])for(let j=0;j<4;j++){let dy=(j-1.5)*r*.64,m=[x+side*r*1.27,y+dy];line([x,y],m,f,3);line(m,[x+side*(r*1.55+Math.sin(t*6+j)*2),y+dy*1.35+4],f,3)}dot([x,y],r,'#241c31',f);label([x,y],n,f,17)}
+const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),runners=[6,7,5,6,7,5];
+function path(s){let a=s*Math.PI/10;return [400+122*Math.sin(a),215+119*Math.cos(a)]}
+let last=-1;
+return function(i,u){
+if(i!==last){last=i;$('ftitle').textContent=data[2][3][i][0];$('fwhat').textContent=tips[i][0];$('ftip').textContent=tips[i][1]}
+let t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),cycle=Math.min(5,Math.max(0,Math.floor((t-10)/20))),d=t-10-cycle*20,target=runners[cycle],caught=t>=42&&t<46,dead=t>=114,swap=t>=106,active=t>=10&&!dead;
+let phase=t<42?t:t<46?42:t<50?42+(t-46)*2:t;
+let s=phase-10,lag=2-1.10*E(40,42)+1.10*E(46,47),K=path(s-lag);
+if(t<10)K=path(-2);
+if(dead)K=path(102);
+let P=home.map((p,j)=>{if(!active&&t<114)return p;
+if(j===target)return mix(p,path(Math.min(s,104)),E(10+cycle*20,12+cycle*20)*(1-E(114,119)));
+if(cycle&&j===runners[cycle-1])return mix(path(0),p,ease(d/2));
+if(j<5){let theta=[-1.57,3.14,2.27,1.25,.22][j];let q=[K[0]+50*Math.cos(theta),K[1]+50*Math.sin(theta)];return mix(p,q,E(106,108)*(1-E(114,119)))}
+return p});
+let hpA=1-.69*E(0,80)-.25*E(80,100)-.06*E(100,106),hpK=1-.52*E(10,80)-.4*E(80,100)-.02*E(100,106)-.06*E(106,114);
+c.drawImage(floor,0,0);
+for(let [x,n,h,f] of [[246,'Arrax',hpA,'#f8ad93'],[554,'Khalith',hpK,'#ceabff']]){bar([x,34],h,208,f);label([x,19],n+' · '+(h<.00001?'0':Math.ceil(h*100))+'%',f)}
+if(!swap)spider(A,23,'#ffb79b','A',t);
+if(!dead){if(active){c.setLineDash([4,6]);line(K,P[target],'#ffdc8199');c.setLineDash([]);dot(P[target],21,'#ffc44a24','#ffcd56');if(t<40||t>=46)dot(K,24,'#6ddcff18','#86dfff')}
+spider(K,17,'#dab5ff','K',t)}
+let poison=(t>=62&&t<68)||(t>=73&&t<79),hit=(t>=53&&t<58)||(t>=73&&t<78);
+if(i===2||i===8||i===9)for(let j=1;j<5;j++)if(Math.hypot(P[j][0]-K[0],P[j][1]-K[1])<90)dot(mix(P[j],K,(t*2)%1),4,'#ffa87c');
+if(active&&swap)for(let j=5;j<8;j++)if(j!==target)dot(mix(P[j],K,(t*1.75+j*.3)%1),4,'#e4baff');
+if(caught){web(c,P[target],34);bar([P[target][0],P[target][1]-40],1-E(42,46),64);for(let j of [5,6])dot(mix(P[j],P[target],(t*2+j*.35)%1),4,'#fff')}
+if((t>50&&t<53)||(t>70&&t<73)){dot(P[0],22,'#7bdfff3a','#a7eaff');label([400,60],'Dreadful Pierce','#ffbeaf');bar([400,74],E(i*10,i*10+3),112,'#ffab80')}
+P.forEach((p,j)=>{
+let a=t<70?62:73,clean=a+1.2+j*.37,loss=(poison?.29*(1-E(clean,clean+1)):0)+(hit&&j===0?.5*(1-E(t<70?54:74,t<70?58:78)):0)+(caught&&j===target?.4:0);
+if(poison&&t<clean)dot(p,19,'#98f94140','#abef58');
+dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#141622');label(p,tags[j],'#101828',13);
+if(loss>.001)bar([p[0],p[1]-25],1-loss)});
+if(active){label([122,228],'Fixate · '+tags[target],'#ffdc83',17);label([122,251],caught?'Break cocoon':t>=40&&t<42?'Slow lost':'Slow · '+(target===7?'R1':'R3'),caught?'#ffab93':'#99e7ff')}
+if(poison)label([679,224],'Cleanse poison','#c1f482');
+if(swap&&!dead){label([400,194],'Switch to Khalith','#ffdf97',18);label([400,221],'Enrage risk · ~'+Math.ceil(10-(t-106))+'s','#ffab95')}
+if(dead)label([400,215],'Both spiders defeated','#a8f3ce',21)
+}
+})();
+
 const elderPreview=(()=>{
 const c=$('frost').getContext('2d'),B=[400,176],home=[[400,109],[340,186],[375,231],[425,231],[460,186],[137,288],[663,288],[400,394],[297,350],[503,350]],tot=[[254,244],[546,244],[254,126],[546,126]],names=['Fire','Water','Wind','Earth'],colors=['#ff8053','#58ceff','#bfabff','#f4c575'],tags=['T1','M1','M2','M3','M4','R1','R2','R3','H1','H2'];
 const tips=[
@@ -643,7 +708,7 @@ if(!hp)word([400,240],'Chillhowl defeated','#afffd2',24)
 return {paint,setup(on){prev=-1;wrap.hidden=!on;$('barrow').classList.toggle('testing',on);if(on){$('oldview').append(old);$('originalText').append(panel)}else{wrap.before(old);$('barrow').querySelector('.raid-animation-size-barrow').before(panel)}}}
 })();
 
-function load(){b=+$('boss').value;frostPreview.setup(b===0||b===1);$('compareLabel').textContent=(b===1?'ELDER TANGLECLAW':'CHILLHOWL')+' · SAME TIMELINE';t=0;playing=false;$('play').textContent='▶ Play';$('scene').innerHTML='';data[b][3].forEach((s,i)=>$('scene').add(new Option(s[0],i)));$('seek').max=data[b][3].length*10-.01;$('source').href=b===0?'https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl':'https://www.method.gg/wow-forever/raids/the-barrow-deeps/'+data[b][1];build();draw()}data.forEach((d,i)=>$('boss').add(new Option(d[0],i)));[].forEach(([name,label])=>{const opt=new Option(label,'coming-'+name);opt.disabled=true;opt.style.color='#9299a4';$('boss').add(opt)});$('boss').onchange=load;$('play').onclick=()=>{if(t>=+$('seek').max-.1)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';draw()};$('seek').oninput=()=>{t=+$('seek').value;draw()};$('scene').onchange=()=>{t=+$('scene').value*10;draw()};$('prev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('next').onclick=()=>{t=Math.min((data[b][3].length-1)*10,(Math.floor(t/10)+1)*10);draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if(playing){t+=d*+$('speed').value;if(t>=+$('seek').max){t=+$('seek').max;playing=false;$('play').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}load();requestAnimationFrame(loop);
+function load(){b=+$('boss').value;frostPreview.setup(b===0||b===1||b===2);$('compareLabel').textContent=(b===2?'KHALITH & ARRAX':b===1?'ELDER TANGLECLAW':'CHILLHOWL')+' · SAME TIMELINE';t=0;playing=false;$('play').textContent='▶ Play';$('scene').innerHTML='';data[b][3].forEach((s,i)=>$('scene').add(new Option(s[0],i)));$('seek').max=data[b][3].length*10-.01;$('source').href=b===0?'https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl':'https://www.method.gg/wow-forever/raids/the-barrow-deeps/'+data[b][1];build();draw()}data.forEach((d,i)=>$('boss').add(new Option(d[0],i)));[].forEach(([name,label])=>{const opt=new Option(label,'coming-'+name);opt.disabled=true;opt.style.color='#9299a4';$('boss').add(opt)});$('boss').onchange=load;$('play').onclick=()=>{if(t>=+$('seek').max-.1)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';draw()};$('seek').oninput=()=>{t=+$('seek').value;draw()};$('scene').onchange=()=>{t=+$('scene').value*10;draw()};$('prev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('next').onclick=()=>{t=Math.min((data[b][3].length-1)*10,(Math.floor(t/10)+1)*10);draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if(playing){t+=d*+$('speed').value;if(t>=+$('seek').max){t=+$('seek').max;playing=false;$('play').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}load();requestAnimationFrame(loop);
 </script></div><script>
 (()=>{const $=id=>document.getElementById(id),g=$('oa').getContext('2d');
 const steps=[
