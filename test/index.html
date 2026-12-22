@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><small>UNOFFICIAL · ALPHA 0.12.119 DEV</small><style>
+</style><small>UNOFFICIAL · ALPHA 0.12.120 DEV</small><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -87,7 +87,7 @@ html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:af
 #dual section{margin:10px 0;padding:14px}#dual h2{font-size:19px;margin:4px 0}#dual p{margin:6px 0}
 #dual article+article section{border:1px solid #4b8176}#barrow.testing>#seek+div{justify-content:center}
 @media(max-width:800px){#dual{grid-template-columns:1fr;gap:8px}#dual section{font-size:14px}#dual header{margin-bottom:5px}}
-</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.119 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
+</style><div id="dual" hidden><article><header>Original · 0.12.108</header><div id="oldview"></div><div id="originalText"></div></article><article><header>New · 0.12.120 DEV</header><canvas id="frost" width="800" height="480"></canvas><section><small id="compareLabel">CHILLHOWL · SAME TIMELINE</small><h2 id="ftitle"></h2><p id="fwhat"></p><strong id="ftip"></strong></section></article></div><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
 const $=id=>document.getElementById(id),g=$('arena').getContext('2d');
 function chooseRaid(id){document.getElementById('hyjal').hidden=id!=='hyjal';window.hyjalReset?.();
   // Navigation must work independently of either animation player's state.
@@ -929,7 +929,7 @@ const tips=[
 ['Open Portal · victory','Del’lynar opens a portal and escapes. The encounter ends with health remaining.','The escape counts as a kill. There is no final burn.']];
 ['ftitle','fwhat','ftip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
 const z=i*10+u,C=x=>Math.min(1,Math.max(0,x)),E=(a,b)=>{let f=C((z-a)/(b-a));return f*f*(3-2*f)},L=(a,b,f)=>a.map((v,j)=>v+(b[j]-v)*f);
-const home=[[347,240],[488,240],[349,188],[349,292],[263,240],[542,183],[553,240],[542,297],[300,362],[500,362]],P=home.map(p=>p.slice()),safe=[[670,207],[722,157],[670,104],[670,314],[670,157],[722,104],[722,207],[722,314],[670,261],[722,261]],O=[[185,127],[615,127],[185,362],[615,362]],targets=[2,5,8,9],off=[[0,-62],[-62,-30],[-68,0],[68,0]],B=[400,240],rows=[88,164,240,316,392];
+const home=[[347,240],[488,240],[349,188],[349,292],[400,300],[542,183],[553,240],[542,297],[300,362],[500,362]],P=home.map(p=>p.slice()),safe=[[670,207],[722,157],[670,104],[670,314],[670,157],[722,104],[722,207],[722,314],[670,261],[722,261]],O=[[185,127],[615,127],[185,362],[615,362]],targets=[2,5,8,9],off=[[0,-62],[-62,-30],[-68,0],[68,0]],B=[400,240],rows=[88,164,240,316,392];
 let msg=tips[i][0],active=z<18.4||z>=58.4?0:1,hp=100-55*C(z/60)-35*E(94,100),loss=Array(10).fill(0),vul=[],orb=null;
 const bg=ctx.createRadialGradient(400,240,10,400,240,465);bg.addColorStop(0,'#393554');bg.addColorStop(1,'#111528');ctx.fillStyle=bg;ctx.fillRect(0,0,800,480);
 ctx.strokeStyle='#8679a3';ctx.strokeRect(22,50,756,380);
@@ -952,6 +952,11 @@ for(let side of [0,1]){
  if(z<a+3.5){bar([400,136],(z-a)/3.5,146);word([400,119],'Arcane Orb · '+(a+3.5-z).toFixed(1)+'s','#ffdf95');msg='T'+(side+1)+' runs out · line up three blockers'}
  else if(z<a+8.4){orb=[400+d*270*travel,240];msg='Orb charges · '+charges+' / 4'}
  else if(z<a+10){msg='Raid-wide burst · T'+(other+1)+' taunts';dot(P[side],20+200*E(a+8.4,a+10),'#dabaff18','#f3d9ff')}
+}
+if(z>=10&&z<25){
+const f=E(10.15,13.5)-E(20,24.8);
+P[4]=L([400,300],[205,240],f);
+P[4][1]+=54*Math.sin(Math.PI*f);
 }
 if(z>=20&&z<25)P[0][1]-=53*Math.sin(Math.PI*E(20,25));
 const spread=E(31.6,34.5)-E(46,49);
