@@ -9,7 +9,7 @@
 .feedback-box small{display:block;margin-top:8px}
 .feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 #feedback-status{min-height:24px;color:#a5e3a0}
-</style><!-- ALPHA 0.12.125 --><style>
+</style><!-- ALPHA 0.12.128 --><style>
 html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
 .brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
 .brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
@@ -822,57 +822,153 @@ else expl.hidden=true;}else{const box=$('mechanic-explainer');const chill=b===0&
 function load(){b=+$('boss').value;t=0;playing=false;$('play').textContent='▶ Play';$('scene').innerHTML='';data[b][3].forEach((s,i)=>$('scene').add(new Option(b===4?gemGuide.tips[i][0]:s[0],i)));$('seek').max=data[b][3].length*10-.01;$('source').href=b===0?'https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl':'https://www.method.gg/wow-forever/raids/the-barrow-deeps/'+data[b][1];draw()}data.forEach((d,i)=>$('boss').add(new Option(d[0],i)));[].forEach(([name,label])=>{const opt=new Option(label,'coming-'+name);opt.disabled=true;opt.style.color='#9299a4';$('boss').add(opt)});$('boss').onchange=load;$('play').onclick=()=>{if(t>=+$('seek').max-.1)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';draw()};$('seek').oninput=()=>{t=+$('seek').value;draw()};$('scene').onchange=()=>{t=+$('scene').value*10;draw()};$('prev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('next').onclick=()=>{t=Math.min((data[b][3].length-1)*10,(Math.floor(t/10)+1)*10);draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if(playing){t+=d*+$('speed').value;if(t>=+$('seek').max){t=+$('seek').max;playing=false;$('play').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}load();requestAnimationFrame(loop);
 </script></div><script>
 (()=>{const $=id=>document.getElementById(id),g=$('oa').getContext('2d');
-const steps=[
-['Starting positions','Ground phase · 100–65%. Tank pulls to the far wall; raid approaches along a side.','Main tank faces Onyxia into the wall. Melee at flanks, ranged and healers spread to either side; never stand at her head or tail. Assign two off-tanks to guards.','ground'],
-['Pull and threat','Tank establishes aggro before the raid attacks or heals aggressively.','Avoid early global threat: Onyxia may turn and cleave or breathe into the raid.','ground'],
-['Flame Breath / Cleave','Onyxia deals heavy frontal fire damage with Flame Breath and strikes targets in front with Cleave.','Main tank holds her head toward the wall and prepares for burst damage. Melee DPS attack from the flanks, never in front; healers watch the active tank and avoid the frontal cone.','front'],
-['Tail Sweep','Onyxia sweeps players behind her, knocking them away and potentially into the egg nests.','Melee DPS stay at her sides, not directly behind. Tank keeps Onyxia facing the wall; healers and ranged DPS avoid the tail and egg areas.','tail'],
-['Wing Buffet / knockback','Tank stands with back toward the wall to limit knockback.','Brace for knockback and damage. Do not assume Wing Buffet reduces threat; keep Onyxia facing away from the raid.','front'],
-['Takeoff','Air phase · 65–40%. Onyxia is airborne: ranged DPS keep attacking her when safe; melee DPS switch to ground adds. There is no normal melee tanking of Onyxia while she flies.','Off-tanks prepare to pick up whelps and Lair Guards. Main tank stays ready for landing. Healers spread and cover Fireball and add damage; everyone watches for Deep Breath.','air'],
-['Whelps – eggs hatch','Eggs hatch on both sides as Onyxia takes flight; smaller waves may continue in the air and final ground phases. Melee DPS focus on the whelps; ranged DPS help with AoE when needed, then return to Onyxia.','Off-tanks intercept and gather whelps before DPS use AoE. Healers watch the add tanks; everyone stays away from the egg nests.','adds'],
-['Lair Guards – tank pickup','Elite Lair Guards enter from the cave entrance during the air phase. They cast a dangerous Blast Nova. Melee DPS split into two groups and attack each controlled guard from behind, retreating before Blast Nova. Ranged DPS switch from Onyxia when the raid needs faster add kills.','Off-tanks intercept at the entrance, pull guards to separate wall positions and face them away. DPS wait for control, move out for Blast Nova, and healers keep the guard tanks alive.','guards'],
-['Fireball – targeted splash','During the air phase, Fireball strikes a high-threat player and splashes nearby allies; the target loses threat.','Watch Onyxia for her target. The marked player runs away from the group before impact; others stay spread. Tanks prepare to regain threat for landing.','fireball'],
-['Deep Breath – example east/west','One possible flight path, not a fixed sequence. Onyxia flies across the room, breathing along her path.','Watch where Onyxia is facing. Run sideways out of the projected lane before the breath, and do not cross until fire fades.','ew'],
-['Deep Breath – north/south example','Another possible path; direction depends on Onyxia, not on this guide’s step order.','Watch her location and move sideways away from the whole lane.','ns'],
-['Deep Breath – diagonal example','Another possible path; Onyxia does not follow these three examples in a guaranteed order.','Identify her direction and clear the projected fire lane immediately.','diag'],
-['Landing at 40%','Final ground phase · 40–0%. Onyxia lands and returns to the tank wall. Ranged DPS ease off near 42% to prepare for the handoff; melee finish dangerous adds.','Main tank moves back into position and taunts as she lands, re-establishing threat before full raid damage resumes. Off-tanks secure remaining adds; healers prepare for the ground-phase damage.','land'],
-['Reposition','Return to flank formation.','Keep front and tail clear.','ground'],
-['Fear protection','Assign a warrior tank and coordinate Fear Ward between priests.','Use Berserker Rage for a fear when possible; rotate with Fear Ward without wasting both on the same fear. Tremor Totem is backup, not guaranteed instant protection.','fearprep'],
-['Bellowing Roar – Phase 3','Raid-wide fear during Phase 3 can turn the dragon toward the raid or send players into eggs and active lava cracks.','Main tank must resist or break fear, maintain facing, and return immediately to tank spot.','fear'],
-['Tank handoff before fear','When fear protection is unavailable, the backup warrior moves directly in line behind the current main tank (toward Onyxia), then taunts as the old tank steps aside.','Do not taunt while still at the raid flank. Keep Onyxia facing the wall throughout the handoff.','tankswap'],
-['Eruption – Phase 3, after fear','Floor cracks remain hazardous throughout Phase 3. Eruptions pulse around Bellowing Roar, so stand between cracks before each fear.','Move off glowing cracks; healers cover the eruption and restore safe flank positions after fear.','lava'],
-['Final burn – watch for whelps','Phase 3 continues with fear, eruptions and occasional whelps until Onyxia dies.','Off-tanks collect new whelps at the side nests; DPS clear them while everyone avoids cracks and keeps the dragon facing away.','final']];
 let t=0,run=false,last=0;const colors=['#68aaff','#ff7960','#d58aff','#8bdd78'];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const mix=(a,b,m)=>a+(b-a)*m;
-function point(j,air){
-if(j===0)return [400,64];
-if(j===1)return air?[260,335]:[325,125];
-if(j===2)return air?[540,335]:[475,125];
-if(j<17){let n=j-3,side=n<7?-1:1,k=n%7;return air?[400+side*(75+(k%3)*37),195+Math.floor(k/3)*48]:[400+side*(88+(k%2)*35),170+Math.floor(k/2)*46]}
-if(j<32){let n=j-17,side=n<8?-1:1,k=n%8;return air?[400+side*(235+(k%2)*34),130+Math.floor(k/2)*70]:[400+side*(222+(k%2)*38),135+Math.floor(k/2)*72]}
-let n=j-32,side=n<4?-1:1,k=n%4;return air?[400+side*(155+(k%2)*48),175+Math.floor(k/2)*105]:[400+side*(160+(k%2)*45),195+Math.floor(k/2)*105]
+const steps=[
+['Starting positions','40 players in this example. T1 pulls north. T2 and T3 cover the left and right sides.','Stay clear of both egg nests. Move up the flanks and leave the centre lane open for T1.'],
+['Establish threat','T1 takes Onyxia to the north wall and turns her away from the raid.','Wait for a stable threat lead. Melee attack from the sides. Healers cover both groups.'],
+['Flame Breath and Cleave','The orange cone shows the front. Only T1 should be exposed to the breath and cleave.','Heal T1. T2 and T3 attack from the flanks while free. Keep the front clear.'],
+['Tail Sweep','The rear arc is dangerous. A knockback into the eggs can hatch more whelps.','Hold the flanks. Go around the tail when changing sides.'],
+['Wing Buffet','The knockback can cost the tank threat. The wall limits how far T1 moves.','Watch threat and ease off if needed. Keep both backup tanks ready.'],
+['Takeoff · 65%','Onyxia takes flight. The raid spreads and both off-tanks move toward the nests.','Ranged keep attacking when safe. Melee get ready for adds. Assign healing to both sides.'],
+['Whelps · collect before AoE','Whelps hatch from both nests. T2 and T3 meet them before they reach the healers.','Wait for tank control, then help clear the first wave with AoE. Watch for more during flight.'],
+['Lair Guards · Blast Nova','Elite guards enter from the south. Two are shown here. The off-tanks pull them apart and face them away.','Melee attack from behind. Leave the orange circles during the 5-second Blast Nova cast, then return. Ranged help if needed.'],
+['Fireball · spread','Fireball hits the highest-threat player, splashes nearby allies and clears the target’s threat.','Keep roughly 8 yards apart. Give the target space and heal the hit. Track who will have threat on landing.'],
+['Deep Breath · across','The amber strip shows the flight path. Fire sweeps across it after the warning.','Find Onyxia first. Move to the nearest safe side of the strip and wait for the flames to clear.'],
+['Deep Breath · vertical','This is another possible direction. The three examples are not a fixed sequence.','Step sideways out of the lane. Stay away from the egg nests.'],
+['Deep Breath · diagonal','A diagonal flight cuts across both groups. The warning shows where the fire will travel.','Take the shortest safe route out. At about 42%, ease off damage and check threat before landing.'],
+['Landing · 40%','Onyxia lands. Fireballs may have changed who holds threat.','Pause DPS until the tank has control. Anyone above the tank on threat should move to the tank spot to keep her facing north.'],
+['Return to the flanks','T1 holds the wall again. Ground attacks return and the floor cracks become dangerous.','Keep the head and tail clear. T2 and T3 stay close enough to cover T1.'],
+['Prepare for fear','Bellowing Roar can interrupt healing and send players toward eggs or eruptions.','Priests coordinate Fear Ward on the active tank. Warriors can use Berserker Rage. Shamans help their groups with Tremor Totem.'],
+['Bellowing Roar','The purple wave shows fear. A protected tank keeps Onyxia facing the wall while others lose control.','Top up the tank before the roar. Return to your flank and resume healing as soon as control returns.'],
+['Backup tank · example','If T1 lacks fear protection, a protected backup can take over. This is a contingency, not a required rotation.','T2 moves into line with T1 before taking over. Confirm aggro before T1 leaves the wall.'],
+['Eruption','Cracks erupt around Bellowing Roar. The glowing sections show where damage is coming.','Step off the glowing ground. Keep the head and tail clear as you recover from fear.'],
+['Finish · cover both nests','Whelps can still appear. T2 holds Onyxia while T1 covers the left nest and T3 covers the right.','Help clear loose whelps. Keep protecting the tank from fear and avoid eruptions until Onyxia falls.']
+];
+function drawFrame(i,u){
+const c=$('oa').getContext('2d'),z=i*10+u,E=(a,b)=>{let h=clamp((z-a)/(b-a),0,1);return h*h*(3-2*h)},W=(a,b,d,e)=>E(a,b)-E(d,e),L=(p,q,v)=>[mix(p[0],q[0],v),mix(p[1],q[1],v)];
+function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function line(a,b,f,w=2){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function word(q,v,f='#fff',n=15){c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.font='bold '+n+'px system-ui';c.fillText(v,...q)}
+function bar([x,y],h,w=23,f='#93e897'){c.fillStyle='#17111d';c.fillRect(x-w/2-1,y-1,w+2,6);c.fillStyle=f;c.fillRect(x-w/2,y,w*h,4)}
+function shot(a,b,t,col){dot(L(a,b,t),3.4,col,'#fff9',1)}
+const role=j=>j<3?0:j<17?1:j<32?2:3,side=j=>j===1||j>=3&&j<10||j>=17&&j<25||j>=32&&j<36?-1:1;
+const floor=c.createRadialGradient(400,228,16,400,228,418);floor.addColorStop(0,'#513437');floor.addColorStop(1,'#17131e');c.fillStyle=floor;c.fillRect(0,0,800,480);
+c.strokeStyle='#926356';c.strokeRect(23,45,754,396);
+for(let x=58;x<780;x+=68)for(let y=70;y<441;y+=66){dot([x,y],31,'#130f1912','#ffbd8a09',1)}
+for(let s of [-1,1]){
+ let x=400+s*337;dot([x,300],32,'#271627','#996044');for(let n=0;n<7;n++)dot([x+19*Math.sin(n*1.04),300+17*Math.cos(n*1.04)],6,'#eab879','#533531');word([x,300],'Eggs','#ffe2ad',11)
 }
-function label(v,x,y,c='#eee',size=15){g.fillStyle=c;g.font=size+'px system-ui';g.textAlign='center';g.fillText(v,x,y)}
-function circle(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
-function previousPosition(i,j){let k=steps[i][3],air=i>=5&&i<=11,p=point(j,air);if(i>=16&&j===1)p=[400,64];if(i>=16&&j===0)p=[325,125];if(k==='guards'&&(j===1||j===2))p=[400+(j===1?-248:248),312];if(k==='guards'&&j>=3&&j<17){let n=j-3,side=n<7?-1:1,slot=n%7;p=[400+side*(265+(slot%3)*13),225+Math.floor(slot/3)*24]}if(k==='adds'&&(j===1||j===2))p=[400+(j===1?-225:225),305];if(k==='final'&&(j===0||j===2))p=[400+(j===0?-225:225),305];if(k==='tankswap'&&j===1)p=[400,64];if(k==='tankswap'&&j===0)p=[325,125];if(k==='fireball'&&j===21){let side=p[0]<400?-1:1;p=[400+side*325,p[1]+38]};if(['ew','ns','diag'].includes(k)){let angle=k==='ns'?Math.PI/2:k==='diag'?Math.PI/4:0,dx=p[0]-400,dy=p[1]-240,d=-dx*Math.sin(angle)+dy*Math.cos(angle);if(Math.abs(d)<105){let move=(d<0?-1:1)*(116-Math.abs(d));p=[p[0]-Math.sin(angle)*move,p[1]+Math.cos(angle)*move]}}return p}
-function draw(){let i=Math.min(steps.length-1,Math.floor(t/10)),u=t%10,k=steps[i][3],air=i>=5&&i<=11,m=clamp(u/5,0,1),angle=k==='ns'?Math.PI/2:k==='diag'?Math.PI/4:0,breath=['ew','ns','diag'].includes(k);g.fillStyle='#171a20';g.fillRect(0,0,800,480);g.beginPath();g.ellipse(400,240,385,225,0,0,Math.PI*2);g.fillStyle='#493b39';g.fill();for(let side of [-1,1]){for(let n=0;n<8;n++)circle(400+side*(300+n%2*18),350+Math.floor(n/2)*18,8,'#b99760');label('EGGS',400+side*315,435,'#e4c38b')}
-let bx=400,by=145;if(air){bx=breath?400-290*Math.cos(angle)*(1-2*clamp((u-3.5)/5,0,1)):400;by=breath?240-175*Math.sin(angle)*(1-2*clamp((u-3.5)/5,0,1)):95}if(breath&&u<1.8){let f=clamp(u/1.8,0,1);bx=mix(400,bx,f);by=mix(95,by,f)}
-if(breath){g.save();g.translate(400,240);g.rotate(angle);g.fillStyle=u<3.5?'#f3a54b33':'#ff5c3966';g.fillRect(-420,-58,840,116);g.setLineDash(u<3.5?[12,8]:[]);g.strokeStyle=u<3.5?'#ffd58d':'#ff7755';g.lineWidth=3;g.strokeRect(-420,-58,840,116);g.setLineDash([]);if(u>=3.5){let travel=clamp((u-3.5)/5,0,1);g.fillStyle='#ff923caa';g.fillRect(-420+travel*840-48,-58,96,116)}g.restore();label(u<3.5?'DEEP BREATH WARNING – CLEAR THE LANE':'DEEP BREATH – STAY CLEAR UNTIL FIRE PASSES',400,30,'#ffcf86',17)}
-if(k==='front'||k==='tail'){g.beginPath();g.moveTo(bx,by);g.arc(bx,by,125,k==='front'?-2.2:.9,k==='front'?-.9:2.2);g.closePath();g.fillStyle='#ff554966';g.fill()}
-if(i>=12){for(let n=0;n<5;n++){g.strokeStyle='#f78b43';g.lineWidth=7;g.globalAlpha=(k==='fear'||k==='lava'?(.35+.65*Math.pow(Math.sin(u*.9+n*.25),8)):.22);g.beginPath();g.moveTo(80+n*140,260);g.lineTo(120+n*140,310);g.lineTo(90+n*140,355);g.stroke()}g.globalAlpha=1}
-if(k==='fear') {g.strokeStyle='#c4a0ff';g.lineWidth=3;g.beginPath();g.arc(bx,by,40+u*35,0,Math.PI*2);g.stroke()}
-g.fillStyle='#302637';g.beginPath();g.moveTo(bx,by-20);g.lineTo(bx-80,by+15);g.lineTo(bx-45,by+45);g.lineTo(bx,by+20);g.lineTo(bx+45,by+45);g.lineTo(bx+80,by+15);g.closePath();g.fill();g.beginPath();g.ellipse(bx,by,25,45,0,0,Math.PI*2);g.fill();circle(bx,by-40,15,'#302637');label('ONYXIA'+(air?' · AIR':''),bx,by-60,'#ffda91');
-if(k==='guards'){for(let side of [-1,1]){let spawn=[400+side*38,443],pickup=[400+side*290,280],gx=mix(spawn[0],pickup[0],clamp((u-1)/5,0,1)),gy=mix(spawn[1],pickup[1],clamp((u-1)/5,0,1));circle(gx,gy,24,'#b25a3e');label('LAIR GUARD',gx,gy-33,'#ffcf99',12);if(u>5.5){g.strokeStyle=u<8?'#ffdc85':'#ff6b45';g.lineWidth=4;g.beginPath();g.arc(gx,gy,45+(u>=8?12:0),0,Math.PI*2);g.stroke();label(u<8?'BLAST NOVA CAST':'NOVA – KEEP CLEAR',gx,gy+62,'#ffbd89',12)}}label(u<5.5?'TANKS INTERCEPT → SEPARATE WALL POSITIONS':u<8?'BLAST NOVA CAST – LEAVE RADIUS':'BLAST NOVA – STAY OUT',400,460,'#ffbd89',16)}
-if(k==='fireball'){let p=point(21,true),progress=clamp((u-.5)/4,0,1),side=p[0]<400?-1:1;p=[mix(p[0],400+side*325,progress),mix(p[1],p[1]+38,progress)];if(u<5.5){g.strokeStyle='#ffc77a';g.lineWidth=3;g.beginPath();g.arc(p[0],p[1],25,0,Math.PI*2);g.stroke();label('TARGETED',p[0],p[1]-34,'#ffbd89',12)}else if(u<8){circle(p[0],p[1],28+(u-5.5)*11,'#ff9b4877');label('IMPACT',p[0],p[1]-50,'#ffbd89',12)}label(u<5.5?'TARGET RUNS OUT – AVOID SPLASH':'FIREBALL HIT – TARGET THREAT RESET',400,460,'#ffbd89',17)}
-if(k==='adds'||k==='final'){for(let side of [-1,1])for(let n=0;n<(k==='final'?4:8);n++){let hatch=clamp((u-.35*n)/4.5,0,1),ex=400+side*315+(n%2)*side*15,ey=350+Math.floor(n/2)*17,tx=400+side*200+(n%4)*side*7,ty=305+Math.floor(n/4)*16;circle(mix(ex,tx,hatch),mix(ey,ty,hatch),7,'#e5a052')}label(k==='final'?'PHASE 3: OFF-TANKS PICK UP NEW WHELPS':u<5?'EGGS HATCH – TANKS GATHER WHELPS':'WHELPS GROUPED – AoE',400,460,'#ffcf99',16)}
-let positions=[];for(let j=0;j<40;j++){let r=j<3?0:j<17?1:j<32?2:3,p=point(j,air),q=point(j,!air);if(i>=17&&j===1)p=[400,64];if(i>=17&&j===0)p=[325,125];if(i===5||i===12)p=[mix(q[0],p[0],m),mix(q[1],p[1],m)];if(i>0&&i!==5&&i!==12){let old=previousPosition(i-1,j),fade=clamp(u/2.4,0,1);p=[mix(old[0],p[0],fade),mix(old[1],p[1],fade)]}if(breath){let dx=p[0]-400,dy=p[1]-240,d=-dx*Math.sin(angle)+dy*Math.cos(angle);if(Math.abs(d)<105){let move=(d<0?-1:1)*(116-Math.abs(d))*clamp(u/3.2,0,1);p[0]-=Math.sin(angle)*move;p[1]+=Math.cos(angle)*move}}if(k==='fear'&&j!==0){p[0]+=Math.sin(j*3)*10*Math.sin(u/10*Math.PI);p[1]+=Math.cos(j*3)*10*Math.sin(u/10*Math.PI)}
-if(k==='fireball'&&j===21){let progress=clamp((u-.5)/4,0,1),side=p[0]<400?-1:1;p=[mix(p[0],400+side*325,progress),mix(p[1],p[1]+38,progress)]}
-if(k==='guards'&&(j===1||j===2)){let side=j===1?-1:1,dest=[400+side*248,312],progress=clamp((u-1)/5,0,1);p=[mix(p[0],dest[0],progress),mix(p[1],dest[1],progress)]}if(k==='guards'&&j>=3&&j<17){let n=j-3,side=n<7?-1:1,slot=n%7,dest=[400+side*(265+(slot%3)*13),225+Math.floor(slot/3)*24],approach=clamp((u-1.5)/3.5,0,1),retreat=clamp((u-5.2)/1.6,0,1);p=[mix(p[0],dest[0],approach),mix(p[1],dest[1],approach)];p=[mix(p[0],400+side*(330+(slot%2)*8),retreat),mix(p[1],dest[1]-35,retreat)];let returnToGuard=clamp((u-8.3)/1.2,0,1);p=[mix(p[0],dest[0],returnToGuard),mix(p[1],dest[1],returnToGuard)]}
-if(((k==='adds')&&(j===1||j===2))||((k==='final')&&(j===0||j===2))){let side=(k==='final'?j===0:j===1)?-1:1,dest=[400+side*225,305],progress=clamp(u/5,0,1);p=[mix(p[0],dest[0],progress),mix(p[1],dest[1],progress)]}
-if(k==='tankswap'&&j===1){let move=clamp((u-1)/5,0,1);p=[mix(p[0],400,move),mix(p[1],88,move)]}if(k==='tankswap'&&j===0){let move=clamp((u-6)/2.5,0,1);p=[mix(p[0],325,move),mix(p[1],125,move)]}if(k==='tankswap'&&j===1&&u>6){let move=clamp((u-6)/2.5,0,1);p=[mix(p[0],400,move),mix(p[1],64,move)]}
-p[0]=clamp(p[0],35,765);p[1]=clamp(p[1],38,442);positions.push(p)}
-for(let j=0;j<40;j++){let p=positions[j],r=j<3?0:j<17?1:j<32?2:3;circle(...p,10,colors[r],'#171a20');label(['T','M','R','H'][r],p[0],p[1]+3.5,'#fff',10);if(j<3)label(j===(i>16||(i===16&&u>=6)?1:0)?'MT':'OT',p[0],p[1]+22,'#b8d8ff',11);if(k==='guards'&&(j===1||j===2)&&u>5.5){g.strokeStyle='#8ed2ff';g.lineWidth=2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(400+(j===1?-290:290),280);g.stroke()}if(k==='tankswap'&&j===1){label(u<6?'OT MOVES IN':u<8.5?'TAUNT – TAKE OVER':'EXAMPLE: NEW MT',p[0],p[1]-24,'#ffda91',12)}if(k==='fearprep'&&j===0){g.strokeStyle='#ffe49a';g.beginPath();g.arc(...p,15,0,Math.PI*2);g.stroke()}}
-g.save();g.font='12px Arial, sans-serif';g.textAlign='center';g.fillStyle='#dfcce6';g.fillText('ILLUSTRATIVE — NOT EXACT TIMINGS OR DISTANCES',400,466);g.restore();$('os').textContent='Step '+(i+1)+'/'+steps.length;$('on').textContent=steps[i][0];$('ow').textContent=steps[i][1];$('ot').textContent=steps[i][2];$('oscene').value=i;$('oseek').value=t}
+const hp=100-35*E(14,50)-23*E(50,117)-2*E(117,120)-40*E(130,189),air=z>=50&&z<120,act=z<164?0:1;
+let msg=steps[i][0],B=L([400,235],[400,146],E(10,15)),angle=-Math.PI/2,targets=[],loss=Array(40).fill(0),P=[];
+if(air)B=L(B,[400,95],E(50,55));
+if(z>=120)B=L(L([400,95],[400,225],E(120,123)),[400,146],E(123,129));
+const hatch=i===6||i===18,guard=i===7,pack=hatch||guard,at=i*10;
+for(let j=0;j<40;j++){
+ const r=role(j),s=i===18&&j===0?-1:side(j),m=(j-3)%7,n=(j-17)%8,h=(j-32)%4;
+ let ground=r===0?[[400,77],[340,99],[460,99]][j]:r===1?[400+s*(58+26*(m%3)),128+Math.floor(m/3)*28]:r===2?[400+s*(217+48*(n%2)),94+Math.floor(n/2)*48]:[400+s*(140+38*(h%2)),193+Math.floor(h/2)*45];
+ let sky=r===0?[[400,176],[190,317],[610,317]][j]:r===1?[400+s*(82+33*(m%3)),268+Math.floor(m/3)*35]:r===2?[400+s*(196+73*(n%2)),82+Math.floor(n/2)*54]:[400+s*(80+60*(h%2)),157+Math.floor(h/2)*58];
+ let start=[400,300];
+ if(j>0){start=[400+s*(r===0?56:r===1?56+32*(m%3):r===2?212+41*(n%2):148+31*(h%2)),r===0?273:r===1?313+Math.floor(m/3)*34:r===2?283+Math.floor(n/2)*39:331+Math.floor(h/2)*38]}
+ let p=L(L(start,ground,E(j===0?10:11,j===0?15:17)),sky,W(50,57,123,130));
+ if(j===0){p[1]-=19*W(42,42.5,43.5,46);if(i===12)p=L([400,176],[400,77],E(123,129))}
+ if(i===8&&j===21)p=L(p,[49,184],W(80,83,86,89));
+ if(i===15&&j>0){const f=W(152,154,155,159);p=[p[0]+12*f*Math.cos(j*.22),p[1]+12*f*Math.sin(j*.12)]}
+ if(z>=160&&j<2){const f=E(160,163),v=E(164,168);p=j===1?L(L(ground,[400,106],f),[400,77],v):L(ground,[340,99],v);if(j===0)p[1]-=16*Math.sin(Math.PI*v)}
+ if(pack){
+ const q=guard?[400+s*175,341]:[400+s*201,312];targets[s===1?1:0]=q;
+ if(j===2||j===(i===18?0:1)){
+ if(guard){p=L(p,[400+s*59,386],E(70,71.5));p=L(p,[400+s*215,341],E(71.5,73));p=L(p,sky,E(79,80))}
+ else p=L(p,[q[0]+s*39,312],W(at,at+2.5,at+8,at+10))
+ }
+ if(r===1){let a=(m-3)*.32,reach=48+(m%2)*18+(guard?59*W(73.8,76,78.3,79.1):0);p=L(p,[q[0]-s*reach*Math.cos(a),q[1]+(guard&&a>0?Math.min(80,reach*Math.sin(a)):reach*Math.sin(a))],W(at+1.8,at+3.4,guard?79.35:at+8.6,at+10))}
+ }
+ P.push(p)
+}
+if(i>=9&&i<=11){
+ const a=[0,Math.PI/2,Math.PI/4][i-9],dx=Math.cos(a),dy=Math.sin(a),length=i===9?331:i===10?164:230,flight=E(at+4,at+8),warn=W(at,at+1,at+8,at+9),from=[400-length*dx,240-length*dy],to=[400+length*dx,240+length*dy];
+ B=L(L([400,95],from,E(at,at+1)),to,flight);B=L(B,[400,95],E(at+8,at+10));angle=mix(angle,a, warn);
+ c.save();c.beginPath();c.rect(24,46,752,394);c.clip();c.translate(400,240);c.rotate(a);c.globalAlpha=warn;c.fillStyle='#ffaf3738';c.fillRect(-460,-51,920,102);
+ for(let y of [-51,51])line([-460,y],[460,y],'#ffc764',2);
+ if(u>=4){c.fillStyle='#e8532baf';c.fillRect(-length,-51,flight*2*length,102);for(let k=0;k<30*flight;k++)dot([-length+2*length*k/30,30*Math.sin(k*6.8)],12,'#ffb23999')}
+ c.restore();
+ const taken=[];
+ P=P.map(([x,y])=>{const d=(y-240)*dx-(x-400)*dy;const sign=d<0?-1:1;
+ let best=null,score=Infinity;
+ for(let r=0;r<9&&!best;r++)for(let h=-r;h<=r;h++)for(let v=-r;v<=r;v++){
+ if(Math.max(Math.abs(h),Math.abs(v))!==r)continue;
+ const X=x+24*h,Y=y+24*v,dist=h*h+v*v;
+ if(dist>=score||X<42||X>758||Y<65||Y>415||((Y-240)*dx-(X-400)*dy)*sign<69||Math.hypot(Math.abs(X-400)-337,Y-300)<51||taken.some(([a,b])=>Math.hypot(X-a,Y-b)<24))continue;
+ best=[X,Y];score=dist
+ }
+ taken.push(best||[x,y]);return L([x,y],best||[x,y],W(at+.7,at+3.7,at+8.5,at+10))});
+ msg=u<4?'Deep Breath · leave the amber lane':u<8.5?'Stay clear of the flames':'Return to position'
+}
+if(z>=120){
+ for(let s of [-1,1]){let q=[400+s*160,432];for(let k=1;k<8;k++){let next=[400+s*(160+19*(k%2)),432-k*35];line(q,next,i===17?'#ff873a':'#97604e',i===17?5:2);q=next}}
+ if(i===17)P=P.map((p,j)=>j>=32?[p[0]+side(j)*(Math.abs(p[0]-400)>150?11:-27)*W(170,173,177,180),p[1]]:p)
+}
+if(i===2||i===3){
+ const a=i===2?-Math.PI/2:Math.PI/2;c.beginPath();c.moveTo(...B);c.arc(...B,121,a-.61,a+.61);c.closePath();c.fillStyle=u<3?'#f9bf5044':'#ef633d88';c.fill();if(i===2)loss[0]=.54*W(23,23.4,24,28)
+}
+if(i===4)loss[0]=.38*W(42,42.6,43,47);
+if(i===8){let q=P[21];if(u<5){dot(q,35,'#ff793833','#ff9964');dot(L(B,q,E(81,84)),9,'#ffad48','#ffdf86')}loss[21]=.59*W(84,84.4,85,89)}
+if(i===15)dot(B,460*E(151,156),'transparent','#db9aff',3);
+if(i===14||i===15)dot(P[0],18,'#c696fb33','#dabdff');
+if(i===16)msg=u<4?'T2 lines up · fear protection ready':'T2 takes over · T1 moves aside';
+if(hp>0){
+ if(!air&&z>=10)line(B,P[act],'#ffd37b',2);
+ c.save();c.translate(...B);c.rotate(angle+Math.PI/2);
+ for(let s of [-1,1]){c.beginPath();c.moveTo(0,-12);c.lineTo(s*47,-29);c.lineTo(s*33,4);c.lineTo(s*45,20);c.lineTo(0,11);c.closePath();c.fillStyle='#542838';c.fill();c.strokeStyle='#ee9965';c.stroke()}
+ line([0,12],[0,61],'#c87958',6);dot([0,-26],10,'#ed994a');dot([0,0],23,'#311923','#ffb170');word([0,0],'O','#ffdfb7',20);c.restore()
+}
+if(pack)for(let n=0;n<2;n++){
+ const s=n?1:-1,q=targets[n],tank=n?2:i===18?0:1;
+ if(guard){
+ let v=L(L([400+s*29,427],[400+s*59,414],E(70,71.5)),q,E(71.5,73));
+ if(u>=3&&u<8){dot(q,83,'#ff7a3533','#ffbb76');bar([q[0],q[1]+43],(u-3)/5,88,'#ffc958');word([q[0],q[1]+57],'Blast Nova','#ffdda1',12)}
+ if(u>=8&&u<8.3)dot(q,83,'#ff763574','#ffb879');
+ if(u<9.4){dot(v,17,'#8c392d','#ffbd6e');word(v,'G');bar([v[0],v[1]-24],1-.45*E(73,75)-.55*E(78.3,79.4),42)}
+ msg=u<3?'T2 and T3 · collect the guards':u<8?'Blast Nova · move out': 'Finish the guards'
+ }else{
+ for(let k=0;k<8;k++){
+ let f=E(at+k*.19,at+2.9+k*.19),a=k*Math.PI/4,dest=[q[0]+16*Math.cos(a),q[1]+16*Math.sin(a)],v=L([400+s*337,300],dest,f);
+ if(u>k*.19&&u<6.8+k*.22)dot(v,6,'#d05e33','#ffda91',1)
+ }
+ if(u>4.4&&u<8)dot(q,25+9*Math.sin(u*5),'#ca7bff33','#ce91f4')
+ }
+ loss[tank]=.37*W(at+2,at+4,at+6,at+9)
+}
+P.forEach((p,j)=>{
+ let r=role(j),s=side(j),q=pack?targets[s>0?1:0]:B,f=(z*1.32+j*.173)%1;
+ if(hp&&z>16&&(z<117||z>131)&&!(i===15&&u>2&&u<6)){
+ if(r===2&&(!pack||u>4.4&&u<8.4||guard||i===18)){
+ const target=guard||i===18&&j%2?B:q;if(f<.58)shot(p,target,f/.58,'#cf88f8')}
+ if(r===0&&j!==act&&!air&&!pack&&z>=17&&(j===2||z<160||z>=168)&&Math.hypot(p[0]-B[0],p[1]-B[1])<82){
+ const swing=(z*1.16+j*.5)%1;
+ if(swing<.38){
+ const a=Math.atan2(B[1]-p[1],B[0]-p[0])+(swing/.38-.5)*.88;
+ const edge=[p[0]+49*Math.cos(a),p[1]+49*Math.sin(a)];
+ line(L(p,B,.13),edge,'#ffbb65',5);line(L(p,B,.16),edge,'#fff0bc',2);
+ }
+ }
+ if(r===1&&f<.24&&(!air||pack)&&(!pack||u>3.5&&u<9.3)&&Math.hypot(p[0]-q[0],p[1]-q[1])<(pack?72:125))line(p,L(p,q,.64),'#ffc17c',3)
+ }
+ if(loss[j]>.01){bar([p[0],p[1]-18],1-loss[j]);shot(P[s<0?32:36],p,f,'#81f499')}
+});
+P.forEach((p,j)=>{let r=role(j);if(j===act&&!air&&z>=10)dot(p,15,'transparent','#ffe287');dot(p,r===0?12:10,colors[r],'#100f19',1.6);word(p,r===0?'T'+(j+1):'TMRH'[r],'#111425',12)});
+bar([400,28],hp/100,210);word([400,15],'Onyxia · '+Math.ceil(hp)+'%','#ffdcbe',16);
+word([400,459],hp?msg:'Onyxia defeated','#ffe2ac',16);
+$('on').textContent=steps[i][0];$('ow').textContent=steps[i][1];$('ot').textContent=steps[i][2];
+}
+
+function draw(){
+ const i=Math.min(steps.length-1,Math.floor(t/10));
+ drawFrame(i,t%10);
+ $('os').textContent='Step '+(i+1)+'/'+steps.length;
+ $('oscene').value=i;
+ $('oseek').value=t;
+}
 steps.forEach((s,i)=>$('oscene').add(new Option(s[0],i)));$('oseek').max=steps.length*10-.01;$('oseek').oninput=()=>{t=+$('oseek').value;draw()};$('oscene').onchange=()=>{t=+$('oscene').value*10;draw()};$('oprev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('onext').onclick=()=>{t=Math.min((steps.length-1)*10,(Math.floor(t/10)+1)*10);draw()};$('oplay').onclick=()=>{if(t>=+$('oseek').max-.1)t=0;run=!run;$('oplay').textContent=run?'Ⅱ Pause':'▶ Play';draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if($('onyxia').hidden&&run){run=false;$('oplay').textContent='▶ Play'}if(run){t=Math.min(+$('oseek').max,t+d*+$('ospeed').value);if(t>=+$('oseek').max){run=false;$('oplay').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
 })();
 </script><button id="feedback-open" type="button" onclick="openFeedback()">✉ Send Feedback</button>
