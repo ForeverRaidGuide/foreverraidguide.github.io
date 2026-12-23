@@ -124,8 +124,8 @@ canvas{outline:1px solid #62543b}
  #barrow>#arena,#onyxia>#oa,
  #barrow>#seek,#onyxia>#oseek,
  #barrow>#seek+div,#onyxia>#oseek+div,
- #barrow>#seek+div+p,#onyxia>#oseek+div+p,
- #barrow>#seek+div+p+small,#onyxia>#oseek+div+p+small{
+ #barrow>#seek+div+section+p,#onyxia>#oseek+div+section+p,
+ #barrow>#seek+div+section+p+small,#onyxia>#oseek+div+section+p+small{
    box-sizing:border-box;width:var(--guide-width);max-width:100%;
    margin-left:auto;margin-right:auto;display:block;
  }
@@ -142,7 +142,7 @@ canvas{outline:1px solid #62543b}
 
  #barrow>#seek+div,#onyxia>#oseek+div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 
- #barrow>#seek+div+p+small,#onyxia>#oseek+div+p+small{line-height:1.5}
+ #barrow>#seek+div+section+p+small,#onyxia>#oseek+div+section+p+small{line-height:1.5}
 
 }
 
@@ -212,3 +212,20 @@ canvas{outline:1px solid #62543b}
 #hy-seek+div{text-align:center}
 
 .dev {text-align:center;font-size:14px;padding:4px}.dev a {color:#9cede1}
+
+/* Keep changing instructions below the playback controls. */
+:is(#barrow,#onyxia,#hyjal) > h2.mechanic-title {
+  width:var(--guide-width,100%);
+  margin:0 auto;
+  height:2.6em;
+  font-size:clamp(16px,1.4vw,19px);
+  line-height:1.25;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+#hyjal > h2.mechanic-title + canvas {margin-top:0}
+#barrow>section,#onyxia>section,#hyjal>section {overflow-anchor:none}
+section > small:first-child + p {margin-top:6px}
+html {scrollbar-gutter:stable}

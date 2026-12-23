@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WoW Forever Raid Guide – Animated Boss Tactics</title>
 <meta name="description" content="Interactive animated raid guides for WoW Forever. Learn boss mechanics, positioning and tactics for tanks, healers and DPS.">
-<!-- Forever Raid Guide 0.13.2 -->
-<link rel="stylesheet" href="guide-0132/guide.css">
+<!-- Forever Raid Guide 0.13.3 -->
+<link rel="stylesheet" href="guide-0132/guide.css?v=0133">
 <script defer src="guide-0132/drawing.js">
 </script>
 <script defer src="guide-0132/bosses/chillhowl.js">
@@ -341,24 +341,14 @@
 <select aria-label="Hyjal boss">
 <option>Bandalar, Summit Guardian</option>
 </select>
-<section>
-<small id="hy-step">
-</small>
-<h2 id="hy-name">
-</h2>
-<p id="hy-what">
-</p>
-<strong id="hy-tip">
-</strong>
-<p id="hy-note">
-</p>
-</section>
 <div class="raid-animation-size">
 <label for="animation-size-hyjal">Animation size</label>
 <input id="animation-size-hyjal" type="range" min="480" max="1200" step="40" value="800">
 <output id="animation-size-hyjal-value" for="animation-size-hyjal">800 px</output>
 <button type="button" id="animation-size-hyjal-reset">Reset</button>
 </div>
+<h2 class="mechanic-title" id="hy-name">
+</h2>
 <canvas id="hy-arena" width="800" height="520">
 </canvas>
 <input id="hy-seek" type="range" max="90" min="0" step=".01" value="0">
@@ -374,6 +364,17 @@
 <select id="hy-scene">
 </select>
 </div>
+<section>
+<small id="hy-step">
+</small>
+
+<p id="hy-what">
+</p>
+<strong id="hy-tip">
+</strong>
+<p id="hy-note">
+</p>
+</section>
 <p>
 <span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span>
 </p>
@@ -382,22 +383,14 @@
 <div id="onyxia" hidden>
 <h2>Onyxia's Lair</h2>
 <small>40-player animated strategy guide · Positioning and timings are illustrative</small>
-<section>
-<small id="os">
-</small>
-<h2 id="on">
-</h2>
-<p id="ow">
-</p>
-<strong id="ot">
-</strong>
-</section>
 <div class="raid-animation-size">
 <label for="animation-size">Animation size</label>
 <input id="animation-size" type="range" min="480" max="1200" step="40" value="800">
 <output id="animation-size-value" for="animation-size">800 px</output>
 <button type="button" id="animation-size-reset">Reset</button>
 </div>
+<h2 class="mechanic-title" id="on">
+</h2>
 <canvas id="oa" width="800" height="480">
 </canvas>
 <input id="oseek" type="range" min="0" step=".01" value="0">
@@ -413,6 +406,15 @@
 <select id="oscene">
 </select>
 </div>
+<section>
+<small id="os">
+</small>
+
+<p id="ow">
+</p>
+<strong id="ot">
+</strong>
+</section>
 <p>
 <span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span>
 </p>
@@ -422,11 +424,33 @@
 <div>Barrow Deeps · 10 players · 8 guides available</div>
 <select id="boss">
 </select>
+<div class="raid-animation-size-barrow">
+<label for="animation-size-barrow">Animation size</label>
+<input id="animation-size-barrow" type="range" min="480" max="1200" step="40" value="800">
+<output id="animation-size-barrow-value" for="animation-size-barrow">800 px</output>
+<button type="button" id="animation-size-barrow-reset">Reset</button>
+</div>
+<h2 class="mechanic-title" id="name">
+</h2>
+<canvas id="arena" width="800" height="480">
+</canvas>
+<input id="seek" type="range" min="0" step=".01" value="0">
+<div>
+<button id="prev">⏮</button>
+<button id="play">▶ Play</button>
+<button id="next">⏭</button>
+<select id="speed">
+<option value=".5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="2">2×</option>
+</select>
+<select id="scene">
+</select>
+</div>
 <section>
 <small id="step">
 </small>
-<h2 id="name">
-</h2>
+
 <p id="what">
 </p>
 <strong id="tip">
@@ -467,27 +491,6 @@
 </p>
 </aside>
 </section>
-<div class="raid-animation-size-barrow">
-<label for="animation-size-barrow">Animation size</label>
-<input id="animation-size-barrow" type="range" min="480" max="1200" step="40" value="800">
-<output id="animation-size-barrow-value" for="animation-size-barrow">800 px</output>
-<button type="button" id="animation-size-barrow-reset">Reset</button>
-</div>
-<canvas id="arena" width="800" height="480">
-</canvas>
-<input id="seek" type="range" min="0" step=".01" value="0">
-<div>
-<button id="prev">⏮</button>
-<button id="play">▶ Play</button>
-<button id="next">⏭</button>
-<select id="speed">
-<option value=".5">0.5×</option>
-<option value="1" selected>1×</option>
-<option value="2">2×</option>
-</select>
-<select id="scene">
-</select>
-</div>
 <p>
 <span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span>
 </p>
