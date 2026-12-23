@@ -1,991 +1,515 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WoW Forever Raid Guide – Animated Boss Tactics</title><meta name="description" content="Interactive animated raid guides for WoW Forever. Learn boss mechanics, positioning and tactics for tanks, healers and DPS."><style>body{background:#171a20;color:#eee;font:16px system-ui;max-width:900px;margin:auto;padding:16px}button,select{background:#303845;color:white;border:1px solid #596575;padding:10px;border-radius:8px;font:inherit;margin:4px}section{background:#252c36;padding:14px;border-radius:12px;margin:12px 0}h2{color:#ffda91;margin:5px 0}strong{color:#a5e3a0}canvas,input{width:100%}canvas{border-radius:12px}small{color:#b5bfce}a{color:#9acaff}</style><style>
-#feedback-open{position:fixed;right:16px;bottom:18px;z-index:50;background:#a77b38;color:#10151b;font-weight:700;box-shadow:0 5px 25px #0008}
-#feedback-panel{position:fixed;inset:0;z-index:60;background:#080b0edb;display:flex;align-items:center;justify-content:center;padding:14px}
-#feedback-panel[hidden]{display:none}
-.feedback-box{box-sizing:border-box;width:min(100%,520px);max-height:92vh;overflow:auto;background:#242b34;border:1px solid #c09a59;border-radius:14px;padding:20px;box-shadow:0 10px 45px #000a}
-.feedback-box label{display:block;margin:12px 0 5px;font-weight:600}
-.feedback-box select,.feedback-box textarea,.feedback-box input{box-sizing:border-box;width:100%;background:#161d27;color:#fff;border:1px solid #65768c;border-radius:7px;padding:11px;font:inherit}
-.feedback-box textarea{min-height:110px;resize:vertical}
-.feedback-box small{display:block;margin-top:8px}
-.feedback-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
-#feedback-status{min-height:24px;color:#a5e3a0}
-</style><!-- ALPHA 0.12.130 --><style>
-html,body{max-width:100%;overflow-x:hidden;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box}
-.brand-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:720px;margin:14px auto 20px;padding:22px 14px 20px;text-align:center;border:1px solid #80613c;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#47372c 0,#22232b 54%,#171b23 100%);box-shadow:0 8px 28px #0005}
-.brand-crest{display:block;width:clamp(170px,55vw,270px);height:auto;flex:none;filter:drop-shadow(0 3px 13px #d78b3355)}
-.brand-copy{width:100%;min-width:0}.brand-copy h1{font-family:Georgia,serif;text-transform:uppercase;font-size:clamp(23px,5.3vw,40px);line-height:1.14;margin:5px 0 0;color:#f1c77a;text-shadow:0 2px 7px #000;overflow-wrap:break-word}
-.brand-tagline{font-size:clamp(10px,2.5vw,13px);letter-spacing:.08em;color:#e0d3b7;margin:9px 0;overflow-wrap:break-word}
-.brand-credit{font-family:Georgia,serif;color:#e5b96a;margin:7px 0 0;font-size:16px}.brand-credit strong{color:#ffdf9c}
-.test-label{text-align:center}canvas{max-width:100%;height:auto}#raid-home,.raid-grid,.raid-card{max-width:100%;min-width:0}
-@media(max-width:480px){.brand-header{padding:14px 9px}.brand-copy h1{font-size:clamp(21px,6.2vw,29px)}.brand-credit{font-size:14px}}
-</style><style>.brand-header{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;max-width:900px!important;margin:12px auto 20px!important;display:block!important;width:100%!important}.brand-banner{display:block;width:100%;height:auto;max-width:100%;border-radius:12px}.test-label{margin:12px auto 20px;text-align:center}body{overflow-x:hidden}</style><header class="brand-header"><img class="brand-banner" src="../image_a_dark_smoky_fantasy_logo_banner_with_a_go.png" alt="Forever Raid Guide — golden dragon crest, animated tactics for WoW Forever, created by MerDol" loading="eager" decoding="async"></header><style>[hidden]{display:none!important}.raid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}.raid-card{text-align:left;display:flex;flex-direction:column;gap:10px;padding:24px;margin:0;min-height:180px;background:linear-gradient(145deg,#303b43,#222833);cursor:pointer}.raid-card:hover,.raid-card:focus-visible{border-color:#ffda91}.raid-card b{font-size:23px;color:#ffda91}.raid-card span{color:#b5bfce}.raid-card em{font-style:normal;color:#a5e3a0}.raid-card.pending em{color:#ffda91}body{background:radial-gradient(ellipse at top,#27323c 0,#171a20 55%);line-height:1.5}h1{color:#e9d5a5;letter-spacing:.02em}section{border:1px solid #62543b;background:#242b34}button,select{border-color:#756447}button:hover{border-color:#e1bd76}canvas{outline:1px solid #62543b}.raid-grid{grid-template-columns:1fr;max-width:680px;margin:20px auto}.raid-card{padding:0 0 18px;overflow:hidden;border:1px solid #8d7449;border-radius:12px;gap:6px;background:#242b34}.raid-card svg{width:100%;height:auto;max-height:220px;object-fit:cover;display:block}.raid-card b,.raid-card span,.raid-card em{margin:0 18px}.raid-card b{margin-top:8px}#back-raids{margin:8px 0 16px}#raid-home h2{color:#e9d5a5}</style><style>
-/* Test-only: responsive animation sizing, independent of browser text zoom */
-.raid-animation-size{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 8px;color:#d9e0e8}
-.raid-animation-size label{font-size:14px;font-weight:600}
-.raid-animation-size input[type=range]{width:170px;max-width:45vw;accent-color:#d9b46c}
-.raid-animation-size output{min-width:52px;font-size:14px}
-#arena,#oa{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
-@media(min-width:800px){#arena,#oa{width:min(100%,var(--raid-animation-width,720px))}}
-@media(max-width:799px){.raid-animation-size{display:none}}
-</style><style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoW Forever Raid Guide – Animated Boss Tactics</title>
+<meta name="description" content="Interactive animated raid guides for WoW Forever. Learn boss mechanics, positioning and tactics for tanks, healers and DPS.">
+<!-- Forever Raid Guide 0.13.2 -->
+<link rel="stylesheet" href="guide-0132/guide.css">
+<script defer src="guide-0132/drawing.js">
+</script>
+<script defer src="guide-0132/bosses/chillhowl.js">
+</script>
+<script defer src="guide-0132/bosses/elder-tangleclaw.js">
+</script>
+<script defer src="guide-0132/bosses/khalith-the-dreadspinner.js">
+</script>
+<script defer src="guide-0132/bosses/well-of-sorrow.js">
+</script>
+<script defer src="guide-0132/bosses/amethrax.js">
+</script>
+<script defer src="guide-0132/bosses/ravus-and-darlissa.js">
+</script>
+<script defer src="guide-0132/bosses/dellynar-songwood.js">
+</script>
+<script defer src="guide-0132/bosses/sonya-darkhallow.js">
+</script>
+<script defer src="guide-0132/bosses/onyxia.js">
+</script>
+<script defer src="guide-0132/bosses/bandalar.js">
+</script>
+<script defer src="guide-0132/player.js">
+</script>
+<script defer src="guide-0132/app.js">
+</script>
+<script defer src="guide-0132/feedback.js">
+</script>
+</head>
+<body>
 
-@media(min-width:800px){
- #arena,#oa{width:min(100%,var(--raid-animation-width,800px))}
- .raid-animation-size,#seek,#oseek,#barrow>div:has(>button),#onyxia>div:has(>button),#barrow>p,#onyxia>p{width:min(100%,var(--raid-animation-width,800px));margin-left:auto;margin-right:auto}
- .raid-animation-size input[type=range]{flex:1;width:auto;max-width:none;min-width:100px}
-}
-</style><style>
-
-@media (min-width:800px){
- #barrow,#onyxia{--guide-width:min(100%,var(--raid-animation-width,800px))}
- #barrow>section,#onyxia>section,
- #barrow>.raid-animation-size-barrow,#onyxia>.raid-animation-size,
- #barrow>#arena,#onyxia>#oa,
- #barrow>#seek,#onyxia>#oseek,
- #barrow>#seek+div,#onyxia>#oseek+div,
- #barrow>#seek+div+p,#onyxia>#oseek+div+p,
- #barrow>#seek+div+p+small,#onyxia>#oseek+div+p+small{
-   box-sizing:border-box;width:var(--guide-width);max-width:100%;
-   margin-left:auto;margin-right:auto;display:block;
- }
- #barrow>.raid-animation-size-barrow,#onyxia>.raid-animation-size{
-   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
- }
- #barrow>.raid-animation-size-barrow input[type=range],#onyxia>.raid-animation-size input[type=range]{
-   flex:1 1 180px;width:auto;min-width:130px;max-width:none;
- }
- #barrow>#seek,#onyxia>#oseek{display:block}
- #barrow>#seek+div,#onyxia>#oseek+div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
- #barrow>#seek+div+p+small,#onyxia>#oseek+div+p+small{line-height:1.5}
-}
-</style><style>
-
-@media(min-width:800px){
- #back-raids{display:block;margin-left:max(16px,calc((100% - var(--raid-animation-width,800px))/2 - 130px));margin-right:0}
- #barrow>div:first-child,#barrow>#boss,#onyxia>h2,#onyxia>h2+small{
-   margin-left:max(16px,calc((100% - var(--raid-animation-width,800px))/2 - 130px));
- }
- #barrow>#boss{display:block;width:280px;max-width:calc(100% - 32px)}
-}
-</style><style>
-#mechanic-explainer{margin-top:14px;padding:12px 14px;border-left:3px solid #d4aa62;border-radius:7px;background:#19232d;color:#e6e2d8;line-height:1.5}
-#mechanic-explainer b{color:#f1ce8a}
-#mechanic-explainer p{margin:6px 0 0}
-#mechanic-explainer[hidden]{display:none}
-#mechanic-explainer .stack-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
-#mechanic-explainer .stack-table th,#mechanic-explainer .stack-table td{padding:6px 9px;border-bottom:1px solid #394756;text-align:left}
-#mechanic-explainer .stack-table th{color:#f1ce8a}
-</style><style>
-
-@media(min-width:800px){
- #raid-home>h2,#raid-home>p{box-sizing:border-box;width:min(100%,680px);margin-left:auto;margin-right:auto}
-}
-</style><style>@media(prefers-reduced-motion:no-preference){
-.raid-card:is(:hover,:focus-visible) .flare{animation:lightPulse 1.6s ease-in-out infinite alternate}
-.raid-card:is(:hover,:focus-visible) .sparks{animation:emberLift 3s ease-in-out infinite alternate}
-.raid-card:is(:hover,:focus-visible) .mist{animation:caveBreeze 4s ease-in-out infinite alternate}
-@keyframes lightPulse{to{opacity:.66}}
-@keyframes emberLift{to{transform:translateY(-6px);opacity:.55}}
-@keyframes caveBreeze{to{transform:translateX(10px);opacity:.12}}
-}</style><main id="raid-home"><h2>Select your raid</h2><p>Animated boss mechanics and positioning for tanks, healers and DPS.</p><div class="raid-grid"><button class="raid-card" onclick="chooseRaid('barrow')"><svg aria-hidden="true" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="deepSky" x2="0" y2="1"><stop stop-color="#244453"/><stop offset="1" stop-color="#091420"/></linearGradient><radialGradient id="torchLight"><stop stop-color="#ff9c31"/><stop offset="1" stop-color="#ff9c31" stop-opacity="0"/></radialGradient><radialGradient id="caveMoon"><stop stop-color="#63d8ec"/><stop offset="1" stop-color="#63d8ec" stop-opacity="0"/></radialGradient></defs><rect width="360" height="150" fill="url(#deepSky)"/><path d="M0 0L41 27 67 13 125 64 152 41 180 57V150H0Z" fill="#162c38" stroke="none" stroke-width="1"/><path d="M0 14L28 45 68 51 94 76 136 124V150H0Z" fill="#101e29" stroke="none" stroke-width="1"/><path d="M0 121L32 86 54 116 94 102 113 150H0Z" fill="#0b151e" stroke="none" stroke-width="1"/><g transform="translate(360 0) scale(-1 1)"><path d="M0 0L41 27 67 13 125 64 152 41 180 57V150H0Z" fill="#162c38" stroke="none" stroke-width="1"/><path d="M0 14L28 45 68 51 94 76 136 124V150H0Z" fill="#101e29" stroke="none" stroke-width="1"/><path d="M0 121L32 86 54 116 94 102 113 150H0Z" fill="#0b151e" stroke="none" stroke-width="1"/></g><path d="M85 140V77Q180 -19 275 77V140Z" fill="#364950" stroke="#83938d" stroke-width="2"/><path d="M107 140V81Q180 8 253 81V140Z" fill="#091720" stroke="#172c32" stroke-width="5"/><path d="M125 133V89Q180 32 235 89V133Z" fill="#183c4a" stroke="none" stroke-width="1"/><path d="M140 133V97Q180 51 220 97V133Z" fill="#0f2a36" stroke="none" stroke-width="1"/><circle cx="180" cy="113" r="56" fill="url(#caveMoon)"/><path d="M86 79L106 82 106 138 86 138Z" fill="#56676b" stroke="none" stroke-width="1"/><path d="M85 100H107M85 120H107M104 60L119 72M125 46L135 61M150 34L155 52" fill="none" stroke="#172e37" stroke-width="2"/><path d="M81 78H111V85H81ZM79 132H113V141H79Z" fill="#87908a" stroke="none" stroke-width="1"/><path d="M97 89L101 104 97 126 93 104Z" fill="#344f56" stroke="none" stroke-width="1"/><path d="M97 94L99 104 97 115 95 104Z" fill="#92d9d3" stroke="none" stroke-width="1"/><g transform="translate(360 0) scale(-1 1)"><path d="M86 79L106 82 106 138 86 138Z" fill="#56676b" stroke="none" stroke-width="1"/><path d="M85 100H107M85 120H107M104 60L119 72M125 46L135 61M150 34L155 52" fill="none" stroke="#172e37" stroke-width="2"/><path d="M81 78H111V85H81ZM79 132H113V141H79Z" fill="#87908a" stroke="none" stroke-width="1"/><path d="M97 89L101 104 97 126 93 104Z" fill="#344f56" stroke="none" stroke-width="1"/><path d="M97 94L99 104 97 115 95 104Z" fill="#92d9d3" stroke="none" stroke-width="1"/></g><path d="M164 27L180 19 196 27 187 54H173Z" fill="#4c6366" stroke="#99a79a" stroke-width="1"/><path d="M180 25L186 35 180 47 174 35Z" fill="#87ded4" stroke="none" stroke-width="1"/><path d="M160 110h40l8 6h-56Z" fill="#7eabb0" stroke="none" stroke-width="1"/><path d="M152 118h56l8 6h-72Z" fill="#698990" stroke="none" stroke-width="1"/><path d="M144 126h72l8 6h-88Z" fill="#556e78" stroke="none" stroke-width="1"/><path d="M136 134h88l8 6h-104Z" fill="#435663" stroke="none" stroke-width="1"/><path d="M128 142h104l8 6h-120Z" fill="#354450" stroke="none" stroke-width="1"/><g class="mist" opacity=".24"><path d="M25 138Q65 113 130 127T290 120L332 134Q198 132 179 141Z" fill="#89bdc6" stroke="none" stroke-width="1"/></g><path d="M65 123V80" fill="none" stroke="#936940" stroke-width="5"/><path d="M54 77H76L70 89H60Z" fill="#ab8051" stroke="none" stroke-width="1"/><g class="flare"><circle cx="65" cy="69" r="47" fill="url(#torchLight)"/><path d="M64 79Q49 71 62 56L64 63 69 45Q84 74 64 79Z" fill="#ff9e39" stroke="none" stroke-width="1"/><path d="M65 78Q57 73 66 60Q75 75 65 78Z" fill="#fff5a1" stroke="none" stroke-width="1"/></g><path d="M0 150V137L21 127 43 140 80 135 123 150Z" fill="#09131e" stroke="none" stroke-width="1"/><g transform="translate(360 0) scale(-1 1)"><path d="M65 123V80" fill="none" stroke="#936940" stroke-width="5"/><path d="M54 77H76L70 89H60Z" fill="#ab8051" stroke="none" stroke-width="1"/><g class="flare"><circle cx="65" cy="69" r="47" fill="url(#torchLight)"/><path d="M64 79Q49 71 62 56L64 63 69 45Q84 74 64 79Z" fill="#ff9e39" stroke="none" stroke-width="1"/><path d="M65 78Q57 73 66 60Q75 75 65 78Z" fill="#fff5a1" stroke="none" stroke-width="1"/></g><path d="M0 150V137L21 127 43 140 80 135 123 150Z" fill="#09131e" stroke="none" stroke-width="1"/></g></svg><b>The Barrow Deeps</b><span>10 players · 8 encounters · 8 guides available</span><em>Open raid guide →</em></button><button class="raid-card pending" onclick="chooseRaid('onyxia')"><svg aria-hidden="true" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emberSky" x2="0" y2="1"><stop stop-color="#301928"/><stop offset="1" stop-color="#af4935"/></linearGradient><radialGradient id="molten"><stop stop-color="#ff992b"/><stop offset="1" stop-color="#ff992b" stop-opacity="0"/></radialGradient></defs><rect width="360" height="150" fill="url(#emberSky)"/><circle cx="185" cy="113" r="102" fill="url(#molten)"/><path d="M0 100L37 76 65 101 92 84 166 130H0Z" fill="#6b3034" stroke="none" stroke-width="1"/><path d="M0 85L24 105 69 116 109 105 166 137H0Z" fill="#371e29" stroke="none" stroke-width="1"/><g transform="translate(360 0) scale(-1 1)"><path d="M0 100L37 76 65 101 92 84 166 130H0Z" fill="#6b3034" stroke="none" stroke-width="1"/><path d="M0 85L24 105 69 116 109 105 166 137H0Z" fill="#371e29" stroke="none" stroke-width="1"/></g><path d="M0 126L82 117 143 128 234 118 360 126V150H0Z" fill="#e66325" stroke="none" stroke-width="1"/><path d="M0 132L116 126 78 136 288 126 209 136 352 140 47 146Z" fill="#ffb84b" stroke="none" stroke-width="1"/><path d="M178 87L116 39 39 15 74 69 18 51 54 94 109 116 164 108Z" fill="#432536" stroke="#e59762" stroke-width="1.6"/><path d="M158 95L109 48 54 25 93 77 35 62 105 102Z" fill="#85404a" stroke="none" stroke-width="1"/><path d="M171 101L103 44 131 93 72 66 111 112 156 106Z" fill="#2c1e30" stroke="none" stroke-width="1"/><path d="M170 97L109 46 44 17M148 99L76 69 24 54" fill="none" stroke="#f4a26d" stroke-width="1.5"/><path d="M0 118L33 111 60 131 99 137 129 150H0Z" fill="#1b1723" stroke="none" stroke-width="1"/><g transform="translate(360 0) scale(-1 1)"><path d="M178 87L116 39 39 15 74 69 18 51 54 94 109 116 164 108Z" fill="#432536" stroke="#e59762" stroke-width="1.6"/><path d="M158 95L109 48 54 25 93 77 35 62 105 102Z" fill="#85404a" stroke="none" stroke-width="1"/><path d="M171 101L103 44 131 93 72 66 111 112 156 106Z" fill="#2c1e30" stroke="none" stroke-width="1"/><path d="M170 97L109 46 44 17M148 99L76 69 24 54" fill="none" stroke="#f4a26d" stroke-width="1.5"/><path d="M0 118L33 111 60 131 99 137 129 150H0Z" fill="#1b1723" stroke="none" stroke-width="1"/></g><path d="M127 130L147 108 131 104 156 83 138 79 164 63 141 25 178 51 210 20 201 54 215 71 235 83 228 96 203 91 217 107 231 104 217 116 190 101 179 132Z" fill="#201a2a" stroke="#efac77" stroke-width="1.6"/><path d="M151 124L178 78 167 65 182 60 196 80 222 85 196 83 173 121Z" fill="#523245" stroke="none" stroke-width="1"/><path d="M186 56L205 31 198 53ZM170 54L149 34 162 55Z" fill="#c58a63" stroke="none" stroke-width="1"/><path d="M191 67L208 71 195 76Z" fill="#ffdf79" stroke="none" stroke-width="1"/><path d="M214 93L218 100 221 94M223 95L225 100 228 95" fill="#ffe4b5" stroke="none" stroke-width="1"/><circle cx="225" cy="86" r="1.6" fill="#fa9854"/><g class="flare"><path d="M211 98L237 99 277 111 246 108 273 125 231 111 246 122Z" fill="#ff8f32" stroke="none" stroke-width="1"/><path d="M212 98L253 106 235 105 248 112Z" fill="#fff079" stroke="none" stroke-width="1"/></g><g class="sparks"><circle cx="15" cy="25" r="0.48" fill="#ffc267"/><circle cx="88" cy="56" r="0.8999999999999999" fill="#ffc267"/><circle cx="161" cy="87" r="1.3199999999999998" fill="#ffc267"/><circle cx="234" cy="118" r="0.48" fill="#ffc267"/><circle cx="307" cy="47" r="0.8999999999999999" fill="#ffc267"/><circle cx="30" cy="78" r="1.3199999999999998" fill="#ffc267"/><circle cx="103" cy="109" r="0.48" fill="#ffc267"/><circle cx="176" cy="38" r="0.8999999999999999" fill="#ffc267"/><circle cx="249" cy="69" r="1.3199999999999998" fill="#ffc267"/><circle cx="322" cy="100" r="0.48" fill="#ffc267"/><circle cx="45" cy="29" r="0.8999999999999999" fill="#ffc267"/><circle cx="118" cy="60" r="1.3199999999999998" fill="#ffc267"/><circle cx="191" cy="91" r="0.48" fill="#ffc267"/><circle cx="264" cy="122" r="0.8999999999999999" fill="#ffc267"/><circle cx="337" cy="51" r="1.3199999999999998" fill="#ffc267"/><circle cx="60" cy="82" r="0.48" fill="#ffc267"/><circle cx="133" cy="113" r="0.8999999999999999" fill="#ffc267"/><circle cx="206" cy="42" r="1.3199999999999998" fill="#ffc267"/><circle cx="279" cy="73" r="0.48" fill="#ffc267"/><circle cx="2" cy="104" r="0.8999999999999999" fill="#ffc267"/><circle cx="75" cy="33" r="1.3199999999999998" fill="#ffc267"/><circle cx="148" cy="64" r="0.48" fill="#ffc267"/><circle cx="221" cy="95" r="0.8999999999999999" fill="#ffc267"/></g></svg><b>Onyxia's Lair</b><span>1 encounter · 3 phases</span><em>Open raid guide →</em></button><button class="raid-card" onclick="chooseRaid('hyjal')"><svg aria-hidden="true" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="peakSky" x2="0" y2="1"><stop stop-color="#102835"/><stop offset="1" stop-color="#689483"/></linearGradient><radialGradient id="forestLight"><stop stop-color="#98ffd1"/><stop offset="1" stop-color="#98ffd1" stop-opacity="0"/></radialGradient></defs><rect width="360" height="150" fill="url(#peakSky)"/><circle cx="180" cy="72" r="91" fill="url(#forestLight)"/><path d="M0 116L58 38 79 62 105 27 169 109 180 150H0Z" fill="#365660" stroke="none" stroke-width="1"/><path d="M0 116L58 38 47 76 64 65 28 110 105 27 88 85 107 65 145 118Z" fill="#263f4b" stroke="none" stroke-width="1"/><path d="M39 63L58 38 75 58 58 51 54 59 51 55ZM81 59L105 27 129 58 107 44 101 56 97 47Z" fill="#abcac0" stroke="none" stroke-width="1"/><path d="M0 93L64 76 120 102 180 122V150H0Z" fill="#24483f" stroke="none" stroke-width="1"/><g transform="translate(0 125) scale(1.3)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(16 132) scale(1.22)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(32 139) scale(1.1400000000000001)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(48 125) scale(1.06)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(64 132) scale(0.98)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(80 139) scale(0.9)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(96 125) scale(0.8200000000000001)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(112 132) scale(0.74)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(128 139) scale(0.66)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(360 0) scale(-1 1)"><path d="M0 116L58 38 79 62 105 27 169 109 180 150H0Z" fill="#365660" stroke="none" stroke-width="1"/><path d="M0 116L58 38 47 76 64 65 28 110 105 27 88 85 107 65 145 118Z" fill="#263f4b" stroke="none" stroke-width="1"/><path d="M39 63L58 38 75 58 58 51 54 59 51 55ZM81 59L105 27 129 58 107 44 101 56 97 47Z" fill="#abcac0" stroke="none" stroke-width="1"/><path d="M0 93L64 76 120 102 180 122V150H0Z" fill="#24483f" stroke="none" stroke-width="1"/><g transform="translate(0 125) scale(1.3)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(16 132) scale(1.22)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(32 139) scale(1.1400000000000001)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(48 125) scale(1.06)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(64 132) scale(0.98)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(80 139) scale(0.9)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(96 125) scale(0.8200000000000001)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(112 132) scale(0.74)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g><g transform="translate(128 139) scale(0.66)"><path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/></g></g><path d="M0 146L46 118 97 130 175 111 240 130 318 117 360 135V150H0Z" fill="#102729" stroke="none" stroke-width="1"/><path d="M119 138L160 119 170 96 131 67 170 83 174 37 187 75 231 51 192 91 222 84 190 105 201 121 242 139 189 129 180 141 169 128Z" fill="#553e33" stroke="#a58354" stroke-width="1.3"/><path d="M130 134L173 116 178 83 183 117 204 131 181 123Z" fill="#b0884d" stroke="none" stroke-width="1"/><g transform="translate(180 34) scale(1.0333333333333334)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/></g><g transform="translate(144 52) scale(1)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#236049" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#579960" stroke="none" stroke-width="1"/></g><g transform="translate(215 48) scale(1.0333333333333334)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/></g><g transform="translate(119 70) scale(0.6)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#236049" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#579960" stroke="none" stroke-width="1"/></g><g transform="translate(239 67) scale(0.6)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/></g><g transform="translate(163 61) scale(0.8333333333333334)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#236049" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#579960" stroke="none" stroke-width="1"/></g><g transform="translate(200 60) scale(0.7333333333333333)"><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/><path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/></g><g class="flare"><circle cx="181" cy="100" r="24" fill="url(#forestLight)"/><path d="M181 89L185 99 181 110 177 99Z" fill="#cdffe0" stroke="none" stroke-width="1"/></g><g class="sparks"><circle cx="83" cy="36" r="0.55" fill="#baffbe"/><circle cx="120" cy="63" r="1.55" fill="#baffbe"/><circle cx="157" cy="90" r="0.55" fill="#baffbe"/><circle cx="194" cy="117" r="1.55" fill="#baffbe"/><circle cx="231" cy="45" r="0.55" fill="#baffbe"/><circle cx="268" cy="72" r="1.55" fill="#baffbe"/><circle cx="101" cy="99" r="0.55" fill="#baffbe"/><circle cx="138" cy="126" r="1.55" fill="#baffbe"/><circle cx="175" cy="54" r="0.55" fill="#baffbe"/><circle cx="212" cy="81" r="1.55" fill="#baffbe"/><circle cx="249" cy="108" r="0.55" fill="#baffbe"/><circle cx="286" cy="36" r="1.55" fill="#baffbe"/><circle cx="119" cy="63" r="0.55" fill="#baffbe"/><circle cx="156" cy="90" r="1.55" fill="#baffbe"/><circle cx="193" cy="117" r="0.55" fill="#baffbe"/><circle cx="230" cy="45" r="1.55" fill="#baffbe"/><circle cx="267" cy="72" r="0.55" fill="#baffbe"/><circle cx="100" cy="99" r="1.55" fill="#baffbe"/><circle cx="137" cy="126" r="0.55" fill="#baffbe"/><circle cx="174" cy="54" r="1.55" fill="#baffbe"/></g></svg><b>Hyjal Summit</b><span>20 players · 13 encounters · 1 guide available</span><em>Open raid guide →</em></button></div></main><button id="back-raids" hidden onclick="chooseRaid('')">← All raids</button><style>#hyjal{width:min(100%,var(--raid-animation-width,800px));margin:auto}#hyjal canvas,#hy-seek,#hyjal .raid-animation-size{display:block;width:100%;box-sizing:border-box;margin:10px auto}#hyjal canvas{height:auto;border-radius:14px}#hyjal select{max-width:95%}#hy-note{border-left:3px solid #d2ab69;padding:8px 12px;background:#171d23}#hyjal h2{color:#ffe1a4;margin:6px 0}#hy-seek+div{text-align:center}</style><div id="hyjal" hidden>Hyjal Summit · 20 players · 1 of 13 guides available<br><select aria-label="Hyjal boss"><option>Bandalar, Summit Guardian</option></select><section><small id="hy-step"></small><h2 id="hy-name"></h2><p id="hy-what"></p><strong id="hy-tip"></strong><p id="hy-note"></p></section><div class="raid-animation-size"><label for="animation-size-hyjal">Animation size</label><input id="animation-size-hyjal" type="range" min="480" max="1200" step="40" value="800"><output id="animation-size-hyjal-value" for="animation-size-hyjal">800 px</output><button type="button" id="animation-size-hyjal-reset">Reset</button></div><canvas id="hy-arena" width="800" height="520"></canvas><input id="hy-seek" type="range" max="90" min="0" step=".01" value="0"><div><button id="hy-prev" aria-label="Previous step">⏮</button><button id="hy-play">▶ Play</button><button id="hy-next" aria-label="Next step">⏭</button><select id="hy-speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="hy-scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Movement, timing and health are illustrative. Each step lasts 10 seconds at normal speed.</small></div><div id="onyxia" hidden><h2>Onyxia's Lair</h2><small>40-player animated strategy guide · Positioning and timings are illustrative</small><section><small id="os"></small><h2 id="on"></h2><p id="ow"></p><strong id="ot"></strong></section><div class="raid-animation-size"><label for="animation-size">Animation size</label><input id="animation-size" type="range" min="480" max="1200" step="40" value="800"><output id="animation-size-value" for="animation-size">800 px</output><button type="button" id="animation-size-reset">Reset</button></div><canvas id="oa" width="800" height="480"></canvas><input id="oseek" type="range" min="0" step=".01" value="0"><div><button id="oprev">⏮</button><button id="oplay">▶ Play</button><button id="onext">⏭</button><select id="ospeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="oscene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative sequence, not exact timers or distances. Example roster: 3 tanks, 8 healers, 29 DPS. Positioning is illustrative; timings, damage and raid composition may vary.</small></div><div id="barrow" hidden><div>Barrow Deeps · 10 players · 8 guides available</div><select id="boss"></select><section><small id="step"></small><h2 id="name"></h2><p id="what"></p><strong id="tip"></strong><aside id="mechanic-explainer" hidden><b>What are Bitter Cold stacks?</b><p>Each Rime Slam adds one Bitter Cold stack. Each stack increases damage taken from subsequent Rime Slams by 2%.<table class="stack-table"><thead><tr><th>Stacks</th><th>Extra Rime Slam damage</th></tr></thead><tbody><tr><td>5</td><td>+10%</td></tr><tr><td>10</td><td>+20%</td></tr><tr><td>15</td><td>+30%</td></tr><tr><td>20</td><td>+40%</td></tr><tr><td>25</td><td>+50%</td></tr></tbody></table><p>Stacks persist through the fight, including after a tank swap. Coordinate swaps and defensive cooldowns based on tank survival and healer mana.</p></p></aside></section><div class="raid-animation-size-barrow"><label for="animation-size-barrow">Animation size</label><input id="animation-size-barrow" type="range" min="480" max="1200" step="40" value="800"><output id="animation-size-barrow-value" for="animation-size-barrow">800 px</output><button type="button" id="animation-size-barrow-reset">Reset</button></div><canvas id="arena" width="800" height="480"></canvas><input id="seek" type="range" min="0" step=".01" value="0"><div><button id="prev">⏮</button><button id="play">▶ Play</button><button id="next">⏭</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="scene"></select></div><p><span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span></p><small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a></small><script>
-const $=id=>document.getElementById(id),g=$('arena').getContext('2d');
-function chooseRaid(id){document.getElementById('hyjal').hidden=id!=='hyjal';window.hyjalReset?.();
-  // Navigation must work independently of either animation player's state.
-  const home=document.getElementById('raid-home');
-  const back=document.getElementById('back-raids');
-  const barrow=document.getElementById('barrow');
-  const onyxia=document.getElementById('onyxia');
-  if(home)home.hidden=Boolean(id);
-  if(back)back.hidden=!id;
-  if(barrow)barrow.hidden=id!=='barrow';
-  if(onyxia)onyxia.hidden=id!=='onyxia';
-  if(typeof playing!=='undefined')playing=false;
-  const play=document.getElementById('play');
-  if(play)play.textContent='▶ Play';
-  window.scrollTo(0,0);
-}
-const data=[
-['Chillhowl','chillhowl',2,[['Positioning','Keep the boss near the edge.','Tank faces boss away from raid.','base'],['Stalagmite Upheaval','Nearby players can overlap damage.','SPREAD: keep 5 yards apart; move only if needed.','spread'],['Snowlder Toss','A targeted snowball hits the marked location.','Move locally out of the marked area.','ice'],['Frigid Squall','Blizzard and inward pull occur together.','Run outward immediately; be beyond 20 yards before the channel ends.','pull'],['Furious Smash','A large attack follows the pull.','Everyone must be beyond 20 yards, including tanks.','out'],['Snowdrift / Relocation','The smash leaves dangerous ice.','Tank moves Chillhowl along the edge; follow on clean ground.','relocate'],['Bitter Cold','Tank stacks increase incoming danger.','Swap tanks; keep the boss facing away.','swap']]],
-['Elder Tangleclaw','elder-tangleclaw',1,[['Chain Lightning','Lightning jumps to nearby players.','Maintain 5+ yards of separation.','spread'],['Summon Totem','Two elemental totems appear.','Focus Fire before Wind in this example.','totems'],['Crushing Waters','A random player is trapped in a bubble; a healer is shown in this example.','DPS free the trapped healer first, then destroy Water Totem to prevent further bubbles. The free healer covers the raid. Kill Earth Totem next.','bubble'],['Call of the Earth','Earth totem summons Rumblers.','Tank collects Rumblers; DPS destroy Earth Totem after Water Totem if no higher priority target remains.','adds'],['Totemic Resurgence','At 30% health all four elements become active.','Use cooldowns; free key trapped players, then Fire, Wind, Water, Earth.','alltotems']]],
-['Khalith the Dreadspinner','khalith-the-dreadspinner',1,[['Positioning','Arrax is tanked; Khalith is not.','Assign a slow and backup slow.','base'],['Fixate','Khalith chases a selected player.','Kite around Arrax; keep Khalith slowed.','kite'],['Coiled Gallows','If caught, a player is trapped in webbing.','Destroy the web immediately.','web'],['Ruinous Blight','Poison affects the raid.','Players with poison cleansing remove it.','poison'],['Boss priority','Both enemies must die close together.','Balance damage between Arrax and Khalith.','balance']]],
-['Well of Sorrow','well-of-sorrow',1,[['Violent Swell','Leaving melee empty is dangerous.','Keep at least one player in melee range.','base'],['Power Overwhelming','Affected players need separation.','Keep 8 yards apart.','spread'],['Corrupted Tears','Adds leave cleansing pools when killed.','Kill Tears in separate positions.','tears'],['Clear stacks','Green pools remove dangerous stacks.','Move affected players into a nearby pool when needed.','cleanse'],['Merciless Flood / Hydraulic Press','Heavy incoming damage.','Prepare raid healing and tank defensives; maintain melee presence.','flood']]],['Amethrax','amethrax',2,[["Pre-pull — clear room and assign tanks","Clear the room. Two tanks, two healers and six DPS. Choose clockwise movement.","Active tank against the outer wall; off-tank and all DPS behind boss. Healers and ranged toward room center.","base"],["Geode Pulse 1 — opening pulse","Raid-wide Arcane damage plus a five-second damage-over-time effect; small crystals react.","Healers top the raid. Avoid standing on small crystals.","amPulse"],["Geode Pulse 2 — second pulse","Second raid-wide Arcane pulse. It cannot be outranged.","Top everyone between pulses and prepare for tank hits.","amPulse"],["Amethyst Attunement — first crystal","Small crystals pull inward and a permanent Unstable Amethyst appears at the boss.","Avoid moving crystals and get away from the large crystal.","amethyst"],["Move clockwise — first crystal","The permanent crystal damages anyone nearby. Move Amethrax only far enough along the wall to clear its damage zone. NEXT: Crystal Breaker hits three times. Each hit knocks back the active tank and resets their threat.","TANK SWAPS: Tank A takes hit 1 → Tank B taunts and takes hit 2 → Tank A taunts and takes hit 3 → Tank B taunts afterward. Confirm each taunt succeeds before the previous tank disengages. Use a defensive for hit 3; keep everyone else behind the boss.","rotate"],["Crystal Breaker ×3 — after first crystal","Three frontal strikes: knockback, threat reset and Jagged Wounds (+50% next Breaker damage for 20 seconds).","Taunt after EACH hit: A takes hit 1, B takes hit 2, A takes hit 3; B taunts afterward. Confirm aggro. Defensive on hit 3. Only active tank in front.","breaker"],["Amethyst Expulsion — next crystal","Small crystals scatter; another permanent Unstable Amethyst appears where the boss stands.","Leave the danger zone and remain behind the boss.","amethyst"],["Move clockwise — second crystal","The old crystals remain dangerous and the available room shrinks.","Move only as far as necessary, keeping the active tank against the wall.","rotate"],["Next cycle — Geode Pulse ×2","Two more Arcane raid pulses with short damage-over-time effects.","Healers top everyone between pulses; DPS stay behind.","amPulse"],["Next Amethyst Attunement","Another permanent Unstable Amethyst grows where the boss stands.","Leave the crystal; keep clear of the frontal during movement.","amethyst"],["Move clockwise — preserve space","Walk the boss farther along the agreed wall route.","Keep the active tank against the wall; no players cross the frontal.","rotate"],["Next Crystal Breaker ×3","Three heavy frontal hits again, with knockback, threat reset and Jagged Wounds.","Taunt after every hit: tank B → A → B if alternating. Defensive for the tank taking two hits.","breaker"],["Next Amethyst Expulsion","Another permanent crystal appears. The room is running out of safe space.","Move away and prepare to rotate again.","amethyst"],["Finish — repeat the cycle","Repeat: two Geode Pulses, Attunement, three Breakers, Expulsion.","Tanks swap every punch; healers cover pulses and spikes; DPS keep up damage while avoiding crystals.","amFinish"]]]];
-data[1][3].unshift(['Starting Positions','One tank holds the boss; spread the raid before pulling.','Keep 5+ yards between players. Melee stay in attack range.','base']);
-data[3][3].unshift(['Starting Positions','Keep the boss occupied.','Tank stays in melee range; spread the raid. No scheduled tank swap.','base']);
-data[3][3][1]=['Violent Swell','An empty melee range triggers heavy raid damage.','Tank stays in melee range throughout the fight.','base'];
-data[3][3].splice(4,0,['Taunt Corrupted Tears','Adds threaten healers as they spawn.','Tank picks up the adds without leaving melee range. DPS cleave them down.','tearTaunt']);
-data[3][3].push(['Hydraulic Press','Heavy instant Frost damage on the tank.','Heal the active tank; use a defensive or health potion if needed. No tank swap required.','flood']);
-data[4][3][1]=['Crystal Breaker','Frontal hits knock back the tank and reset threat.','Other tank taunts promptly after each hit; alternate tanks. Raid stays behind.','breaker'];
-data.forEach(d=>{if(d[3][0][0]==='Positioning')d[3][0][0]='Starting Positions'});
-data.forEach(d=>{let n=d[2];d[3][0][1]=`${n===1?'One tank':'Two tanks'}, two healers and ${n===1?'seven':'six'} DPS. `+d[3][0][1]});
-data[0][3][0][2]+=' Healers stay centrally behind the boss, spaced apart, and follow each relocation. Swap for Bitter Cold; both tanks escape toward the right.';
-data[1][3][0][1]='One tank, two healers and seven DPS. Tank holds Elder Tangleclaw facing away; healers stand centrally behind the boss, DPS spread to either side.'; data[1][3][0][2]='Maintain 5+ yards of separation. Keep both healers in range of the entire raid so either can cover if the other is trapped. Melee stay in attack range. No scheduled swap shown.';
-data[2][3][0][2]='Assign a primary and backup slow on Khalith. Tank Arrax; no scheduled swap shown.';
-data[2][3][2][2]='DPS attack the web around the trapped player; keep the fixated player kiting Khalith.';
-data[3][3][6]=['Merciless Flood','Heavy raid-wide damage.','Healers prepare group healing; tank maintains melee presence.','flood'];
-data[3][3][7][3]='tankhit';
-data[4][3][0][2]+=' Alternate taunts during Crystal Breaker.';
-
-[2,3,4].forEach(i=>{data[i][3][0][2]+=' Healers start centrally behind the boss, spaced apart, and adjust for mechanics and healing range.'});
-data.push(['Ravus and Darlissa','ravus-and-darlissa',2,[['Starting positions','Two tanks pull Ravus and Darlissa to opposite ends of the room. They share one health pool.','Keep the bosses 40+ yards apart. Split DPS; healers stand between the groups, outside both novas but in healing range.','rdStart'],['Love Crazed — keep apart','The bosses empower each other if they come within roughly 15 yards.','Maintain separation for the entire encounter.','rdApart'],['Passion Nova','Both bosses cast a Shadow nova reaching roughly 30 yards.','Healers avoid both novas where possible. Each DPS group stays with its boss.','rdNova'],['Ravish — tank damage','Both tanks receive periodic heavy Ravish hits.','Top both tanks before hits. Save defensives when healers are charmed (mind-controlled: they temporarily lose control and walk toward a boss).','rdRavish'],['Out With a Bang — move out','Marked players explode after a delay and leave persistent damaging pools.','Carry marks to the outer wall away from the raid; overlap new pools with old ones where safe.','rdBang'],['Out With a Bang — persistent pools','Pools remain dangerous after the explosion.','Return to your group without crossing the pools.','rdPools'],['Primal Attraction — break both charms','Each boss mind-controls one player, who loses control and walks toward that boss. If they reach about 15 yards, Heartbreak can kill them. Damage the charmed player to roughly 50% health to break the mind control.','DPS immediately switch to charmed teammates. Use direct damage and slows, roots or stuns; avoid DoTs. Once freed, players return to their groups. Tanks can step back slightly if needed.','rdCharm'],['Repeat the mechanics','Ravish, Passion Nova, Out With a Bang and Primal Attraction repeat.','Maintain separation and keep the tanks healthy. Rescue charmed players immediately.','rdRepeat'],['Finish — shared health','Both bosses die together when their shared health reaches zero.','Keep following the mechanics until both die.','rdFinish']]]);
-data.push(["Del'lynar Songwood","dellynar-songwood",2,[
-["Starting positions","Two tanks, two healers and six DPS. Del'lynar stays near the centre. The four purple circles marked I are Arcane Images — untargetable copies of the boss that cannot be damaged.","Split into two groups: tank + healer + three DPS on each side. Leave a clear Orb lane through the three DPS.","dsStart"],
-["Arcane Orb — first group","Arcane Orb has four charges and targets the active tank. Each player intercepted removes one charge, to a minimum of one.","Tank 1 moves out through the melee-side trio. Once Orb locks onto Tank 1, Tank 2 taunts; three assigned DPS intercept before the raid-wide burst.","dsOrb1"],
-["Arcane Vulnerability / tank swap","Orb interceptors AND the targeted tank gain Arcane Vulnerability for 30 seconds, taking 500% more damage from another Orb.","Tank 2 taunts after the first Orb targets Tank 1. Do not send the vulnerable group into the next Orb.","dsSwap"],
-["Arcane Images — move away","Four immune Arcane Images teleport to players and channel Arcane Cascade, damaging everyone within about 8 yards.","Step away from each image. The tank moves Del'lynar clear if an image lands nearby.","dsImages"],
-["Runic Tempest — spread","Runic Tempest marks one player. Its damage affects nearby allies within 5 yards.","Marked players should move more than 5 yards away when possible. Use defensives and heal through the damage.","dsRune"],
-["Arcane Orb — second group","The next Orb targets Tank 2. A different trio intercepts its charges, so nobody soaks two Orbs while vulnerable.","Tank 2 runs through the ranged-side trio. Once Orb locks onto Tank 2, Tank 1 taunts, ready for the next cycle.","dsOrb2"],
-["Inexorable Advance — teleport","After two Orbs, Del'lynar and his four images teleport to one side of the room and line up.","Immediately run to the OPPOSITE wall. Avoid the landing blasts around all five enemies.","dsWallStart"],
-["Inexorable Advance — sweeping wall","The boss and images advance across the arena in jumps. Each blast threatens roughly 10 yards and leaves dangerous Overflowing Mana pools.","Stay at the far wall beyond the advancing line; never run through the wall or its pools.","dsWallMove"],
-["Overflowing Mana — wait","The wall stops short of the far edge, but the mana pools remain briefly after the final blast.","Wait for the pools to disappear. Then the active tank leads Del'lynar back toward the centre; the raid follows.","dsWallWait"],
-["Reset positions / repeat","The sequence repeats: alternating Orb groups, Arcane Images, Runic Tempest and Inexorable Advance.","Reform both three-player soak lanes; check Arcane Vulnerability before each Orb.","dsReset"],
-["Time Stop — about 10%","Near 10% health, Del'lynar freezes the entire raid with Time Stop for about 12 seconds.","Top everyone before the stun. Keep dealing damage until the scripted escape begins.","dsStop"],
-["Open Portal — victory","Del'lynar escapes through a portal instead of dying. His departure completes the encounter.","No execute phase: use damage cooldowns early, survive the final mechanics, and watch him escape.","dsPortal"]
-]]);
-const original=data.map(d=>d[3].slice());
-const S=(b,i)=>original[b][i].slice();
-data.push(["Sonya Darkhallow","sonya-darkhallow",2,[["Starting positions","Two tanks, two healers and six DPS. Keep Sonya slightly off the wall with the active tank's back to it, so Forceful Kick knocks them into the wall. Melee stay at her flank; ranged and healers spread for Fan of Knives.","Assign the next tank swap and plan fresh areas for the three darkness phases (75%, 50%, 25%).","soStart"],["Forceful Kick / Shadow Strike — swap","Forceful Kick knocks the current tank back, followed by Shadow Strike. The struck tank loses 95% armour, is slowed by 25%, and takes Shadow damage over time for 14 seconds.","Tank 2 taunts immediately after Shadow Strike. The tank with the debuff must not keep Sonya's aggro.","soStrike"],["Blink / Fan of Knives — spread","Sonya teleports to a player, typically away from melee, and deals nearby Physical damage plus a bleed with Fan of Knives.","Stay spread before Blink; heal the injured player. The normal fight continues until Sonya reaches 75%.","soBlink"],["Return after Blink — maintain aggro","Blink does not trigger the darkness phase. The current active tank (Tank 2 after the swap) collects Sonya and leads her back to the wall.","Continue damage and swap after future Shadow Strikes; Enveloping Shadows only starts at 75% health.","soBlinkReturn"],["Enveloping Shadows — 75%, 50%, 25%","This intermission happens THREE times: at 75%, 50%, and 25% health. Each darkness lasts around 22 seconds and damages the raid throughout. The animation shows one example of the identical movement sequence.","Gather near the outer edge and prepare healing cooldowns. Reserve a FRESH arena section for each later darkness; old Shadow Pools never disappear.","soDark"],["Shadow Barrage — bait then escape","Sonya teleports near the group's previous location and casts Shadow Barrage. Its damaging blast and knockback leave a permanent Shadow Pool.","Run as soon as Sonya appears; get more than 10 yards clear before the cast finishes. Regroup at the next safe marker.","soBarrage"],["Second Shadow Barrage — keep moving","A second Shadow Barrage targets the newly regrouped raid. Each Shadow Pool remains dangerous for the REST OF THE FIGHT.","Move along the edge to another clean spot. Keep pools close within the assigned section rather than wasting safe space.","soBarrage2"],["Third Barrage / Trap of Night","Sonya casts three Shadow Barrages per darkness. Trap of Night runes also appear on the ground; stepping on one roots nearby players for about 6 seconds.","Avoid the small TRAP runes and dodge this third Barrage. Big purple pools remain after the darkness ends.","soTraps"],["Darkness ends — pools remain","Sonya returns as the darkness ends. All three large Shadow Pools stay for the entire encounter; the raid uses a clear route back to its normal spread formation.","The same darkness mechanics repeat at 50% and 25%, in NEW arena sections. One Guardian Effigy beam activates after the first; a second after the next.","soReturn"],["Mark of the Raven — kite beams","After the first darkness, a Guardian Effigy tracks one marked player with a damaging beam. After the second darkness, TWO beams can be active. Anyone touching a beam takes heavy repeated Shadow damage.","Marked players kite away from everyone else; never drag a beam through the raid. The animation also demonstrates the later two-beam situation.","soBeam"],["Avatar of Vengeance — both tanks","After the THIRD darkness, near the final 20% of Sonya's health, she summons Avatar of Vengeance and is stunned briefly (about 5 seconds). She takes 99% LESS damage while the Avatar lives.","Tank 1 collects the Avatar near Sonya; Tank 2 keeps Sonya. ALL DPS switch to Avatar. Tanks must EXCHANGE their bosses after Sonya's Shadow Strike.","soAvatar"],["Spirits of Vengeance — kill Avatar fast","Invulnerable Spirits spawn while Avatar lives and cast Shadow Sphere for roughly 750 Shadow damage per hit on nearby players. Their target choice is not fully confirmed; raid damage builds as more spawn.","Never attack the spirits. Healers cover repeated Shadow Spheres. All DPS focus Avatar, and tanks keep swapping bosses after Shadow Strike. Spirits vanish when Avatar dies.","soSpirits"],["Assimilate — stun and finish Sonya","When the Avatar dies, the spirits disappear and Sonya's 99% damage reduction ends. Assimilate stuns her for about 10 seconds and she takes 15% EXTRA damage during this opening.","Reform around Sonya and burst during the stun. If she survives it, continue tank swaps, Fan of Knives and beam avoidance until she dies.","soFinish"]]]);
-const custom=(name,what,tip,k)=>[name,what,tip,k];
-const slam=custom('Rime Slam / Bitter Cold','Repeated tank hit adds permanent Bitter Cold stacks.','Heal active tank; alternate at agreed stacks, not a reset.','tankhit');
-const pierce=custom('Dreadful Pierce','Arrax strikes the active tank. Khalith continues chasing.','Use a tank defensive and pre-cast healing.','tankhit');
-const finish=custom('Finish the encounter','Example kill point; actual duration depends on raid DPS.','Continue the recurring mechanics until the boss dies.','base');
-const timed=(events)=>events.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-data[0][3]=[
-custom('Pull and starting positions','Clear the entire room before pulling. Start Chillhowl near the edge, facing away from the raid.','Two tanks ready at the front; melee behind the boss, ranged and healers spread with room to move.','base'),
-custom('Spread out — melee included','Stalagmite Upheaval and Snowlder Toss punish players who stand too close.','Keep about 5 yards between players, including melee. Avoid unnecessary movement into teammates.','spread'),
-custom('Rime Slam / Bitter Cold','Rime Slam increases the active tank\'s Bitter Cold stacks; incoming tank damage rises as stacks accumulate.','Healers watch stacks and mana. Coordinate defensive cooldowns and swaps; do not assume stacks reset.','tankhit'),
-custom('Stalagmite Upheaval','Stalagmites erupt under randomly selected players, hitting nearby allies.','Maintain 5-yard spacing and make only small, deliberate adjustments.','spread'),
-custom('Snowlder Toss','Chillhowl turns and throws a snowball toward a ranged target; nearby players can also be hit.','Watch the target/shadow and dodge the landing area. The snowball is not a permanent ice patch.','ice'),
-custom('Frigid Squall — pulled inward','The entire raid is pulled toward Chillhowl and takes damage during the channel.','Move outward promptly; healers prepare for group damage. Tanks must also escape the follow-up slam.','pull'),
-custom('Furious Smash — escape the impact','A powerful slam follows Frigid Squall and leaves dangerous ice behind.','Everyone moves clear before impact; do not return until the slam resolves.','out'),
-custom('Relocate to clean ground','The slam leaves a lasting ice patch, limiting safe space as the fight continues.','Tank leads Chillhowl to a clear section along the edge. Raid follows without crossing ice.','relocate'),
-custom('Tank handoff — Bitter Cold','The second tank takes over when the current tank\'s accumulated stacks become dangerous.','Coordinate taunt and defensive cooldowns; keep Chillhowl facing away from the raid throughout.','swap'),
-custom('Re-form the spread','After relocating, ranged, healers and melee re-establish safe spacing.','Keep 5 yards apart and preserve a clear escape route for the next Frigid Squall.','spread'),
-custom('Repeat mechanics / final burn','Snowballs, stalagmites, tank damage and Squall/Smash continue until Chillhowl dies.','Repeat the spread → escape → relocate cycle. Watch healer mana and accumulated tank stacks.','base')
-];
-data[1][3]=[
-custom('Pull and starting positions','Elder Tangleclaw stays in place. One tank holds him facing away while melee attack from behind.','Ranged and healers spread roughly 5 yards apart. A second tank is optional; plan who collects Earth Rumblers.','base'),
-custom('Chain Lightning — spread','Chain Lightning targets a player and can jump to nearby allies, up to five targets.','Maintain approximately 5 yards between players. Avoid stacking when repositioning.','spread'),
-custom('Two totems appear','The boss summons two elemental totems at a time. The combination can vary.','Switch to dangerous totems immediately. Use single-target damage; AoE and cleave do not damage the totems.','totems'),
-custom('Fire Totem — raid damage','Fire pulses damage across the raid; successive pulses become more dangerous.','Kill Fire first when present. Healers prepare for escalating raid-wide damage.','firetotem'),
-custom('Water Totem — trapped player','Water can trap a player in a damaging bubble. Destroying Water does not automatically break an existing bubble.','Break bubbles immediately if a healer or melee player is trapped; ranged should free them while melee continue the priority totem. Destroying Water does not free an existing bubble.','bubble'),
-custom('Wind Totem — faster boss attacks','Wind increases Tangleclaw\'s attack speed while active.','Tank prepares defensive cooldowns; kill Wind promptly, especially if tank survival is threatened.','windtotem'),
-custom('Earth Totem — Rumblers','Earth initially summons four Rumblers and then another about every 5 seconds while the totem remains active.','Tank collects the Rumblers. DPS focus Earth Totem rather than wasting damage on adds that disappear when it dies.','adds'),
-custom('Repeat pairs — priority','Further random totem pairs appear during the encounter.','Default totem priority: Fire → Wind → Water → Earth. Free a trapped healer or melee player immediately; Wind and Water can swap priority depending on tank danger and bubbles.','totems'),
-custom('Approaching 30% health','At 30% boss health, Totemic Resurgence brings back missing totems and heals surviving totems to full.','Before pushing 30%, finish dangerous active totems, especially Fire or Wind. Stop boss damage if needed; otherwise they will heal to full at the transition. Save cooldowns.','base'),
-custom('Totemic Resurgence — all four','All four elemental totems become active together at the 30% threshold.','Use raid cooldowns. Free a bubbled healer or melee player immediately; kill Fire first, then Wind or Water depending on tank danger and trapped players, with Earth last.','alltotems'),
-custom('Manage the four totems','Fire damages the raid, Water traps players, Wind threatens the tank, and Earth summons Rumblers.','Single-target the totems: Fire → Wind/Water → Earth. Ranged free urgent bubbles, healers stabilize raid and tank, and tank collects Earth Rumblers.','alltotems'),
-custom('Final burn and repeat','If another pair appears when the boss is nearly dead, the group may choose to finish him.','Continue spreading for Chain Lightning. Decide whether to kill dangerous totems or burn the boss based on raid health and remaining damage.','base')
-];
-data[2][3]=[
-custom('Pull and starting positions','One tank holds Broodweaver Arrax in the cave centre. Melee stand at her sides and rear; ranged and healers group about 25–35 yards south, clear of white floor webs.','Assign one player to slow Khalith and a backup before the pull. Arrax stays still; Khalith cannot be tanked.','base'),
-custom('Fixate — choose a runner','Khalith selects a random player for approximately 20 seconds, then quickly chooses another target (roughly every 21 seconds). The tank can also be selected.','Call the target immediately. The fixated player moves; everyone else keeps a safe escape lane open.','kite'),
-custom('Kite around Arrax','The chased player leads slowed Khalith in a controlled loop close to Arrax, passing the melee so they can hit both spiders.','Keep Khalith slowed continuously. Avoid the white floor webs, which slow movement by 30%; do not drag her into teammates.','kite'),
-custom('Maintain slows — assign backup','Hamstring, Frost Shock, Wing Clip, Crippling Poison and Earthbind are examples of useful slows.','If the assigned slower is fixated or dies, the backup takes over immediately. Beware the next Fixate target change.','kite'),
-custom('Coiled Gallows — if caught','If Khalith reaches the fixated player, Coiled Gallows traps them in a breakable web. This is a conditional example, not a timed cast.','Nearby DPS destroy the cocoon immediately. Healers keep the trapped player alive; return to Arrax once freed.','web'),
-custom('Dreadful Pierce — tank hit','Arrax casts Dreadful Pierce on her tank, roughly every 15 seconds after an early first cast.','Tank prepares a defensive or external shield; healers pre-cast and rapidly top the tank. Damage varies after the December 16 tuning.','tankhit'),
-custom('Ruinous Blight — raid poison','Arrax hits the raid with Nature damage and applies a 15-second Poison that ticks every 3 seconds; first cast around 20 seconds, then roughly every 25–26 seconds.','Top the raid before each Blight and dispel Poison promptly. Paladins, druids and shamans can help with cleansing.','poison'),
-custom('Pierce + Blight overlap','A Dreadful Pierce and Ruinous Blight can land close together, creating a dangerous burst on the Arrax tank.','Call the overlap. Use tank mitigation, direct healing and fast Poison cleanses; keep the raid healthy.','tankhit'),
-custom('Balance both health bars','Arrax has considerably more health than Khalith. Keep most damage on Arrax and hit Khalith as she passes melee.','Watch BOTH boss health bars. Adjust target priority so they die within seconds of one another.','balance'),
-custom('Prepare the synchronized kill','Slow and kite Khalith while bringing both bosses low. Do not accidentally kill one while the other is healthy.','Call the finish when both are low. If one must die first, prefer Arrax with Khalith already almost dead.','balance'),
-custom('Arrax dies — switch to Khalith','Illustrative finishing order: Arrax falls first while Khalith is already nearly dead. The remaining spider becomes extremely dangerous shortly afterward.','Everyone switches immediately to Khalith. Keep the slow up and use remaining cooldowns.','balance'),
-custom('Enrage danger — about 10 seconds','Approximately 10 seconds after one spider dies, the survivor enrages. Arrax hits far harder and faster; Khalith becomes much faster and more lethal.','This is a warning, not a precise combat timer. Kill the surviving spider immediately rather than attempting a long solo phase.','balance'),
-custom('Finish — both spiders down','A successful raid finishes both bosses within a few seconds. The animation is illustrative, not a real combat-log replay.','Tank: Arrax/Pierce. Healers: Blight cleansing and tank bursts. Melee: cleave Khalith. Ranged: slows, webs and coordinated final damage.','balance')
-];
-// Well of Sorrow: strategy sequence, not a literal real-time combat replay.
-data[3][3]=[
-custom('Pre-pull — assign positions','The Well is stationary. Tank at the pool edge, melee within healer line of sight, ranged and healers positioned behind the melee group.','Assign three Tear kill markers. MT holds the Well; OT handles Tears. Healers coordinate cleansing.','base'),
-custom('Violent Swell — keep melee occupied','The Well deals repeated raid damage if nobody remains in melee range.','Always leave a melee player near the Well, especially when the tank moves to cleanse.','base'),
-custom('Power Overwhelming — first carriers','Three players gain Power Overwhelming. Its haste and mana benefits come with increasing Frost damage.','Keep at least 8 yards from other players. Move only if someone is too close.','power'),
-custom('Hydraulic Press — tank damage','A heavy tank hit occurs roughly every 18–19 seconds.','Keep the tank healthy and prepare a defensive or emergency heal.','tankhit'),
-custom('Merciless Flood — raid damage','The Well casts raid-wide Frost damage roughly every 30 seconds.','Top everyone before the cast; plan healing cooldowns for later casts.','flood'),
-custom('Corrupted Tears — adds arrive','Three Corrupted Tears spawn.','OT collects the Tears and guides them to the three markers. MT stays on the Well.','welladds'),
-custom('Kill Tears separately','Each Tear leaves a green cleansing puddle when it dies. Puddles can disappear if they overlap.','OT positions the Tears; DPS kill one at each marker to preserve all three puddles.','welladds'),
-custom('Clear Power Overwhelming','One carrier at a time uses an available green puddle to clear stacks. The buff cannot immediately return after cleansing.','A healer calls the order. Around 18–20 stacks is a guideline; cleanse sooner if damage is unsafe.','wellcleanse'),
-custom('Return to formation — cover melee','After cleansing, carriers return to their assigned positions.','Keep at least one player inside the melee-range circle at all times.','welltank'),
-custom('Next Power Overwhelming','The buff returns on another cycle; different eligible players may become carriers.','Keep 8-yard spacing. Move only if necessary.','wellpower2'),
-custom('Next Corrupted Tears','Another wave of three Tears arrives.','OT gathers and positions the Tears again; DPS kill each on its marker. MT stays on the Well.','welladds'),
-custom('Under 20% — final burn','Use damage cooldowns while continuing to manage unsafe stacks and raid damage.','Keep the Well occupied and finish before the expected ~5:00 Berserk.','wellburn'),
-custom('Berserk — expected around 5:00','The December 16 hotfix extended the original four-minute Berserk timer by 60 seconds. The exact new timing still needs combat-log confirmation.','Finish the encounter promptly; do not stop cleansing or spreading just to increase damage.','wellburn'),
-custom('Finish — role recap','MT holds the Well; OT handles Tears; melee maintain range; DPS kill Tears on markers; healers call cleanses and cover Flood.','Keep carrier circles apart and never leave the Well without a melee player.','wellburn')
-];
-const pulse=S(4,3), att=custom('Amethyst Attunement','Crystals are drawn inward; a hazardous crystal remains.','Move clockwise away from the crystal; avoid its path.','rotate'), exp=custom('Amethyst Expulsion','Crystals scatter and another hazard remains.','Move clockwise again; avoid existing crystals.','rotate');
-data[4][3]=[S(4,0),pulse,pulse,att,S(4,1),exp,pulse,pulse,att,S(4,1),exp,finish];
-// Community-reported taunt issue: show the notice at Crystal Breaker, not on unrelated steps.
-data[4][3].forEach(scene=>{if(scene[0]==='Pull and starting positions'||scene[0]==='Positioning')scene[2]+=' IMPORTANT BEFORE PULL: Multiple groups report possible taunt failures/resists during tank swaps. Agree on a backup plan and check combat logs; cause unconfirmed.';});
-
-data[2][3].forEach((s,i)=>{if(s[3]==='kite'){s[0]=i===1?'Fixate – Initial target':'Fixate – Target selection';s[1]='Khalith fixates on a random player for 20 seconds, then selects a target again approximately every 21 seconds.';s[2]='New target: kite immediately. Previous target: return to your role if released. Keep Khalith slowed (e.g. Mage Frostbolt, Hunter Concussive Shot; verify boss susceptibility).'}if(s[3]==='poison')s[2]='Paladin: Cleanse / Purify; Druid: Cure / Abolish Poison; Shaman: Cure Poison / Poison Cleansing Totem.'});
-data[3][3].forEach(s=>{if(s[3]==='cleanse'){s[0]='Clear Power Overwhelming';s[1]='Power Overwhelming stacks increase haste and nearby Frost damage. Green pools remove the debuff.';s[2]='Aim to clear around 18–20 stacks if healing allows; one player per pool. Stay 8 yards apart.'}if(s[0]==='Power Overwhelming'){s[1]='Three players gain Power Overwhelming: one stack every 3 seconds, +3% haste per stack, increasing Frost damage.';s[2]='Keep 8 yards apart; clear stacks in green pools when needed.'}});
-function safePoint(q,h,used=[],B=null){let best=null,score=Infinity;for(let x=55;x<=745;x+=10)for(let y=45;y<=435;y+=10){if(Math.hypot((x-400)/340,(y-240)/195)>1||h.some(v=>Math.hypot(x-v[0],y-v[1])<(v[2]||48)+20)||used.some(v=>Math.hypot(x-v[0],y-v[1])<35)||(B&&Math.hypot(x-B[0],y-B[1])<174))continue;let d=Math.hypot(x-q[0],y-q[1]);if(d<score){score=d;best=[x,y,q[2]]}}return best||q.slice()}
-function fixTarget(i){let n=data[2][3].slice(0,i+1).filter(s=>s[3]==='kite').length;return [7,5,9][Math.max(0,n-1)%3]}
-let b=0,t=0,playing=false,last=0,frames=[];const colors=['#398ce8','#ed6248','#ba65df','#60b950'],icons=['T','M','R','H'];
-const mix=(a,z,m)=>a.map((v,i)=>v+(z[i]-v)*m), ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-const bitterColdExplanation="<b>What are Bitter Cold stacks?</b><p>Each Rime Slam adds one Bitter Cold stack. Each stack increases damage taken from subsequent Rime Slams by 2%.<table class=\"stack-table\"><thead><tr><th>Stacks</th><th>Extra Rime Slam damage</th></tr></thead><tbody><tr><td>5</td><td>+10%</td></tr><tr><td>10</td><td>+20%</td></tr><tr><td>15</td><td>+30%</td></tr><tr><td>20</td><td>+40%</td></tr><tr><td>25</td><td>+50%</td></tr></tbody></table><p>Stacks persist through the fight, including after a tank swap. Coordinate swaps and defensive cooldowns based on tank survival and healer mana.</p></p>";
-const gemGuide=(()=>{
-const c=$('arena').getContext('2d'),tags=['T1','T2','M1','M2','M3','R1','R2','R3','H1','H2'];
-const tips=[
-['Clear the room and assign tanks','Two tanks, two healers and six DPS. T1 faces the boss into the wall. T2 waits on the right. Melee form a tight arc along the flanks and back.','Move clockwise after each large crystal appears. Confirm aggro after every taunt and agree on backup coverage if one fails.'],
-['Geode Pulse · 1 of 2','The first pulse hits everyone with Arcane damage, followed by five seconds of additional damage.','Heal through the ticks. Moving farther away will not avoid the pulse.'],
-['Geode Pulse · 2 of 2','A second wave hits the entire raid before the first large crystal forms.','Top up the raid. Wait for the crystal to appear before moving the boss.'],
-['Amethyst Attunement · move right','Small crystals pull inward. A permanent Unstable Amethyst forms under Amethrax.','T1 leads along the wall just far enough to clear the red zone. Next, T1 takes hits 1 and 3, T2 takes hit 2. Taunt after each hit.'],
-['Crystal Breaker · T1 → T2 → T1','Each frontal strike knocks the tank back and resets their threat. Jagged Wounds increases Crystal Breaker damage by 50% per stack.','T2 taunts after hit 1, T1 after hit 2 and T2 after hit 3. T1 uses a defensive for the third hit. Check aggro every time.'],
-['Amethyst Expulsion · move again','Small crystals scatter and another permanent crystal forms under the boss.','T2 moves Amethrax along the wall. Stay behind the boss and clear the crystal before resuming attacks.'],
-['Geode Pulse · 1 of 2','The cycle repeats. Both red zones remain dangerous.','Heal through the initial hit and the following five seconds. Leave the next section of wall free.'],
-['Geode Pulse · 2 of 2','The second pulse hits everyone. T2 still has aggro.','Heal up before Attunement. Keep the next tank close and the raid behind Amethrax.'],
-['Amethyst Attunement · third crystal','Wait for the new crystal, then follow T2 clockwise around the room.','T2 will take the first and third hits this time. T1 prepares to taunt after the first hit.'],
-['Crystal Breaker · T2 → T1 → T2','The same three strikes repeat with the tank roles reversed. Only the active tank stands in front.','T1 taunts after hit 1, T2 after hit 2 and T1 after hit 3. T2 uses a defensive for hit 3.'],
-['Amethyst Expulsion · fourth crystal','Another crystal stays on the floor as the smaller shards move outward.','T1 moves the boss to the next clear spot. Save space for further cycles.'],
-['Finish the encounter','Repeat two pulses, Attunement, three Breakers and Expulsion until Amethrax falls.','Keep moving after each crystal and confirm every taunt, even at low boss health.']
-];
-const floor=document.createElement('canvas');floor.width=800;floor.height=480;
-const g=floor.getContext('2d'),bg=g.createRadialGradient(395,195,12,400,210,455);bg.addColorStop(0,'#4a3b59');bg.addColorStop(1,'#161829');g.fillStyle=bg;g.fillRect(0,0,800,480);
-for(let n=0;n<8;n++)for(let j=-1;j<10;j++){g.strokeStyle='#ba9ec51f';g.strokeRect(j*88+(n%2)*44,57+n*56,88,56)}
-for(let n=0;n<20;n++){g.fillStyle=n%2?'#554668':'#483c5b';g.fillRect(n*40,43,39,15)}
-function gem([x,y],r){for(let j of [-1,1]){c.fillStyle=j<0?'#d0a4ff':'#9450da';c.beginPath();c.moveTo(x,y-r);c.lineTo(x+j*r*.58,y);c.lineTo(x,y+r);c.closePath();c.fill()}}
-function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
-function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
-function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
-const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),drops=[33,53,83,103],hits=[41,44,47,91,94,97];
-let last=-1;
-function paint(i,u){
-{last=i;[$('name').textContent,$('what').textContent,$('tip').textContent]=tips[i]}
-let t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),x=154+114*drops.reduce((v,a)=>v+E(a+.6,a+5),0),B=[x,148],hp=100-84*E(0,110)-16*E(110,119),active=hits.filter(a=>t>=a+.45).length%2;
-const clearLeft=drops.reduce((v,a)=>v+E(a-1.5,a)-E(a+3.8,a+5),0);
-let P=[[x,88],[x+55,144],[x-43+9*clearLeft,182+22*clearLeft],[x,203],[x+43,182],[x-98,316],[x+52,389],[x+150,296],[x-29,311],[x+80,309]];
-let impact=hits.findIndex(a=>t>=a&&t<a+2.85),dt=t-hits[impact],strike=impact%3+1;
-if(active) [P[0],P[1]]=[P[1],P[0]];
-if(impact>=0){
- let old=impact%2,r=ease((dt-.15)/2.35),q=ease((dt-.12)/1.35);
- P[old]=[x+55*r+85*Math.sin(Math.PI*r),88+56*r-29*Math.sin(Math.PI*r)-13*Math.sin(Math.PI*Math.min(1,dt/.64))];
- P[1-old]=[x+55*(1-q)+19*Math.sin(Math.PI*q),144-56*q];
-}
-c.drawImage(floor,0,0);
-bar([400,10],hp/100,204);label([400,29],'Amethrax · '+Math.ceil(hp)+'%','#e4c8ff',16);
-drops.forEach((a,j)=>{
- let center=[154+j*114,148],v=E(a-3,a+.3),radius=j%2?26+v*210:236-v*215;
- if(t>=a-3&&t<a+.6)for(let n=0;n<6;n++){let angle=.18+n*.55;gem([center[0]+radius*Math.cos(angle),148+radius*Math.sin(angle)],10)}
- if(t>=a){dot(center,38,'#ef49584a','#ff808c');gem(center,26)}
-});
-let pulse=[13,23,63,73].find(a=>t>=a-3&&t<a+7),loss=0,msg='';
-if(pulse){let r=E(pulse,pulse+2);if(r>0&&r<1)dot(B,690*r,'#c48bff33','#e3baff',3);loss=.32*(E(pulse,pulse+.3)-E(pulse+1,pulse+6.8))+.07*Math.max(0,Math.sin((t-pulse)*6.28))*(t>=pulse&&t<pulse+5);msg=t<pulse?'Casting Geode Pulse':t<pulse+5?'Arcane damage · heal through the ticks':'Recover before the next cast'}
-let next=hits.findIndex(a=>t>=a-.8&&t<a+.17);
-if(next>=0){c.beginPath();c.moveTo(...B);c.arc(...B,88,-2.03,-1.11);c.closePath();c.fillStyle='#ff745396';c.fill();if(next%3===2)dot(P[next%2],22,'#8fe9ff55','#9feeff',3)}
-if(hp)for(let j=2;j<=4;j++){
- const f=(t*1.25+j/3)%1;
- if(f<.31){c.beginPath();c.moveTo(...mix(P[j],B,.22));c.lineTo(...mix(P[j],B,.42+.11*Math.sin(Math.PI*f/.31)));c.strokeStyle='#ffce89';c.lineWidth=4;c.stroke()}
-}
-if(hp){dot(B,28,'#59406e','#deacff',3);label(B,'A','#fff',22);dot([x,123],5,'#ffe39f');dot(P[active],19,'transparent','#ffdf88');
-for(let j=5;j<8;j++){let f=(t*.96+j/3)%1;dot(mix(P[j],B,f*.84+.08),4,'#c28aff','#f1ddff')}}
-if(impact>=0){let old=impact%2;msg='Hit '+strike+'/3 · T'+(old+1)+(dt<.45?' knocked back':' → T'+(2-old)+' taunts');if(dt>.45&&dt<1.7)dot(mix(P[1-old],B,ease((dt-.45)/1.25)),6,'#ffda78')}
-if(next>=0)msg='Crystal Breaker '+(1+next%3)+'/3'+(next%3===2?' · Defensive now':'');
-if(drops.some(a=>t>=a&&t<a+5))msg='T'+(active+1)+' · Move right →';
-P.forEach((p,j)=>{let dmg=loss+(impact>=0&&impact%2===j?.57*(1-ease((dt-.3)/2)):0);dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#121622');label(p,tags[j],'#121622',13);if(dmg>.01)bar([p[0],p[1]-23],1-dmg)});
-if(hp)label([115,27],'Aggro · T'+(active+1),'#ffdf88');
-if(!hp)msg='Amethrax defeated';
-label([400,449],msg,'#ffe5b5',17)
-}
-return {paint,tips}
-})();
-
-const wellGuide=(()=>{
-const c=$('arena').getContext('2d'),B=[400,125],home=[[400,194],[328,110],[472,110],[338,166],[462,166],[221,370],[579,370],[400,413],[316,369],[484,369]],tags=['MT','M1','M2','M3','OT','R1','R2','R3','H1','H2'],marks=[[260,280],[400,280],[540,280]],inks=['#ffce62','#ff8680','#69caff'];
-const tips=[
-['The Well stays in place. MT holds the edge, melee and OT take the sides, and healers cover the centre.','Assign OT to the Tears. The diamond, triangle and square mark three separate kill spots.'],
-['An empty melee area triggers repeated raid damage from Violent Swell.','Keep at least one player inside the dashed line, even when MT leaves to clear stacks.'],
-['Three players gain Power Overwhelming. Spells cost no resources and each stack grants 3% haste. Frost damage rises with stacks.','Blue rings show the 8-yard danger zone. Stay put if clear. Only the carrier benefits, but nearby allies take damage too.'],
-['Hydraulic Press hits MT hard. The blue rings stay on the same three players.','Prepare a defensive before the hit. Heal MT promptly while watching the carriers.'],
-['Merciless Flood deals Frost damage to the whole raid. Players with high stacks are especially vulnerable.','Top everyone up before the cast. Coordinate healing cooldowns and call an early cleanse if needed.'],
-['Three Corrupted Tears appear. OT picks them up while MT holds the Well.','Give OT time to establish threat. Keep damage on the Well until the first Tear is in position.'],
-['Each dead Tear leaves a green pool. Stacked pools can be wasted by a single player.','Follow OT from square to triangle to diamond. Kill one Tear per marker and leave the pools for carriers.'],
-['Each pool clears one carrier and disappears on contact. The number above a blue ring shows current stacks.','Healers call the order. Clear sooner if damage becomes unsafe. The counts here are examples.'],
-['As soon as your blue ring disappears, return to your spot. OT is back beside the Well.','Keep the melee area occupied. Watch for the next set of carriers.'],
-['This time H1, MT and H2 get Power Overwhelming. The targets can change each cycle.','Stay 8 yards from other players. If MT needs a pool, melee must stay in range.'],
-['OT repeats the pickup and leads the Tears to separate markers. This second wave is shown faster.','Focus the marked Tear. Keep the route to the middle pool clear for MT.'],
-['MT takes the centre pool while melee stay inside the dashed line. H1 and H2 use their own sides.','Use damage cooldowns below 20%. Keep healing through Flood and clear dangerous stacks.'],
-['Berserk is expected around five minutes. This example shows a kill before the deadline.','Maintain spacing and cover the tank. Keep handling Tears if another wave arrives.'],
-['The Well is defeated. The raid kept melee covered and preserved a separate pool for every carrier.','MT holds the Well. OT positions Tears. DPS split the kills. Healers call the cleanses.']
-];
-const floor=document.createElement('canvas');floor.width=800;floor.height=480;
-const g=floor.getContext('2d'),bg=g.createRadialGradient(400,150,12,400,200,465);bg.addColorStop(0,'#285260');bg.addColorStop(.6,'#203944');bg.addColorStop(1,'#101d2a');g.fillStyle=bg;g.fillRect(0,0,800,480);
-for(let j=0;j<8;j++)for(let n=-1;n<7;n++){let x=n*139+j%2*69,y=j*62;g.strokeStyle='#728e9029';g.strokeRect(x,y,138,61)}
-for(let side of [-1,1])for(let n=0;n<24;n++){let x=400+side*(350+26*Math.sin(n*.46)),y=n*22;g.fillStyle=['#0f2430','#142837','#29454e'][n%3];g.beginPath();g.ellipse(x,y,43,26,n,0,7);g.fill()}
-function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
-function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
-function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
-const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));
-let last=-1;
-return function(i,u){
-{last=i;$('name').textContent=data[3][3][i][0];$('what').textContent=tips[i][0];$('tip').textContent=tips[i][1]}
-const t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),second=t>=90,v=second?(t-100)*2:t-50,V=(a,b)=>ease((v-a)/(b-a)),hp=100-80*E(0,110)-20*E(110,130),P=home.map(q=>q.slice()),carriers=second?[8,0,9]:[5,7,6],calls=second?[115,112.6,117.5]:[72,75,78],killed=[18,15,12],stacks={};
-let ot=mix(home[4],[539,236],V(0,4));ot=mix(ot,[400,236],V(12,13.8));ot=mix(ot,[260,236],V(15,16.8));ot=mix(ot,[470,234],V(18,21));ot=mix(ot,home[4],V(21,22.5));P[4]=ot;
-c.drawImage(floor,0,0);bar([400,13],hp/100,196);label([400,31],'Well of Sorrow · '+Math.ceil(hp)+'%','#cbf7ff',15);
-c.setLineDash([7,6]);dot(B,87,'#a3e7ff08',i===1||i===11?'#ffe29a':'#f3dd9caa');c.setLineDash([]);
-dot(B,46,'#132637','#979781',5);dot(B,39,'#186774','#4f939a');
-for(let n=0;n<3;n++)dot(B,8+(t*9+n*10)%30,'transparent','#a5eff955');
-label(B,hp?'W':'✓','#f2ffff',22);
-if(i===1||i===11)label([167,93],'Keep 1 in melee','#ffe29a',15);
-let aim=B;
-marks.forEach(([x,y],j)=>{
-let q=marks[j],id=carriers[j],at=calls[j],start=second?90:20,move=E(at-1.8,at+.7)-E(at+.8,at+3.1);
-P[id]=mix(home[id],q,move);
-let used=Math.hypot(P[id][0]-x,P[id][1]-y)<=26&&t>=at-1.8||t>=at+.7;
-if(t>=start&&!used)stacks[id]=1+Math.floor((t-start)/(second?1.4:3));
-let pool=v>=killed[j]&&!used;
-if(pool)dot(q,26,'#42e78088','#8effad',3);
-label([x,y],['◆','▲','■'][j],inks[j],22);
-if(v>=0&&v<killed[j]){
- let delay=(2-j)*.8,add=mix([[95,202],[601,75],[703,212]][j],[ot[0]+(j-1)*32,ot[1]+23],V(delay,6+delay));
- let hit=killed[j]-1.4;
- add=mix(add,q,V(hit-1.3,hit));
- if(v>=hit)aim=add;
- dot(add,14,'#863c58','#ffadba');label(add,'T','#fff',12);bar([add[0],add[1]-23],1-V(hit,killed[j]))
-}
-});
-if(hp>0)for(let j=5;j<8;j++){if(!second&&Math.abs(t-calls[carriers.indexOf(j)])<2)continue;let f=(t*.97+j/3)%1;dot(mix(P[j],aim,f),4,'#bf83ff','#f0d4ff')}
-let flood=(t>=40&&t<49)||(t>=110&&t<119),cast=t<100?42:111;
-if(flood){let r=E(cast,cast+2);if(r>0&&r<1)dot(B,530*r,'#6bcaff22','#91eaff');label([632,92],'Merciless Flood','#b8efff');bar([632,109],E(cast-2,cast),125,'#85d8ff')}
-if(i===3){label([623,103],'Hydraulic Press','#bfedff');bar([623,120],E(31,34),130,'#8acaff');if(u<4)dot(P[0],21,'#71cfff33','#84dfff')}
-P.forEach((p,j)=>{
-let n=stacks[j]||0,loss=(j===0?.57*(E(34,34.4)-E(35,39)):0)+.32*(E(cast,cast+.6)-E(cast+1,cast+6))+n*.013*(1+.45*Math.sin(t*2));
-if(n){dot(p,38,'#5fcbfc18','#70dbff');label([p[0],p[1]-36],'×'+n,'#cff7ff',14)}
-dot(p,15,['#68aaff','#ff7960','#d58aff','#8bdd78'][(tags[j]==='MT'||tags[j]==='OT')?0:'TMRH'.indexOf(tags[j][0])],'#0b1720');label(p,tags[j],'#0b1720',12);if(loss>.01)bar([p[0],p[1]-25],1-loss)
-});
-let msg=!hp?'Well of Sorrow defeated':i===2?'Power Overwhelming · keep 8 yd clear':v>=0&&v<18?aim===B?'OT positions Tears':'Focus one Tear':i===7||i===11?'Green pool clears blue ring':i===12?'Finish before Berserk':'';
-if(msg)label([400,465],msg,'#d1f4eb',15)
-}
-})();
-
-const spiderGuide=(()=>{
-const c=$('arena').getContext('2d'),A=[400,215],home=[[400,154],[338,204],[367,265],[433,265],[462,204],[348,386],[400,380],[452,386],[370,427],[430,427]],tags=['T1','M1','M2','M3','M4','R1','R2','R3','H1','H2'];
-const tips=[
-['T1 holds Arrax in the centre. Melee cover her sides and rear. Ranged and healers group 25–35 yards south.','Assign R3 to slow Khalith and R1 as backup. Keep the circular route clear of white webs.'],
-['Khalith ignores threat and chases the gold-ringed player for about 20 seconds. Anyone can be chosen, even T1.','Call your name and run. Everyone else leaves the route clear. Watch for a new target as Fixate ends.'],
-['Loop close to Arrax so melee can hit Khalith as she passes. The white patches slow players.','Stay ahead of Khalith. Keep damage on Arrax between passes.'],
-['R3 is now the target, so R1 takes over the slow. Keep Khalith slowed throughout the fight.','Warriors can use Hamstring, hunters Wing Clip, shamans Frost Shock or Earthbind, and rogues Crippling Poison.'],
-['If Khalith catches the runner, Coiled Gallows traps them. This example shows a missed slow.','Break the cocoon immediately. Heal the trapped player, restore the slow and switch back to Arrax.'],
-['Arrax uses Dreadful Pierce roughly every 15 seconds, even while Khalith is chasing someone else.','T1 uses a defensive or receives a shield before the hit. Healers restore tank health immediately.'],
-['Ruinous Blight hits everyone, then poisons the raid for 15 seconds. The poison ticks every 3 seconds.','Paladins, druids and shamans cleanse promptly. Heal the initial hit and keep the kite going.'],
-['Pierce can land alongside Blight. Watch T1 take both hits while the runner keeps moving.','Shield T1 before the overlap. Prioritise a tank heal and cleanse, then stabilise the raid.'],
-['Arrax has more health. Focus her while melee hit Khalith on each pass.','Compare both bars. Shift damage to the healthier spider if the gap grows.'],
-['Bring both spiders low before committing to the kill. Keep refreshing the slow.','If Arrax dies first, Khalith should already be close to death. Save enough damage to finish her.'],
-['Arrax falls first in this example. Everyone switches to Khalith.','Melee follow Khalith immediately. The marked player keeps moving and the assigned slow stays active.'],
-['The surviving spider can enrage after roughly 10 seconds. Arrax attacks harder and faster, while Khalith accelerates.','Finish Khalith before enrage. The warning shows the risk if the second kill is late.'],
-['Both spiders are down. The last two kills should be only seconds apart.','One tank on Arrax. Keep Khalith slowed, free trapped players, cleanse Blight and coordinate the finish.']
-];
-const floor=document.createElement('canvas');floor.width=800;floor.height=480;
-const g=floor.getContext('2d'),bg=g.createRadialGradient(400,240,32,400,240,421);bg.addColorStop(0,'#403850');bg.addColorStop(.68,'#272539');bg.addColorStop(1,'#0d101a');g.fillStyle=bg;g.fillRect(0,0,800,480);
-for(let j=0;j<124;j++){let a=j*2.4;g.beginPath();g.ellipse(400+(404+j%22)*Math.cos(a),240+(248+j%16)*Math.sin(a),30,15+j%17,a,0,7);g.fillStyle=['#171924','#25263b','#34324b'][j%3];g.fill();g.strokeStyle='#49445e';g.stroke()}
-function web(d,[x,y],r){d.save();d.translate(x,y);d.strokeStyle='#edf1ff99';d.lineWidth=1.5;for(let n=1;n<=4;n++){d.beginPath();for(let j=0;j<=10;j++){let a=j*Math.PI/5;d.lineTo(Math.cos(a)*r*n/4,Math.sin(a)*r*n/4)}d.stroke()}for(let j=0;j<5;j++){d.rotate(Math.PI/5);d.beginPath();d.moveTo(-r,0);d.lineTo(r,0);d.stroke()}d.restore()}
-for(let v of [[144,172,55],[636,310,54],[177,335,37],[633,147,40]])web(g,v,v[2]);
-function dot([x,y],r,f,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=2;c.stroke()}}
-function line(a,b,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
-function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
-function bar([x,y],hp,w=32,f=hp<.48?'#ff9366':'#87dc94'){c.fillStyle='#10101b';c.fillRect(x-w/2-1,y-1,w+2,8);c.fillStyle=f;c.fillRect(x-w/2,y,w*Math.max(0,hp),6)}
-function spider([x,y],r,f,n,t){for(let side of [-1,1])for(let j=0;j<4;j++){let dy=(j-1.5)*r*.64,m=[x+side*r*1.27,y+dy];line([x,y],m,f,3);line(m,[x+side*(r*1.55+Math.sin(t*6+j)*2),y+dy*1.35+4],f,3)}dot([x,y],r,'#241c31',f);label([x,y],n,f,17)}
-const mix=(a,b,r)=>a.map((v,j)=>v+(b[j]-v)*r),ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),runners=[6,7,5,6,7,5];
-function path(s){let a=s*Math.PI/10;return [400+122*Math.sin(a),215+119*Math.cos(a)]}
-let last=-1;
-return function(i,u){
-{last=i;$('name').textContent=data[2][3][i][0];$('what').textContent=tips[i][0];$('tip').textContent=tips[i][1]}
-let t=i*10+u,E=(a,b)=>ease((t-a)/(b-a)),cycle=Math.min(5,Math.max(0,Math.floor((t-10)/20))),d=t-10-cycle*20,target=runners[cycle],caught=t>=42&&t<46,dead=t>=114,swap=t>=106,active=t>=10&&!dead;
-let phase=t<42?t:t<46?42:t<50?42+(t-46)*2:t;
-let s=phase-10,lag=2-1.10*E(40,42)+1.10*E(46,47),K=path(s-lag);
-if(t<10)K=path(-2);
-if(dead)K=path(102);
-let P=home.map((p,j)=>{if(!active&&t<114)return p;
-if(j===target)return mix(p,path(Math.min(s,104)),E(10+cycle*20,12+cycle*20)*(1-E(114,119)));
-if(cycle&&j===runners[cycle-1])return mix(path(0),p,ease(d/2));
-if(j<5){let theta=[-1.57,3.14,2.27,1.25,.22][j];let q=[K[0]+50*Math.cos(theta),K[1]+50*Math.sin(theta)];return mix(p,q,E(106,108)*(1-E(114,119)))}
-return p});
-let hpA=1-.69*E(0,80)-.25*E(80,100)-.06*E(100,106),hpK=1-.52*E(10,80)-.4*E(80,100)-.02*E(100,106)-.06*E(106,114);
-c.drawImage(floor,0,0);
-for(let [x,n,h,f] of [[246,'Arrax',hpA,'#f8ad93'],[554,'Khalith',hpK,'#ceabff']]){bar([x,34],h,208,f);label([x,19],n+' · '+(h<.00001?'0':Math.ceil(h*100))+'%',f)}
-if(!swap)spider(A,23,'#ffb79b','A',t);
-if(!dead){if(active){c.setLineDash([4,6]);line(K,P[target],'#ffdc8199');c.setLineDash([]);dot(P[target],21,'#ffc44a24','#ffcd56');if(t<40||t>=46)dot(K,24,'#6ddcff18','#86dfff')}
-spider(K,17,'#dab5ff','K',t)}
-let poison=(t>=62&&t<68)||(t>=73&&t<79),hit=(t>=53&&t<58)||(t>=73&&t<78);
-if(i===2||i===8||i===9)for(let j=1;j<5;j++)if(Math.hypot(P[j][0]-K[0],P[j][1]-K[1])<90)dot(mix(P[j],K,(t*2)%1),4,'#ffa87c');
-if(caught){web(c,P[target],34);bar([P[target][0],P[target][1]-40],1-E(42,46),64)}
-if(!dead){
- const aim=caught?P[target]:swap?K:A;
- for(let j=5;j<=7;j++){
-  if(active&&j===target)continue;
-  const from=P[j],distance=Math.hypot(aim[0]-from[0],aim[1]-from[1]);
-  const flight=(t*.94+(j-5)/3)%1;
-  const point=q=>mix(from,aim,(17+(distance-17-(caught?31:swap?18:24))*q)/distance);
-  dot(point(Math.max(0,flight-.055)),2.5,'#cd8aff88');
-  dot(point(flight),5,'#b06cff','#edcfff');
-  dot(point(flight),2,'#fff');
- }
-}
-if((t>50&&t<53)||(t>70&&t<73)){dot(P[0],22,'#7bdfff3a','#a7eaff');label([400,60],'Dreadful Pierce','#ffbeaf');bar([400,74],E(i*10,i*10+3),112,'#ffab80')}
-P.forEach((p,j)=>{
-let a=t<70?62:73,clean=a+1.2+j*.37,loss=(poison?.29*(1-E(clean,clean+1)):0)+(hit&&j===0?.5*(1-E(t<70?54:74,t<70?58:78)):0)+(caught&&j===target?.4:0);
-if(poison&&t<clean)dot(p,19,'#98f94140','#abef58');
-dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#141622');label(p,tags[j],'#101828',13);
-if(loss>.001)bar([p[0],p[1]-25],1-loss)});
-if(active){label([122,228],'Fixate · '+tags[target],'#ffdc83',17);label([122,251],caught?'Break cocoon':t>=40&&t<42?'Slow lost':'Slow · '+(target===7?'R1':'R3'),caught?'#ffab93':'#99e7ff')}
-if(poison)label([679,224],'Cleanse poison','#c1f482');
-if(swap&&!dead){label([400,194],'Switch to Khalith','#ffdf97',18);label([400,221],'Enrage risk · ~'+Math.ceil(10-(t-106))+'s','#ffab95')}
-if(dead)label([400,215],'Both spiders defeated','#a8f3ce',21)
-}
-})();
-
-const elderGuide=(()=>{
-const c=$('arena').getContext('2d'),B=[400,176],home=[[400,109],[340,186],[375,231],[425,231],[460,186],[137,288],[663,288],[400,394],[297,350],[503,350]],tot=[[254,244],[546,244],[254,126],[546,126]],names=['Fire','Water','Wind','Earth'],colors=['#ff8053','#58ceff','#bfabff','#f4c575'],tags=['T1','M1','M2','M3','M4','R1','R2','R3','H1','H2'];
-const tips=[
-['One tank holds Tangleclaw in place. Four melee spread behind him. Two healers cover the centre and three ranged spread out.','Assign the tank to collect Rumblers. Save damage and healing cooldowns for 30%.'],
-['Chain Lightning jumps to nearby players. Watch how the bolt stops at R1.','Keep at least 5 yards apart, including when switching targets.'],
-['Two random totems appear, usually around 15 seconds in and roughly every 45 seconds after that. This pair is Fire and Water.','Switch to Fire. Only single-target attacks damage totems. Cleave and AoE will miss them.'],
-['Flame Nova hits everyone. Each Kindling Flame stack adds 20% of the base damage to the next pulse.','Kill Fire first. Heal the raid between pulses and watch for a Water bubble.'],
-['Crushing Waters traps H1 and deals periodic damage. The bubble survives the death of Water Totem.','Ranged attack the bubble immediately while melee finish Water. Heal H1 until free.'],
-['The next pair is Wind and Earth. Each successful boss melee hit adds 10% attack speed while Wind is alive.','Use a tank defensive. Focus Wind to remove the speed buff. The tank picks up the Rumblers.'],
-['Earth summons more Rumblers over time. Their numbers grow while the totem lives.','Keep the adds on T1. Kill Earth with single-target attacks and the whole pack disappears.'],
-['New pairs can appear in any combination. Here Wind threatens the tank while Water traps R2.','Ranged break the bubble. Melee focus Wind first if the tank is struggling, otherwise prioritise Water.'],
-['Any surviving totem will heal to full at 30%. Here the raid holds boss damage at 32% to finish Fire.','Clear dangerous totems before pushing. The surviving Earth Totem illustrates the heal.'],
-['At 30%, Totemic Resurgence restores Earth to full health and summons the three missing totems.','Use cooldowns now. Burn Fire first, break bubbles and keep the tank alive.'],
-['With Fire down, finish Water, Wind and Earth. If the tank is in danger, take Wind before Water.','Keep picking up Rumblers until Earth falls. Move back to your spread positions.'],
-['Return to Tangleclaw and stay spread for Chain Lightning. More pairs can still appear.','Only ignore a final pair if the raid can finish the boss safely. Otherwise repeat the same priority.']
-];
-const floor=document.createElement('canvas');floor.width=800;floor.height=480;
-const g=floor.getContext('2d'),bg=g.createRadialGradient(400,210,5,400,210,438);bg.addColorStop(0,'#4c4a36');bg.addColorStop(1,'#102d27');g.fillStyle=bg;g.fillRect(0,0,800,480);
-g.save();g.translate(400,240);g.scale(1.64,1);
-for(let r=44;r<=220;r+=44){for(let j=0;j<16;j++){let a=(j+r/88)*Math.PI/8;g.beginPath();g.arc(0,0,r,a,a+Math.PI/8);g.arc(0,0,r-44,a+Math.PI/8,a,true);g.closePath();g.strokeStyle='#191f1e69';g.stroke()}}
-for(let r of [214,220]){g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle='#ad955f';g.stroke()}g.restore();
-for(let j=0;j<200;j++){let a=j*2.4;g.beginPath();g.ellipse(400+(386+j%51)*Math.cos(a),240+(238+j%31)*Math.sin(a),9+j%18,8+j%8,a,0,7);g.fillStyle=['#18362e','#254938','#37543a','#1c392c'][j%4];g.fill()}
-function dot([x,y],r,f,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=2;c.stroke()}}
-function line(a,b,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
-function label(p,v,f='#fff',n=15){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(v,...p)}
-function bar([x,y],hp,w=32){c.fillStyle='#111a1d';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=hp<.48?'#ff9366':'#87dc94';c.fillRect(x-w/2,y,w*Math.max(0,hp),5)}
-const mix=(a,b,r)=>a.map((x,j)=>x+(b[j]-x)*r);
-// Element, spawn, start of melee movement, first hit, defeat.
-const waves=[[0,20,22,26,39],[1,20,39,43,46],[2,50,50,53,59],[3,50,59,63,67],[2,70,70,72,75],[1,70,75,77,78.5],[0,81,81,83,87],[3,81,103,106,108],[0,90,90,93,99],[1,90,99,101,102],[2,90,102,103,104.5]];
-const route=[[0,-1],[22,-1],[26,0],[39,0],[43,1],[46,1],[49,-1],[50,-1],[53,2],[59,2],[63,3],[67,3],[70,-1],[72,2],[75,2],[77,1],[78.5,1],[80,-1],[81,-1],[83,0],[87,0],[89,-1],[90,-1],[93,0],[99,0],[101,1],[102,1],[103,2],[104.5,2],[106,3],[108,3],[110,-1],[121,-1]];
-function slot(k,j){if(k<0)return home[j];let [x,y]=tot[k],a=[2.86,2.03,1.11,.28][j-1];return [x+52*Math.cos(a),y+52*Math.sin(a)]}
-return function(i,u){
-const t=i*10+u,E=(a,b)=>{let r=Math.min(1,Math.max(0,(t-a)/(b-a)));return r*r*(3-2*r)};
-$('name').textContent=data[1][3][i][0];$('what').textContent=tips[i][0];$('tip').textContent=tips[i][1];
-let ix=route.findIndex(v=>v[0]>t),[a,k]=route[ix-1],[b,l]=route[ix],r=E(a,b);
-let p=home.map((v,j)=>{if(j<1||j>4)return v;let q=mix(slot(k,j),slot(l,j),r);if(k>=0&&l>=0&&k!==l)q[1]+=(k>=2||l>=2?132:25)*Math.sin(Math.PI*r);if(k!==l&&(k<0||l<0))q[1]+=86*Math.sin(Math.PI*r);return q});
-let hp=100-23*E(0,20)-18*E(46,50)-15*E(67,70)-12*E(78.5,81)-2*E(89,90)-30*E(110,119);
-c.drawImage(floor,0,0);bar([400,18],hp/100,184);label([400,41],'Elder Tangleclaw · '+Math.ceil(hp)+'%','#ffe3a7',16);
-let bubble=[[40,48,8],[71,74,6],[94,98,9]].find(([x,y])=>t>=x&&t<y),lightning=[[12,5],[113,7]].find(([x])=>t>=x&&t<x+3);
-if(lightning){let [x,j]=lightning;for(let n=0;n<9;n++){let q=z=>{let v=mix(B,p[j],z/9);v[1]+=z%2*13;return v};line(q(n),q(n+1),'#a4f3ff',4)}}
-let damage=0,speed=0,focus='',adds=0;
-for(let [id,start,go,hit,end] of waves){
-if(t<start||t>=end)continue;
-let q=tot[id],f=colors[id],life=1-E(hit,end),age=t-start;
-if(id===3&&start===81)life-=.55*(E(87,89)-E(90,90.55));
-if(id===0){let pulse=Math.floor(age/3);if(pulse){let d=age%3;damage=(.11+.022*(pulse-1))*(1-d/3);c.save();c.globalAlpha=.35*(1-d/3);dot(q,d*245,'#ff714838',f);c.restore()}}
-if(id===2)speed=Math.floor(age/1.6);
-if(id===3){adds=4+Math.min(3,Math.floor(age/5));for(let n=0;n<adds;n++){let v=(n-3)*.62,z=mix(q,[400+66*Math.sin(v),109-41*Math.cos(v)],E(start+(n<4?n*.27:(n-3)*5),start+(n<4?n*.27:(n-3)*5)+2.4));dot(z,9,'#8c693f','#e7c795');label(z,'R','#fff',10)}}
-if(t>=go&&t<end){focus=names[id];dot(q,27,'#fff1','#ffe4a5');if(t>=hit)for(let j=5;j<=7;j++){if(bubble)continue;dot(mix(p[j],q,(t*1.7+j*.31)%1),4,f)}}
-c.save();c.translate(...q);let scale=.15+.85*E(start,start+.6);c.scale(scale,scale);line([0,-3],[0,16],f,9);line([-12,15],[12,15],f,4);dot([0,-7],13,'#17232b',f);label([0,-7],names[id][0],f,14);bar([0,-28],life,46);label([0,-43],names[id],f);c.restore()
-}
-if(hp){line(B,p[0],'#ffc678',3);dot(B,28,'#723d2b','#f5c58a');label(B,'ET','#ffebba',18)}
-if(bubble){let [x,y,j]=bubble;dot(p[j],32,'#46c9ff55','#80e4ff');bar([p[j][0],p[j][1]-43],1-E(x,y),56);for(let n=5;n<=7;n++)if(j!==n)dot(mix(p[n],p[j],(t*1.8+n*.3)%1),5,'#c6edff')}
-p.forEach((q,j)=>{let loss=damage+(lightning?.[1]===j?.32*(1-E(lightning[0]+1,lightning[0]+3)):0)+(j===0&&speed?.23+.13*Math.sin(t*(3+speed*.15)):0)+(bubble?.[2]===j?.33:0);
-if(!j&&speed)dot(q,21,'#ffbd5922','#ffbd59');dot(q,15,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(tags[j][0])],'#14201c');label(q,tags[j],'#101824',13);if(loss>0)bar([q[0],q[1]-24],1-loss)});
-let msg=!hp?'Elder Tangleclaw defeated':bubble?'Break bubble · '+tags[bubble[2]]:i===9&&u<3?'30% · Earth restored to full health':focus?'Focus · '+focus+' Totem':lightning?'Chain Lightning · no jump':i===8&&t<87?'Hold at 32% until Fire falls':'';
-if(msg)label([400,444],msg,'#ffdf98',18);
-if(i===3&&t<39)label([120,192],'Pulse +'+Math.max(0,Math.floor((t-20)/3)-1)*20+'%','#ffae83');
-if(speed)label([134,199],'Speed +'+speed*10+'%','#dfceff');
-if(adds)label([664,199],adds+' Rumblers','#ffdf98')
-}
-})();
-
-const frostGuide=(()=>{
-const canvas=$('arena'),ctx=canvas.getContext('2d');
-const copyText=[
-['Clear the room first. T1 faces Chillhowl away from the raid near the edge.','Two tanks, two healers and six DPS. Keep the next tank close to T1 and both healers central.'],
-['Leave at least 5 yards between players, even in melee.','Melee fan out behind Chillhowl. Hold your spot so others can keep their distance.'],
-['Rime Slam adds a permanent stack of Bitter Cold to the active tank.','Each stack adds 2% to future Rime Slams. Heal T1 and plan defensives before the next hit.'],
-['Spikes erupt under random players and hit anyone within 5 yards.','Stay spread. A small adjustment is enough if someone moves too close.'],
-['Chillhowl turns toward a ranged player. The shadow marks the landing spot.','Move more than 5 yards away. Return once the snowball lands.'],
-['Frigid Squall pulls everyone in while Blizzard damages the raid.','Top up before the pull. Run straight out past 20 yards before the channel ends. Both tanks exit right.'],
-['Furious Smash hits the area around Chillhowl and leaves Snowdrift.','Stay outside the ring through impact. Wait for the tank to move the boss.'],
-['The blue patch stays dangerous. T1 leads the boss along the edge to clean ground.','Follow around the ice. Keep the front clear for tanks.'],
-['T2 taunts when T1 needs relief. The stack counts shown are examples.','Agree on the swap based on damage and healer mana. T1 keeps the stacks after the swap.'],
-['Set up behind the boss again. The next spikes can hit while the raid is still recovering.','Check 5-yard spacing before resuming DPS. Leave room for the next escape.'],
-['The mechanics repeat until Chillhowl falls. Repeated cycles are shortened here.','Keep swapping tanks, dodging snowballs and moving to clean ground after each Smash.']
-];
-let prev=-1;
-const floor=document.createElement('canvas');floor.width=800;floor.height=480;
-const g=floor.getContext('2d'),gradient=g.createRadialGradient(380,230,10,400,240,440);
-gradient.addColorStop(0,'#345269');gradient.addColorStop(1,'#101d30');g.fillStyle=gradient;g.fillRect(0,0,800,480);
-for(let j=0;j<105;j++){let a=j*2.4,x=400+397*Math.cos(a),y=240+240*Math.sin(a),r=14+j%19;g.beginPath();g.moveTo(x-r,y);g.lineTo(x,y-r);g.lineTo(x+r,y+4);g.lineTo(x+6,y+r);g.closePath();g.fillStyle=['#182b40','#233b50','#43637b'][j%3];g.fill();g.strokeStyle='#52788e';g.stroke()}
-for(let j=0;j<175;j++){g.fillStyle='#c7efff55';g.fillRect(j*137%790,j*j*17%465,2,2)}
-const start=[[325,92],[376,108],[277,182],[325,210],[373,182],[174,263],[476,263],[325,378],[262,295],[388,295]],end=[[644,111],[659,161],[535,164],[549,207],[599,216],[276,334],[681,321],[499,407],[433,311],[553,318]],exit=[[482,115],[497,164],[182,222],[325,327],[458,245],[127,298],[521,296],[325,408],[231,358],[419,358]],names=['T1','T2','M1','M2','M3','R1','R2','R3','H1','H2'];
-function dot([x,y],r,f,s,w=2){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=f;ctx.fill();if(s){ctx.strokeStyle=s;ctx.lineWidth=w;ctx.stroke()}}
-function line(a,b,f,w=2){ctx.strokeStyle=f;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
-function word(p,v,f='#fff',n=15){ctx.font='bold '+n+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=f;ctx.fillText(v,...p)}
-function bar([x,y],k,w=32){ctx.fillStyle='#0b1521';ctx.fillRect(x-w/2-1,y-1,w+2,8);ctx.fillStyle=k<.55?'#ffa777':'#7ee9ac';ctx.fillRect(x-w/2,y,w*k,6)}
-const lerp=(a,b,r)=>a.map((x,j)=>x+(b[j]-x)*r);
-function paint(i,u){
-{$('name').textContent=data[0][3][i][0];prev=i;$('what').textContent=copyText[i][0];$('tip').textContent=copyText[i][1]}
-const time=i*10+u,E=(a,b)=>{let r=Math.max(0,Math.min(1,(time-a)/(b-a)));return r*r*(3-2*r)},origin=[325,150],B=lerp(origin,[591,150],E(71,77)),P=start.map((p,j)=>{
-let q=lerp(p,lerp(origin,p,.22),E(50,51.6));
-if(j===5)q[0]-=56*(E(42,45)-E(47,49.5));
-q=lerp(q,exit[j],E(51.6,56));
-if(j===2||j===3){let way=j===2?[426,320]:[489,285];let a=j===2?[211,314]:[383,340];return lerp(lerp(lerp(q,a,E(71,73)),way,E(73,76)),end[j],E(76,79))}
-return lerp(q,end[j],j<2?E(70,75):E(73,79))
-});
-ctx.drawImage(floor,0,0);
-let hp=100-74*E(0,100)-26*E(100,108);
-bar([400,17],hp/100,186);word([400,39],'Chillhowl  ·  '+Math.ceil(hp)+'%','#dcf6ff');
-if(time>=50&&time<63){dot(origin,130,time<60?'#78dfff24':'#ff775566',time<60?'#91e4ff':'#ff976c',3);word([325,445],time<60?'Run beyond 20 yd':'Furious Smash','#ffe3af',18)}
-if(time>=62){let r=130*E(62,63);dot(origin,r,'#6bcafa66','#a6edff');for(let j=0;j<12;j++){let a=j*Math.PI/6;line(origin,[325+r*.92*Math.cos(a),150+r*.92*Math.sin(a)],'#b6eeff62',3)}if(time>65)word([325,204],'Snowdrift','#e4faff')}
-if(i===7&&u<6)dot([591,150],24,'#80ffad33','#71f1ac');
-if(i===1||i===9)P.forEach(p=>dot(p,32,'#a1e8ff0c','#b8f4ff44',1));
-if(i===3&&u<7)for(let j of [2,6,8]){let [x,y]=P[j];dot(P[j],32,'#addfff42','#c5edff');for(let dx of [-18,18])line([x+dx,y+8],[x+dx*.8,y-28*E(31,32)],'#acf2ff',6)}
-if(i===4&&u<7){let a=start[5];dot(a,33,'#071328aa','#ffc172');if(u<5.9)dot(lerp(B,a,E(41,46)),11,'#efffff','#9ce5ff');else dot(a,32,'#ddf7ffaa')}
-let active=time>=83?1:0,focus=i===4&&u<6?start[5]:P[active],angle=Math.atan2(focus[1]-B[1],focus[0]-B[0]);
-if(hp>0){line(B,P[active],'#ffd783',3);dot(B,26,'#694153','#f7ca9f',3);word(B,'C','#fff',22);dot([B[0]+25*Math.cos(angle),B[1]+25*Math.sin(angle)],5,'#ffdf93')}
-if(i===8&&u>1&&u<6){line(P[1],B,'#ffef8b',4);word([597,66],u<3?'T2 · Taunt':'T2 · Aggro','#ffef8b',18)}
-if(i===2||i===8){word([130,56],'Bitter Cold','#b5efff');word([130,79],'T1 × '+(i===2?(u<3?0:1):12)+'    T2 × '+(time>=87?1:0))}
-if(i===5){bar([153,66],E(50,60),150);word([153,49],'Frigid Squall','#fff',13)}
-P.forEach((p,j)=>{let dmg=(j===0?.55*(E(22.8,23.1)-E(24,28)):j===1?.5*(E(86.8,87.2)-E(88,90)):0)+([2,6,8].includes(j)?.29*(E(31,32)-E(34,38)):0)+.36*(E(50,56)-E(57,64));
-if(j===active&&hp)dot(p,19,'transparent','#ffde8c');
-dot(p,15,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(names[j][0])],'#0d192b');word(p,names[j],'#101828',13);if(dmg>.001)bar([p[0],p[1]-25],1-dmg)});
-if(!hp)word([400,240],'Chillhowl defeated','#afffd2',24)
-}
-function twins(i,u){
-const tips=[
-['Split the pull','Use two tanks, two healers and six DPS. Both bosses share one health bar.','Each tank takes one boss straight to the opposite platform. Split DPS evenly and keep healers in range of both tanks.'],
-['Love Crazed','The pair gain attack speed and hit harder if they get too close.','Keep at least 40 yards between bosses. Melee stay behind their own boss. Healers stand off centre, outside both novas when possible.'],
-['Passion Nova','Both bosses cast for 2 seconds, then deal Shadow damage within 30 yards. The tinted circles show who will be hit.','Stay clear of the overlap. Healers top up both groups after the hit.'],
-['Ravish','Both tanks take a heavy physical hit. A healer may be mind-controlled during a later hit.','Top up both tanks before Ravish. Use a defensive if healing is limited.'],
-['Out With a Bang','Two marked players have 6 seconds before they explode. Anyone within 15 yards can be hit.','Run to separate wall spots. Keep the red circles clear of teammates and wait for the explosion.'],
-['Wicked Discharge','Each explosion leaves a damaging pool. The dark red areas stay dangerous.','Return to your own group immediately. Drop later marks beside old pools to save space.'],
-['Primal Attraction','Each boss controls one player and draws them in. The red rings show the danger zone. Heartbreak kills a player who gets too close.','Melee follow and strike as they walk. Slow, root or stun them to buy time. Use direct damage to break each charm at about 50% HP. Avoid DoTs. Stop attacking when they are free and heal them.'],
-['Repeat · protect the tanks','The same abilities repeat and can overlap. Watch for Ravish while someone is charmed.','Keep both tanks healthy. If a charmed player gets close, move the boss back a few steps while staying in healing range.'],
-['Shared health · finish','Damage to either boss lowers the same health bar. Both fall together.','Stay on your side until the end. Keep moving marks out and breaking charms even at low health.']];
-['name','what','tip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
-const E=(a,b)=>{const v=Math.min(1,Math.max(0,(u-a)/(b-a)));return v*v*(3-2*v)},lerp=(a,b,k)=>a.map((v,j)=>v+(b[j]-v)*k);
-const hp=Math.max(0,1-(i+(i===8?Math.min(1,u/8):u/10))/9),pull=i?1:E(.3,6),bang=i===4,ch=i===6,hit=i===3||i===7,nova=i===2;
-const grad=ctx.createLinearGradient(0,0,800,0);['#482536','#211d34','#37264c'].forEach((c,j)=>grad.addColorStop(j/2,c));ctx.fillStyle=grad;ctx.fillRect(0,0,800,480);
-for(let y=70;y<=410;y+=34)line([22,y],[778,y],'#ffdbec0b');
-ctx.strokeStyle='#a68a8666';ctx.strokeRect(22,64,756,352);
-dot([400,240],111,'#140e2122','#d1b1de22');dot([400,240],100,'transparent','#d1b1de22');
-bar([400,39],hp,260);word([400,21],'Shared health · '+Math.ceil(hp*100)+'%','#ffe4ec',17);
-let msg=['Pull apart immediately','40+ yd apart','Passion Nova · 30 yd','Ravish · both tanks','Move to the wall','Return clear of the pools','Break both charms','Ravish · heal both tanks','Keep attacking'][i];
-const P=[],B=[],ids=['T','M','M','R','H'],cols=['#68aaff','#ff7960','#ff7960','#d58aff','#8bdd78'];
-for(let s=0;s<2;s++){
- const pos=(x,y)=>[s?800-x:x,y],x=353-179*pull,b=pos(x,230),c=s?'#d9afff':'#ffabc1';B.push(b);
- dot(pos(174,230),99,'#0e0e2233',c+'55');dot(pos(174,230),91,'transparent',c+'33');
- if(!i&&pull<.99)line(b,pos(174,230),c+'88',3);
- if(nova){const r=195;dot(b,r,u<3?'#d766aa22':u<3.6?'#ff77ad66':'#cf79aa16',c+'bb');if(u>=3&&u<4)dot(b,r*E(3,4),'transparent',c,4);if(u>=1&&u<3)bar([b[0],130],(u-1)/2,96)}
- if(ch&&u<6.5)dot(b,97.5,'#ed365522','#ff757d');
- if(hp){line(b,pos(x,175),'#ffce8a',3);dot(b,25,s?'#603689':'#883553',c);word(b,s?'D':'R','#fff',21);word(pos(x,98),s?'Darlissa':'Ravus',c,17)}
- const home=pos(300,320),wall=pos(80,372),target=pos(800-174,230);
- let r=bang?lerp(home,wall,E(.4,5)):i===5?lerp(wall,home,E(0,4)):home;
- if(ch){const end=lerp(home,target,.24);r=lerp(home,end,Math.min(1,u/6.5)-E(6.5,9.6));if(u<6.5){line(r,target,'#ffb7ea77');dot(r,21,'#c759de66','#ffc5ff')}}
- if(bang&&u<6){dot(r,97.5,'#ff52601f','#ff859a');msg='Out With a Bang · '+Math.ceil(6-u)+'s'}
- if(i>=5||bang&&u>=6){dot(wall,33,'#791c40','#ff8499');dot(wall,23,'#44172c','#bc456c');if(bang){msg='Explosion · move clear';if(u<7)dot(wall,97.5*E(6,7),'#ff798044','#ffc0bc')}}
- const group=[pos(x,175),pos(x-23,276),pos(x+23,276),r,pos(378,116)];
- if(ch){
- const run=E(.1,2.1)-E(6.5,9.4);
- group[1]=lerp(group[1],[r[0]+(s?44:-44),r[1]+17],run);
- group[2]=lerp(group[2],[r[0]+(s?23:-23),r[1]-40],run)
- }
- P.push(group)
-}
-const shot=(a,b,k,c)=>{dot(lerp(a,b,k),4,c,'#fff',1)};
-for(let s=0;s<2;s++)P[s].forEach((p,j)=>{
- let h=1;
- if(nova&&j!==4)h-=.31*(E(3,3.25)-E(4,8));
- if(hit&&!j){h-=.57*(E(2,2.25)-E(3,7));if(u>1.6&&u<2.5)line(B[s],p,'#ff785b',7)}
- if(j===3&&bang)h-=.36*(E(6,6.2)-E(7,10));
- if(ch&&j===3){h-=.5*(E(2.1,6.5)-E(7,9.9));msg=u<2.1?'Melee · close the gap':u<6.5?'Direct damage · no DoTs':'Freed · heal and return'}
- if(hp&&pull===1){
- if(j===3&&!ch&&!bang&&i!==5)shot(p,B[s],(u*1.25+s*.5)%1,'#d68aff');
- if(j===1||j===2){if(ch&&u>=.1&&u<9.4){
- const q=P[s][3],phase=((u-2.1)*1.55+(j-1)*.5)%1;
- if(u>=2.1&&u<6.5&&phase<.42){
- const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);
- if(d<52){
- const angle=Math.atan2(dy,dx)+1.5*(phase/.42-.5);
- const tip=[p[0]+32*Math.cos(angle),p[1]+32*Math.sin(angle)];
- line(lerp(p,q,.26),tip,'#ffbb6d',5);line(lerp(p,q,.31),tip,'#fff3cb',2)
- }
- }
- }else if((u*2+j*.5)%1<.32)line(p,B[s],'#ffb077',3)}
- if(j===4&&((hit&&u>2.5&&u<7)||(nova&&u>3.5&&u<8)||(ch&&u>6.5)||(bang&&u>6)))shot(p,P[s][hit?0:nova?1:3],(u*1.4)%1,'#83ff99')
- }
- dot(p,15,cols[j],'#111421');word(p,ids[j]+(j===1||j===2?s*2+j:s+1),'#101828',13);
- if(h<1||ch&&j===3)bar([p[0],p[1]-26],h)
-});
-word([400,448],hp?msg:'Ravus and Darlissa defeated',hp?'#ffdfa8':'#9efbc0',18)
-}
-function song(i,u){
-const tips=[
-['Set up two Orb groups','Two tanks, two healers and six DPS. The four purple I markers are immune Arcane Images. Their circles show Arcane Cascade.','T1 starts on the left. Assign three melee to T1 and three ranged to T2. Healers stay off the Orb lanes.'],
-['Arcane Orb · T1','The Orb starts with four charges. Each blocker takes a hit and removes one charge. At least one remains.','T1 runs straight out as the cast begins. M1–M3 line up. When the Orb reaches T1, everyone takes damage and T2 taunts.'],
-['Arcane Vulnerability','The violet rings mark T1 and the three blockers. For 30 seconds, another Orb hit deals 500% more damage to them.','T2 holds the boss. Heal the entire raid and keep the first group out of the next Orb.'],
-['Arcane Images · move clear','The four images relocate to players. Arcane Cascade repeatedly hits anyone within 8 yards.','Leave the purple circles immediately. Move the boss if necessary to keep the next Orb lane clear.'],
-['Runic Tempest','The golden ring marks a player who can damage nearby allies within 5 yards.','Give the marked player room. Heal them and keep clear of Arcane Cascade while repositioning.'],
-['Arcane Orb · T2','The second Orb follows T2. R1–R3 take the three hits while the first group stays clear.','T2 runs out on cast. T1 steps in and taunts on impact. Heal everyone before the wall.'],
-['Inexorable Advance · run now','After two Orbs, the boss and all four images teleport to one edge. Their landing blasts hit within about 10 yards.','Run straight to the opposite wall as soon as they teleport. Keep healers central along the safe edge.'],
-['Inexorable Advance · hold','The line advances in jumps. Each blast leaves a pool of Overflowing Mana.','Hold the far edge. The last jump stops short of the wall. Keep healing and stay out of the pools.'],
-['Overflowing Mana','The line has stopped, but the pools can still hurt you.','Wait for the pools to clear. T1 then approaches first to pick up the boss.'],
-['Reform the groups','T1 brings the boss back to the centre. Both groups return to their assigned sides.','Repeat the two Orbs and the wall. Check vulnerability before each soak. Additional cycles are condensed here.'],
-['Time Stop · 10%','At about 10% health, Time Stop stuns the entire raid for 12 seconds.','Use damage cooldowns before this point. Once time stops, the raid cannot act.'],
-['Open Portal · victory','Del’lynar opens a portal and escapes. The encounter ends with health remaining.','The escape counts as a kill. There is no final burn.']];
-['name','what','tip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
-const z=i*10+u,C=x=>Math.min(1,Math.max(0,x)),E=(a,b)=>{let f=C((z-a)/(b-a));return f*f*(3-2*f)},L=(a,b,f)=>a.map((v,j)=>v+(b[j]-v)*f);
-const home=[[347,240],[488,240],[349,188],[349,292],[400,300],[542,183],[553,240],[542,297],[300,362],[500,362]],P=home.map(p=>p.slice()),safe=[[670,207],[722,157],[670,104],[670,314],[670,157],[722,104],[722,207],[722,314],[670,261],[722,261]],O=[[185,127],[615,127],[185,362],[615,362]],targets=[2,5,8,9],off=[[0,-62],[-62,-30],[-68,0],[68,0]],B=[400,240],rows=[88,164,240,316,392];
-let msg=tips[i][0],active=z<18.4||z>=58.4?0:1,hp=100-55*C(z/60)-35*E(94,100),loss=Array(10).fill(0),vul=[],orb=null;
-const bg=ctx.createRadialGradient(400,240,10,400,240,465);bg.addColorStop(0,'#393554');bg.addColorStop(1,'#111528');ctx.fillStyle=bg;ctx.fillRect(0,0,800,480);
-ctx.strokeStyle='#8679a3';ctx.strokeRect(22,50,756,380);
-for(let r of [82,92,178,185])dot(B,r,'transparent','#b7aff32b');
-for(let a=0;a<12;a++){let p=[Math.cos(a*Math.PI/6),Math.sin(a*Math.PI/6)];line(p.map((v,j)=>B[j]+92*v),p.map((v,j)=>B[j]+178*v),'#bdacf21c')}
-function image(p,f,zone){if(f<.01)return;if(zone)dot(p,42*f,'#bc83f32b','#cf9cff');dot(p,15*f,'#704caa','#dac7ff');word(p,'I','#fff',15*f)}
-function missile(a,b,f,c){dot(L(a,b,f),4,c,'#fff',1)}
-for(let side of [0,1]){
- const a=10+40*side,d=side?1:-1,other=1-side,G=side?[5,6,7]:[2,3,4],f=E(a,a+3.5)-E(a+10,a+15),travel=C((z-a-3.5)/4.9);
- if(z<a)continue;
- P[side]=L([400+d*53,240],[400+d*270,240],f);
- P[other]=L(home[other],[400-d*53,240],E(a+3.5,a+5));
-
- let charges=4;
- G.forEach((j,k)=>{const dist=85+55*k;
- if(z<a+15)P[j]=L(home[j],[400+d*dist,240],E(a+.8,a+3.5)-E(a+10,a+15));
- if(travel*270>=dist){charges--;if(z<a+40)vul.push(j);loss[j]+=.17*(1-E(a+10,a+14))}
- });
- if(z>=a+8.4){if(z<a+40)vul.push(side);loss=loss.map(h=>h+.32*(1-E(a+9,a+14)))}
- if(z<a+3.5){bar([400,136],(z-a)/3.5,146);word([400,119],'Arcane Orb · '+(a+3.5-z).toFixed(1)+'s','#ffdf95');msg='T'+(side+1)+' runs out · line up three blockers'}
- else if(z<a+8.4){orb=[400+d*270*travel,240];msg='Orb charges · '+charges+' / 4'}
- else if(z<a+10){msg='Raid-wide burst · T'+(other+1)+' taunts';dot(P[side],20+200*E(a+8.4,a+10),'#dabaff18','#f3d9ff')}
-}
-if(z>=10&&z<25){
-const f=E(10.15,13.5)-E(20,24.8);
-P[4]=L([400,300],[205,240],f);
-P[4][1]+=54*Math.sin(Math.PI*f);
-}
-if(z>=20&&z<25)P[0][1]-=53*Math.sin(Math.PI*E(20,25));
-const spread=E(31.6,34.5)-E(46,49);
-P[0][0]-=66*(E(31,33.4)-E(46,49));
-targets.forEach((j,k)=>{P[j]=P[j].map((v,m)=>v+off[k][m]*spread)});
-
-if(z>=40&&z<50){let f=E(40.8,41.6)-E(45,46);P[6][0]+=74*(E(41,43)-E(46,49));if(f>0)dot(P[6],30*f,'#ffbd3438','#ffdc71');loss[6]=.38*(E(42,43)-E(44,48))}
-const wall=E(60,61),back=E(90,98);
-if(z>=60){
- const arrive=E(61,68);
- P.forEach((p,j)=>{
- const start=j===1?[670,240]:j===5?[485,240]:j===6?[540,240]:j===7?[595,240]:p;
- P[j]=L(L(start,safe[j],arrive),home[j],E(91,99));if(j===8||j===9){P[j][1]=362-101*(E(65,68)-E(91,94));P[j][0]-=42*Math.sin(Math.PI*(E(65,68)-E(91,94)))}
- });
- B[0]=z<61?400:80+165*(E(70,70.7)+E(74,74.7)+E(77,77.7))-175*back;
- if(z>=91)P[4]=L(safe[4],home[4],E(91,96));if(z>=86)P[0]=z<90?L(safe[0],[522,240],E(86,90)):[B[0]-53,240];
- if(z>=61&&z<86)for(let k=0;k<4;k++){let a=[61,70.7,74.7,77.7][k];if(z<a)continue;for(let y of rows){const q=[80+165*k,y];dot(q,37*(1-E(82,86)),'#7742ad99','#bb91dc');if(z<a+1.5)dot(q,52,'#f193f555','#ffcfed')}}
- if(z>=86&&z<91)msg='Pools clear · T1 picks up Del’lynar';
- if(z>=100)msg=z<110?'Time Stop · raid stunned':z<117?'Open Portal':'Encounter complete';
-}
-O.forEach((p,k)=>{let q=p,f=1,zone=true;
-if(z>=30&&z<46){q=z<31?p:home[targets[k]];f=z<31?1-E(30,31):E(31,32)-E(45,46)}
-else if(z>=46&&z<48)f=E(46,48);
-if(z>=60&&z<91){q=z<61?p:[B[0],rows[k<2?k:k+1]];zone=z<61;f=z<61?1-wall:E(61,61.6)-E(85,86)}
-if(z>=91)f=E(98,100)-E(110,112);
-image(q,f,zone)});
-if(z>=110){let f=E(110,112)-E(116,118);dot([498,240],38*f,'#291046','#b27af2',4);dot([498,240],27*f,'#101128','#e7c5ff');B[0]+=98*E(112,116)}
-if(z<60||z>=86&&z<100){line(B,P[active],'#ffda86',2);
- if(z<60||z>=98)for(let j=2;j<8;j++){const p=P[j],d=Math.hypot(p[0]-B[0],p[1]-B[1]);if(j<5&&d<82&&(z*1.6+j*.33)%1<.24)line(p,L(p,B,.68),'#ffb789',4);if(j>=5)missile(p,B,(z*1.25+j*.33)%1,'#d586ff')}
-}
-const scale=z<61?1-wall:z<62?E(61,61.6):1-E(115,116);
-if(scale>.01){dot(B,25*scale,'#7d457f','#ffc1e5');word(B,'D','#fff',20*scale)}
-P.forEach((p,j)=>{
-if(vul.includes(j))dot(p,20,'#8853bd55','#dfa6ff');
-if(j===active&&(z<60||z>=86&&z<100))dot(p,18,'transparent','#ffda86');
-dot(p,14,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(names[j][0])],'#101321');word(p,names[j],'#101828',12);
-if(loss[j]>.002)bar([p[0],p[1]-26],1-loss[j],29);
-if(z>=100&&z<117)dot(p,17,'#aaeaff44','#c4efff')
-});
-if(orb){dot(orb,11,'#c693ff99','#fff');dot(orb,5,'#fff')}
-bar([400,33],hp/100,230);word([400,17],'Del’lynar · '+Math.ceil(hp)+'%','#eedaff',16);word([400,454],msg,'#ffe3ae',17)
-}
-function shadow(i,u){
-const z=i*10+u,C=x=>Math.max(0,Math.min(1,x)),E=(a,b)=>{let v=C((z-a)/(b-a));return v*v*(3-2*v)},L=(a,b,f)=>a.map((v,j)=>v+(b[j]-v)*f),W=(a,b,c,d)=>E(a,b)-E(c,d);
-const tips=[
-['Back to the wall','Two tanks, two healers and six DPS. The wall limits the knockback from Forceful Kick.','T1 faces Sonya into the wall. Melee stay on her flanks. Leave two ranged players out wide, at least 13 yards from others.'],
-['Kick → Shadow Strike → taunt','The kick knocks T1 back. Shadow Strike then strips 95% of T1’s armour and deals Shadow damage over 14 seconds.','T2 taunts immediately after the strike. Keep healing T1 through the debuff. Swap after every Shadow Strike.'],
-['Blink · Fan of Knives','Sonya jumps to a player. Nearby allies also take the hit and bleed for 15 seconds.','Keep the outer players isolated. Heal the bleed and let the active tank recover Sonya.'],
-['Return to the wall','T2 still has aggro in this example. Blink alone does not start darkness.','Guide Sonya back to the wall. Resume attacks and keep swapping after each Strike.'],
-['Enveloping Shadows · 75%, 50%, 25%','Three times per fight, Sonya hides for about 22 seconds. Everyone takes Shadow damage each second. One full cycle is shown here.','Stack on the tank away from the wall. Rotate healing cooldowns. Small crossed runes are traps that root nearby players for 6 seconds.'],
-['Shadow Barrage · 1 of 3','Sonya appears at the stack. After a 3-second cast she blasts nearby players, knocks them back and leaves a permanent Shadow Pool.','Move together immediately. Get more than 10 yards clear before impact.'],
-['Shadow Barrage · 2 of 3','The second blast targets the new stack. The first purple pool is still dangerous.','Move to the next clean spot together. Keep the pools close to leave room for later darkness phases.'],
-['Shadow Barrage · 3 of 3','The final cast leaves a third pool. Trap of Night can root the group in the blast.','Avoid the crossed runes and run clear one more time. Keep healing until the room brightens.'],
-['Regroup · save fresh ground','The traps fade. All three pools remain. Repeat the same movement at 50% and 25% in fresh sections of the room.','T2 brings Sonya back to the wall. Spread out again. The next two darkness cycles are skipped in this guide.'],
-['Mark of the Raven','One Guardian Effigy wakes after the first darkness. Later, two beams can track players at once. Anyone caught in a beam takes heavy repeated Shadow damage, including its target.','Run ahead of the beam along a clear edge. Never drag it across the raid. Plan a way back to the stack.'],
-['Avatar of Vengeance','After the third darkness, Sonya takes 99% less damage while the Avatar lives. T1 picks it up beside Sonya.','All DPS switch to the Avatar. After Shadow Strike, T1 taunts Sonya and T2 takes the Avatar. Stun the Avatar to help the swap.'],
-['Spirits of Vengeance','More untargetable spirits appear while the Avatar lives. Shadow Sphere hits nearby players for roughly 750 Shadow damage per hit.','Focus the Avatar. Use healing cooldowns as the bolts build up. Keep swapping after each Strike.'],
-['Assimilate · finish Sonya','The Avatar falls and the spirits vanish. Sonya loses her shield and is stunned for about 10 seconds.','Return to Sonya immediately and burst. If she survives, continue tank swaps, dodge beams and keep spread for knives.']];
-['name','what','tip'].forEach((id,n)=>{$(id).textContent=tips[i][n]});
-const home=[[400,77],[481,111],[345,130],[361,173],[439,173],[402,265],[163,206],[641,215],[329,231],[474,231]],swap=home.map(p=>p.slice());[swap[0],swap[1]]=[home[1],home[0]];
-const B=[400,127],A=[536,127],add=[[536,77],[400,77],[490,163],[536,187],[582,163],[548,269],[163,206],[641,215],[329,231],[474,231]],post=add.map(p=>p.slice());[post[0],post[1]]=[add[1],add[0]];
-const offsets=[[16,-33],[-16,-33],[-48,0],[-16,0],[16,0],[16,33],[-48,33],[48,33],[-16,33],[48,0]],stack=(x,y)=>offsets.map(([a,b])=>[x+a,y+b]),sites=[98,222,346,470],team=n=>stack(sites[n],378);
-let P=home.map(p=>p.slice()),boss=B,alpha=1,active=z<13||z>=106?0:1,msg=tips[i][0],loss=Array(10).fill(0);
-const move=(a,b,f)=>a.map((p,j)=>L(p,b[j],f)),hp=100-25*C(z/40)-25*E(82,90)-25*E(92,99)-5*E(99,101)-20*E(120,129),ah=1-.38*E(101,110)-.62*E(110,120);
-const bg=ctx.createRadialGradient(400,225,5,400,225,456);bg.addColorStop(0,'#48364e');bg.addColorStop(1,'#171624');ctx.fillStyle=bg;ctx.fillRect(0,0,800,480);
-for(let x=28;x<765;x+=46){ctx.fillStyle='#766477';ctx.fillRect(x,45,43,10)}
-ctx.strokeStyle='#89758a88';ctx.strokeRect(24,55,752,380);
-for(let r of [120,128,182])dot([400,245],r,'transparent','#ecc4e117');
-function bolt(a,b,f,c){dot(L(a,b,f),4,c,'#fff',1)}
-function cast(txt,f){word([400,68],txt,'#ffdd95',15);bar([400,81],f,150)}
-if(z>=10){
- P=move(home,swap,E(13,16));P[0][1]-=10*W(11,11.5,13,14);P[1][1]+=48*Math.sin(Math.PI*E(13,16));
- loss[0]=.58*W(12.7,13,14,19);
- if(i===1)msg=u<2?'Forceful Kick':u<3?'Shadow Strike':'T2 taunts · heal T1';
-}
-if(z>=20&&z<40){
- P[0][1]+=55*W(30,32,37,39);
- const lure=[641,168];alpha=1-W(20.5,21.2,21.2,22);
- if(z>=21.2)boss=L(lure,B,E(33,39));
- P[1]=z<33?L(swap[1],[641,118],E(30,33)):[boss[0],boss[1]-50];
- if(z>=22&&z<25){dot(lure,74,'#ff795a26','#ff9b83');for(let j=0;j<12;j++){let a=j*Math.PI/6;line(lure,[641+73*Math.cos(a)*E(22,23),168+73*Math.sin(a)*E(22,23)],'#ffbb87',2)}}
- loss[7]=.45*W(22.3,22.9,24,34);
-}
-if(z>=40){
- const dark=W(40,43,80,83);ctx.fillStyle='rgba(6,2,23,'+dark*.73+')';ctx.fillRect(0,55,800,380);
- alpha=1-dark;
- const via=stack(196,275);
- P=move(move(swap,via,E(40,45)),team(0),E(45,49));
- if(dark>.01){for(let q of [[118,153],[277,107],[596,289]]){dot(q,14,'#4c255e','#efa6ff');word(q,'×','#ffc6ff',19)}
- loss=loss.map((v,j)=>dark*(.22+.13*Math.sin(z*2+j*.3)))}
- for(let n=0;n<3;n++){
- const a=50+n*10,q=[sites[n],378];
- if(z<a)continue;
- P=move(team(n),team(n+1),E(a+.1,a+2.95));
- if(z<a+3){boss=q;alpha=E(a,a+.4);dot(q,65,'#fb667c33','#ff897d');cast('Shadow Barrage · '+(3-z+a).toFixed(1)+'s',(z-a)/3)}
- else{dot(q,54,'#251432','#c179ea',3);dot(q,43,'#431e53','#884f9c');if(z<a+4)dot(q,65*(1-E(a+3,a+4)),'#fdbbff66')}
- }
- if(z>=80){
- const mid=stack(501,222);P=move(move(team(3),mid,E(80,84)),swap,E(84,89));
- boss=L([470,378],B,E(80,88));P[1]=L(team(3)[1],swap[1],E(80,85));P[1][0]-=65*Math.sin(Math.PI*E(80,85));
- }
-}
-if(z>=90&&z<100){
- for(let j=0;j<2;j++){
- const a=90+j*3;if(z<a)continue;
- const idx=6+j,from=home[idx],to=[j?690:90,294],source=[j?751:49,96],end=L(from,to,E(a+.7,99.5));
- P[idx]=L(from,to,W(a,a+4,98.3,100));
- dot(source,16,'#5b3966','#f4a3cf');word(source,'E');
- if(z<97.7){line(source,end,'#d757aa88',10);line(source,end,'#ffc6e7',3);dot(P[idx],20,'transparent','#ffe492');loss[idx]=.28*W(a,a+.35,a+.5,a+2)}
- }
- msg=z<93?'One beam · kite outside':'Two beams · keep both lanes clear'
-}
-if(z>=100){
- P=move(swap,add,E(100,103));if(z>=106){P=move(add,post,E(106,109));P[0][1]+=31*Math.sin(Math.PI*E(106,109))}
- loss[1]=.6*W(105.6,106,107,110);
- if(z<120){dot(B,33,'#ae8bee33','#d8aaff');dot(A,24,'#753f7c','#ffc5fc');word(A,'A','#fff',20);bar([601,21],ah,134);word([601,35],'Avatar · '+Math.ceil(ah*100)+'%','#ebc5ff',12);
- msg=z<105?'T1 picks up Avatar · switch DPS':z<106?'Shadow Strike · T2':z<110?'Swap both targets · stun Avatar':'Ignore spirits · finish Avatar';
- line(A,P[1-active],'#98ccff',2);
- if(z>=106&&z<109)word([536,94],'STUN','#ffe382',13)
- }
- if(i===11)[[687,160],[690,296],[272,173],[403,304]].forEach((p,j)=>{
- const a=110+j*2;if(z<a)return;dot(p,13*E(a,a+.45),'#a487d9','#e2d7ff');let h=[7,7,8,5][j];bolt(p,P[h],((z-a)*1.4)%1,'#dcaaff');loss[h]+=.23*E(a,a+1)*(.85+.15*Math.sin(z*5))
- });
- if(z>=120){P=move(post,home,E(120,123.6));loss[7]=.4*(1-E(120,122));loss[8]=loss[5]=.2*(1-E(120,122));if(z<121.3)dot(L(A,B,E(120,121.3)),19*(1-E(120,121.3)),'#d799ff');msg=hp?'Sonya stunned · burn now':'Sonya defeated'}
-}
-const fight=z<40||z>=88&&hp>0,aim=z>=100&&z<120?A:boss;
-if(fight&&alpha>.9){
- if(z<120)line(boss,P[active],'#ffce82',2);
- for(let j=2;j<8;j++){const p=P[j],f=(z*1.45+j*.31)%1;if(j>=5)bolt(p,aim,f,'#d58aff');else if(f<.35&&Math.hypot(p[0]-aim[0],p[1]-aim[1])<81)line(p,L(p,aim,.66),'#ffba83',5)}
-}
-if(alpha>.01&&hp){dot(boss,24*alpha,'#883c66','#ffbdd6');word(boss,'S','#fff',19*alpha)}
-P.forEach((p,j)=>{
- if(j===active&&fight&&z<120)dot(p,19,'transparent','#ffdd89');
- if((j===0&&z>=13&&z<27)||(j===1&&z>=106&&z<120))dot(p,18,'transparent','#dc93ff');
- dot(p,13,['#68aaff','#ff7960','#d58aff','#8bdd78']['TMRH'.indexOf(names[j][0])],'#12131f');word(p,names[j],'#111729',12);
- if(loss[j]>.01){bar([p[0],p[1]-21],1-loss[j],25);if(j<8&&i!==9&&i!==4&&!(i>=5&&i<=8))bolt(P[8+j%2],p,(z+j*.11)%1,'#76ea9a')}
-});
-bar([400,21],hp/100,190);word([400,36],'Sonya · '+Math.ceil(hp)+'%','#ffdae6',14);word([400,458],msg,'#ffe4ad',16)
-}
-return {paint,twins,song,shadow}
-})();
-
-const encounters=[frostGuide.paint,elderGuide,spiderGuide,wellGuide,gemGuide.paint,frostGuide.twins,frostGuide.song,frostGuide.shadow];
-function draw(){
-const scenes=data[b][3],i=Math.min(scenes.length-1,Math.floor(t/10)),u=t%10,k=scenes[i][3];
-g.save();encounters[b](i,u);g.restore();
-$('step').textContent='Step '+(i+1)+'/'+scenes.length;
-if(b===7){const expl=$('mechanic-explainer');
-if(k==='soDark'){expl.hidden=false;expl.innerHTML='<b>Repeated darkness — only one cycle animated</b><p>This happens at 75%, 50%, and 25% HP. Each cycle has three Shadow Barrages. Every Shadow Pool remains for the entire fight; use fresh space on later cycles.</p>'}
-else if(k==='soAvatar'){expl.hidden=false;expl.innerHTML='<b>Two-boss tank swap</b><p>Keep Sonya and Avatar close. One tank holds each; on Shadow Strike, exchange targets. DPS focus Avatar while Sonya has 99% damage reduction.</p>'}
-else if(k==='soFinish'){expl.hidden=false;expl.innerHTML='<b>Assimilate</b><p>Sonya is stunned for about 10 seconds and takes 15% more damage. If she survives the stun, normal mechanics continue.</p>'}
-else expl.hidden=true;}else{const box=$('mechanic-explainer');const chill=b===0&&/Rime Slam|Bitter Cold|Tank handoff/i.test(scenes[i][0]);const title=scenes[i][0];const earth=b===1&&/Earth Totem|Manage the four totems/i.test(title);const fire=b===1&&/Fire Totem/i.test(title);const wind=b===1&&/Wind Totem/i.test(title);const water=b===1&&/Water Totem/i.test(title);const khalith=b===2;const amethraxWarning=b===4&&i===0;const well=b===3;const wellDetails=well?({'Berserk — expected around 5:00':'<b>Hotfix note</b><p>Older guides use 4:00. Blizzard extended Berserk by 60 seconds, so ~5:00 is expected but not yet verified in a recent combat log.</p>'})[title]:null;box.hidden=!(chill||earth||fire||wind||water||amethraxWarning||wellDetails||khalith&&/Fixate|Kite|slows|Gallows|Pierce|Blight|overlap|health bars|synchronized|Arrax dies|Enrage/i.test(title));if(wellDetails){box.innerHTML=wellDetails;}else if(amethraxWarning){box.innerHTML='<b>Community report — possible taunt issues (under investigation)</b><p>Multiple player reports describe unreliable or resisted taunts during Amethrax tank swaps, particularly around Crystal Breaker. We have not confirmed whether this is a bug, hit/resist mechanics, or a timing issue. Check combat logs for resisted/missed taunts, coordinate backup tank coverage, and avoid assuming every taunt will land.</p><p>We are monitoring further reports and official fixes and will update this guide as soon as reliable information becomes available. This is a community report, not a confirmed Blizzard bug.</p>';}else if(khalith){const explanations=[
-['Fixate','A random player is chased for approximately 20 seconds; the next target is selected roughly every 21 seconds. Keep Khalith slowed.'],
-['Kite','Keep Khalith near Arrax for cleave, but away from the chased player. Binding Webs on the ground reduce movement speed by 30%.'],
-['slows','Assign a primary slower and backup before pulling. The next Fixate can target anyone, including the slower or tank.'],
-['Gallows','A caught player is incapacitated in a destructible cocoon. Nearby allies must destroy it; healers keep the player alive.'],
-['Pierce','Dreadful Pierce is a heavy physical tank hit after a roughly 2-second cast, recurring about every 15 seconds. Reported post-hotfix hits are around 2,500–3,200 after armor, but vary by gear and mitigation.'],
-['Blight','Ruinous Blight starts around 20 seconds, repeats roughly every 25–26 seconds and applies a 15-second Poison ticking every 3 seconds. December 16 hotfix reduced its initial and periodic damage; avoid relying on older fixed damage values.'],
-['overlap','Pierce and Blight can overlap: the tank takes the Pierce plus the raid-wide Nature hit and Poison. Prepare a defensive and fast healing.'],
-['health bars','Arrax has substantially more health than Khalith. Most DPS stays on Arrax while Khalith takes cleave damage. Adjust near the end.'],
-['synchronized','Aim to kill both within a few seconds. Do not commit to a kill while the other boss still has significant health.'],
-['Arrax dies','If Arrax dies first, Khalith must already be nearly dead. Switch all damage immediately and maintain the slow.'],
-['Enrage','The survivor enrages roughly 10 seconds after its partner dies. This is an approximate window, not a guaranteed exact countdown.']
-];const entry=explanations.find(x=>title.toLowerCase().includes(x[0].toLowerCase()));box.innerHTML=entry?'<b>'+entry[0]+' — mechanic details</b><p>'+entry[1]+'</p>':'';}else if(fire){box.innerHTML='<b>Fire Totem — Flame Nova / Kindling Flame</b><p>Flame Nova hits the whole raid approximately every 3 seconds. Each pulse adds a Kindling Flame stack, increasing subsequent damage by 20% of the base damage per stack (additive, not compounded).</p><p>Illustrative example using 460 base damage: pulse 1 = 460, pulse 2 = 552, pulse 3 = 644, pulse 4 = 736, pulse 5 = 828. Actual damage varies with tuning and mitigation. Kill Fire quickly.</p>';}else if(wind){box.innerHTML='<b>Wind Totem — Furious Assault</b><p>Each successful boss melee hit adds a stack granting 10% increased attack speed. At 5 stacks that is +50%; at 10 stacks, +100% attack speed. The stacks reset when Wind Totem dies. Tank: use defensive cooldowns and call for fast single-target damage on Wind.</p>';}else if(water){box.innerHTML='<b>Water Totem — Crushing Waters</b><p>Traps a player and deals Nature damage every 1.5 seconds. Recent guides report approximately 525 damage per tick after tuning; actual damage may vary. The bubble remains even after Water Totem dies, so other players must destroy it to free the target. Free trapped healers immediately.</p>';}else if(earth){box.innerHTML='<b>Earth Totem — Raging Rumblers</b><p>Earth initially summons 4 small rock elementals, then another roughly every 5 seconds while active. The tank collects them; DPS focus the Earth Totem. All its Rumblers disappear when the totem is destroyed.</p><p><b>Do we need two tanks?</b> One tank can handle the boss and Rumblers; a second is optional.</p>';}else if(chill){box.innerHTML=bitterColdExplanation;}}$('scene').value=i;$('seek').value=t}
-function load(){b=+$('boss').value;t=0;playing=false;$('play').textContent='▶ Play';$('scene').innerHTML='';data[b][3].forEach((s,i)=>$('scene').add(new Option(b===4?gemGuide.tips[i][0]:s[0],i)));$('seek').max=data[b][3].length*10-.01;$('source').href=b===0?'https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl':'https://www.method.gg/wow-forever/raids/the-barrow-deeps/'+data[b][1];draw()}data.forEach((d,i)=>$('boss').add(new Option(d[0],i)));[].forEach(([name,label])=>{const opt=new Option(label,'coming-'+name);opt.disabled=true;opt.style.color='#9299a4';$('boss').add(opt)});$('boss').onchange=load;$('play').onclick=()=>{if(t>=+$('seek').max-.1)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';draw()};$('seek').oninput=()=>{t=+$('seek').value;draw()};$('scene').onchange=()=>{t=+$('scene').value*10;draw()};$('prev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('next').onclick=()=>{t=Math.min((data[b][3].length-1)*10,(Math.floor(t/10)+1)*10);draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if(playing){t+=d*+$('speed').value;if(t>=+$('seek').max){t=+$('seek').max;playing=false;$('play').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}load();requestAnimationFrame(loop);
-</script></div><script>
-(()=>{const $=id=>document.getElementById(id),g=$('oa').getContext('2d');
-let t=0,run=false,last=0;const colors=['#68aaff','#ff7960','#d58aff','#8bdd78'];
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const mix=(a,b,m)=>a+(b-a)*m;
-const steps=[
-['Starting positions','40 players in this example. T1 pulls north. T2 and T3 cover the left and right sides.','Stay clear of both egg nests. Move up the flanks and leave the centre lane open for T1.'],
-['Establish threat','T1 takes Onyxia to the north wall and turns her away from the raid.','Wait for a stable threat lead. Melee attack from the sides. Healers cover both groups.'],
-['Flame Breath and Cleave','The orange cone shows the front. Only T1 should be exposed to the breath and cleave.','Heal T1. T2 and T3 attack from the flanks while free. Keep the front clear.'],
-['Tail Sweep','The rear arc is dangerous. A knockback into the eggs can hatch more whelps.','Hold the flanks. Go around the tail when changing sides.'],
-['Wing Buffet','The knockback can cost the tank threat. The wall limits how far T1 moves.','Watch threat and ease off if needed. Keep both backup tanks ready.'],
-['Takeoff · 65%','Onyxia takes flight. The raid spreads and both off-tanks move toward the nests.','Ranged keep attacking when safe. Melee get ready for adds. Assign healing to both sides.'],
-['Whelps · collect before AoE','Whelps hatch from both nests. T2 and T3 meet them before they reach the healers.','Wait for tank control, then help clear the first wave with AoE. Watch for more during flight.'],
-['Lair Guards · Blast Nova','Elite guards enter from the south. Two are shown here. The off-tanks pull them apart and face them away.','Melee attack from behind. Leave the orange circles during the 5-second Blast Nova cast, then return. Ranged help if needed.'],
-['Fireball · spread','Fireball hits the highest-threat player, splashes nearby allies and clears the target’s threat.','Keep roughly 8 yards apart. Give the target space and heal the hit. Track who will have threat on landing.'],
-['Deep Breath · across','The amber strip shows the flight path. Fire sweeps across it after the warning.','Find Onyxia first. Move to the nearest safe side of the strip and wait for the flames to clear.'],
-['Deep Breath · vertical','This is another possible direction. The three examples are not a fixed sequence.','Step sideways out of the lane. Stay away from the egg nests.'],
-['Deep Breath · diagonal','A diagonal flight cuts across both groups. The warning shows where the fire will travel.','Take the shortest safe route out. At about 42%, ease off damage and check threat before landing.'],
-['Landing · 40%','Onyxia lands. Fireballs may have changed who holds threat.','Pause DPS until the tank has control. Anyone above the tank on threat should move to the tank spot to keep her facing north.'],
-['Return to the flanks','T1 holds the wall again. Ground attacks return and the floor cracks become dangerous.','Keep the head and tail clear. T2 and T3 stay close enough to cover T1.'],
-['Prepare for fear','Bellowing Roar can interrupt healing and send players toward eggs or eruptions.','Priests coordinate Fear Ward on the active tank. Warriors can use Berserker Rage. Shamans help their groups with Tremor Totem.'],
-['Bellowing Roar','The purple wave shows fear. A protected tank keeps Onyxia facing the wall while others lose control.','Top up the tank before the roar. Return to your flank and resume healing as soon as control returns.'],
-['Backup tank · example','If T1 lacks fear protection, a protected backup can take over. This is a contingency, not a required rotation.','T2 moves into line with T1 before taking over. Confirm aggro before T1 leaves the wall.'],
-['Eruption','Cracks erupt around Bellowing Roar. The glowing sections show where damage is coming.','Step off the glowing ground. Keep the head and tail clear as you recover from fear.'],
-['Finish · cover both nests','Whelps can still appear. T2 holds Onyxia while T1 covers the left nest and T3 covers the right.','Help clear loose whelps. Keep protecting the tank from fear and avoid eruptions until Onyxia falls.']
-];
-function drawFrame(i,u){
-const c=$('oa').getContext('2d'),z=i*10+u,E=(a,b)=>{let h=clamp((z-a)/(b-a),0,1);return h*h*(3-2*h)},W=(a,b,d,e)=>E(a,b)-E(d,e),L=(p,q,v)=>[mix(p[0],q[0],v),mix(p[1],q[1],v)];
-function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
-function line(a,b,f,w=2){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
-function word(q,v,f='#fff',n=15){c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.font='bold '+n+'px system-ui';c.fillText(v,...q)}
-function bar([x,y],h,w=23,f='#93e897'){c.fillStyle='#17111d';c.fillRect(x-w/2-1,y-1,w+2,6);c.fillStyle=f;c.fillRect(x-w/2,y,w*h,4)}
-function shot(a,b,t,col){dot(L(a,b,t),3.4,col,'#fff9',1)}
-const role=j=>j<3?0:j<17?1:j<32?2:3,side=j=>j===1||j>=3&&j<10||j>=17&&j<25||j>=32&&j<36?-1:1;
-const floor=c.createRadialGradient(400,228,16,400,228,418);floor.addColorStop(0,'#513437');floor.addColorStop(1,'#17131e');c.fillStyle=floor;c.fillRect(0,0,800,480);
-c.strokeStyle='#926356';c.strokeRect(23,45,754,396);
-for(let x=58;x<780;x+=68)for(let y=70;y<441;y+=66){dot([x,y],31,'#130f1912','#ffbd8a09',1)}
-for(let s of [-1,1]){
- let x=400+s*337;dot([x,300],32,'#271627','#996044');for(let n=0;n<7;n++)dot([x+19*Math.sin(n*1.04),300+17*Math.cos(n*1.04)],6,'#eab879','#533531');word([x,300],'Eggs','#ffe2ad',11)
-}
-const hp=100-35*E(14,50)-23*E(50,117)-2*E(117,120)-40*E(130,189),air=z>=50&&z<120,act=z<164?0:1;
-let msg=steps[i][0],B=L([400,235],[400,146],E(10,15)),angle=-Math.PI/2,targets=[],loss=Array(40).fill(0),P=[];
-if(air)B=L(B,[400,95],E(50,55));
-if(z>=120)B=L(L([400,95],[400,225],E(120,123)),[400,146],E(123,129));
-const hatch=i===6||i===18,guard=i===7,pack=hatch||guard,at=i*10;
-for(let j=0;j<40;j++){
- const r=role(j),s=i===18&&j===0?-1:side(j),m=(j-3)%7,n=(j-17)%8,h=(j-32)%4;
- let ground=r===0?[[400,77],[340,99],[460,99]][j]:r===1?[400+s*(58+26*(m%3)),128+Math.floor(m/3)*28]:r===2?[400+s*(217+48*(n%2)),94+Math.floor(n/2)*48]:[400+s*(140+38*(h%2)),193+Math.floor(h/2)*45];
- let sky=r===0?[[400,176],[190,317],[610,317]][j]:r===1?[400+s*(82+33*(m%3)),268+Math.floor(m/3)*35]:r===2?[400+s*(196+73*(n%2)),82+Math.floor(n/2)*54]:[400+s*(80+60*(h%2)),157+Math.floor(h/2)*58];
- let start=[400,300];
- if(j>0){start=[400+s*(r===0?56:r===1?56+32*(m%3):r===2?212+41*(n%2):148+31*(h%2)),r===0?273:r===1?313+Math.floor(m/3)*34:r===2?283+Math.floor(n/2)*39:331+Math.floor(h/2)*38]}
- let p=L(L(start,ground,E(j===0?10:11,j===0?15:17)),sky,W(50,57,123,130));
- if(j===0){p[1]-=19*W(42,42.5,43.5,46);if(i===12)p=L([400,176],[400,77],E(123,129))}
- if(i===8&&j===21)p=L(p,[49,184],W(80,83,86,89));
- if(i===15&&j>0){const f=W(152,154,155,159);p=[p[0]+12*f*Math.cos(j*.22),p[1]+12*f*Math.sin(j*.12)]}
- if(z>=160&&j<2){const f=E(160,163),v=E(164,168);p=j===1?L(L(ground,[400,106],f),[400,77],v):L(ground,[340,99],v);if(j===0)p[1]-=16*Math.sin(Math.PI*v)}
- if(pack){
- const q=guard?[400+s*175,341]:[400+s*201,312];targets[s===1?1:0]=q;
- if(j===2||j===(i===18?0:1)){
- if(guard){p=L(p,[400+s*59,386],E(70,71.5));p=L(p,[400+s*215,341],E(71.5,73));p=L(p,sky,E(79,80))}
- else p=L(p,[q[0]+s*39,312],W(at,at+2.5,at+8,at+10))
- }
- if(r===1){let a=(m-3)*.32,reach=48+(m%2)*18+(guard?59*W(73.8,76,78.3,79.1):0);p=L(p,[q[0]-s*reach*Math.cos(a),q[1]+(guard&&a>0?Math.min(80,reach*Math.sin(a)):reach*Math.sin(a))],W(at+1.8,at+3.4,guard?79.35:at+8.6,at+10))}
- }
- P.push(p)
-}
-if(i>=9&&i<=11){
- const a=[0,Math.PI/2,Math.PI/4][i-9],dx=Math.cos(a),dy=Math.sin(a),length=i===9?331:i===10?164:230,flight=E(at+4,at+8),warn=W(at,at+1,at+8,at+9),from=[400-length*dx,240-length*dy],to=[400+length*dx,240+length*dy];
- B=L(L([400,95],from,E(at,at+1)),to,flight);B=L(B,[400,95],E(at+8,at+10));angle=mix(angle,a, warn);
- c.save();c.beginPath();c.rect(24,46,752,394);c.clip();c.translate(400,240);c.rotate(a);c.globalAlpha=warn;c.fillStyle='#ffaf3738';c.fillRect(-460,-51,920,102);
- for(let y of [-51,51])line([-460,y],[460,y],'#ffc764',2);
- if(u>=4){c.fillStyle='#e8532baf';c.fillRect(-length,-51,flight*2*length,102);for(let k=0;k<30*flight;k++)dot([-length+2*length*k/30,30*Math.sin(k*6.8)],12,'#ffb23999')}
- c.restore();
- const taken=[];
- P=P.map(([x,y])=>{const d=(y-240)*dx-(x-400)*dy;const sign=d<0?-1:1;
- let best=null,score=Infinity;
- for(let r=0;r<9&&!best;r++)for(let h=-r;h<=r;h++)for(let v=-r;v<=r;v++){
- if(Math.max(Math.abs(h),Math.abs(v))!==r)continue;
- const X=x+24*h,Y=y+24*v,dist=h*h+v*v;
- if(dist>=score||X<42||X>758||Y<65||Y>415||((Y-240)*dx-(X-400)*dy)*sign<69||Math.hypot(Math.abs(X-400)-337,Y-300)<51||taken.some(([a,b])=>Math.hypot(X-a,Y-b)<24))continue;
- best=[X,Y];score=dist
- }
- taken.push(best||[x,y]);return L([x,y],best||[x,y],W(at+.7,at+3.7,at+8.5,at+10))});
- msg=u<4?'Deep Breath · leave the amber lane':u<8.5?'Stay clear of the flames':'Return to position'
-}
-if(z>=120){
- for(let s of [-1,1]){let q=[400+s*160,432];for(let k=1;k<8;k++){let next=[400+s*(160+19*(k%2)),432-k*35];line(q,next,i===17?'#ff873a':'#97604e',i===17?5:2);q=next}}
- if(i===17)P=P.map((p,j)=>j>=32?[p[0]+side(j)*(Math.abs(p[0]-400)>150?11:-27)*W(170,173,177,180),p[1]]:p)
-}
-if(i===2||i===3){
- const a=i===2?-Math.PI/2:Math.PI/2;c.beginPath();c.moveTo(...B);c.arc(...B,121,a-.61,a+.61);c.closePath();c.fillStyle=u<3?'#f9bf5044':'#ef633d88';c.fill();if(i===2)loss[0]=.54*W(23,23.4,24,28)
-}
-if(i===4)loss[0]=.38*W(42,42.6,43,47);
-if(i===8){let q=P[21];if(u<5){dot(q,35,'#ff793833','#ff9964');dot(L(B,q,E(81,84)),9,'#ffad48','#ffdf86')}loss[21]=.59*W(84,84.4,85,89)}
-if(i===15)dot(B,460*E(151,156),'transparent','#db9aff',3);
-if(i===14||i===15)dot(P[0],18,'#c696fb33','#dabdff');
-if(i===16)msg=u<4?'T2 lines up · fear protection ready':'T2 takes over · T1 moves aside';
-if(hp>0){
- if(!air&&z>=10)line(B,P[act],'#ffd37b',2);
- c.save();c.translate(...B);c.rotate(angle+Math.PI/2);
- for(let s of [-1,1]){c.beginPath();c.moveTo(0,-12);c.lineTo(s*47,-29);c.lineTo(s*33,4);c.lineTo(s*45,20);c.lineTo(0,11);c.closePath();c.fillStyle='#542838';c.fill();c.strokeStyle='#ee9965';c.stroke()}
- line([0,12],[0,61],'#c87958',6);dot([0,-26],10,'#ed994a');dot([0,0],23,'#311923','#ffb170');word([0,0],'O','#ffdfb7',20);c.restore()
-}
-if(pack)for(let n=0;n<2;n++){
- const s=n?1:-1,q=targets[n],tank=n?2:i===18?0:1;
- if(guard){
- let v=L(L([400+s*29,427],[400+s*59,414],E(70,71.5)),q,E(71.5,73));
- if(u>=3&&u<8){dot(q,83,'#ff7a3533','#ffbb76');bar([q[0],q[1]+43],(u-3)/5,88,'#ffc958');word([q[0],q[1]+57],'Blast Nova','#ffdda1',12)}
- if(u>=8&&u<8.3)dot(q,83,'#ff763574','#ffb879');
- if(u<9.4){dot(v,17,'#8c392d','#ffbd6e');word(v,'G');bar([v[0],v[1]-24],1-.45*E(73,75)-.55*E(78.3,79.4),42)}
- msg=u<3?'T2 and T3 · collect the guards':u<8?'Blast Nova · move out': 'Finish the guards'
- }else{
- for(let k=0;k<8;k++){
- let f=E(at+k*.19,at+2.9+k*.19),a=k*Math.PI/4,dest=[q[0]+16*Math.cos(a),q[1]+16*Math.sin(a)],v=L([400+s*337,300],dest,f);
- if(u>k*.19&&u<6.8+k*.22)dot(v,6,'#d05e33','#ffda91',1)
- }
- if(u>4.4&&u<8)dot(q,25+9*Math.sin(u*5),'#ca7bff33','#ce91f4')
- }
- loss[tank]=.37*W(at+2,at+4,at+6,at+9)
-}
-P.forEach((p,j)=>{
- let r=role(j),s=side(j),q=pack?targets[s>0?1:0]:B,f=(z*1.32+j*.173)%1;
- if(hp&&z>16&&(z<117||z>131)&&!(i===15&&u>2&&u<6)){
- if(r===2&&(!pack||u>4.4&&u<8.4||guard||i===18)){
- const target=guard||i===18&&j%2?B:q;if(f<.58)shot(p,target,f/.58,'#cf88f8')}
- if(r===0&&j!==act&&!air&&!pack&&z>=17&&(j===2||z<160||z>=168)&&Math.hypot(p[0]-B[0],p[1]-B[1])<82){
- const swing=(z*1.16+j*.5)%1;
- if(swing<.38){
- const a=Math.atan2(B[1]-p[1],B[0]-p[0])+(swing/.38-.5)*.88;
- const edge=[p[0]+49*Math.cos(a),p[1]+49*Math.sin(a)];
- line(L(p,B,.13),edge,'#ffbb65',5);line(L(p,B,.16),edge,'#fff0bc',2);
- }
- }
- if(r===1&&f<.24&&(!air||pack)&&(!pack||u>3.5&&u<9.3)&&Math.hypot(p[0]-q[0],p[1]-q[1])<(pack?72:125))line(p,L(p,q,.64),'#ffc17c',3)
- }
- if(loss[j]>.01){bar([p[0],p[1]-18],1-loss[j]);shot(P[s<0?32:36],p,f,'#81f499')}
-});
-P.forEach((p,j)=>{let r=role(j);if(j===act&&!air&&z>=10)dot(p,15,'transparent','#ffe287');dot(p,r===0?12:10,colors[r],'#100f19',1.6);word(p,r===0?'T'+(j+1):'TMRH'[r],'#111425',12)});
-bar([400,28],hp/100,210);word([400,15],'Onyxia · '+Math.ceil(hp)+'%','#ffdcbe',16);
-word([400,459],hp?msg:'Onyxia defeated','#ffe2ac',16);
-$('on').textContent=steps[i][0];$('ow').textContent=steps[i][1];$('ot').textContent=steps[i][2];
-}
-
-function draw(){
- const i=Math.min(steps.length-1,Math.floor(t/10));
- drawFrame(i,t%10);
- $('os').textContent='Step '+(i+1)+'/'+steps.length;
- $('oscene').value=i;
- $('oseek').value=t;
-}
-steps.forEach((s,i)=>$('oscene').add(new Option(s[0],i)));$('oseek').max=steps.length*10-.01;$('oseek').oninput=()=>{t=+$('oseek').value;draw()};$('oscene').onchange=()=>{t=+$('oscene').value*10;draw()};$('oprev').onclick=()=>{t=Math.max(0,(Math.floor(t/10)-1)*10);draw()};$('onext').onclick=()=>{t=Math.min((steps.length-1)*10,(Math.floor(t/10)+1)*10);draw()};$('oplay').onclick=()=>{if(t>=+$('oseek').max-.1)t=0;run=!run;$('oplay').textContent=run?'Ⅱ Pause':'▶ Play';draw()};function loop(n){let d=Math.min(.1,(n-last)/1000||0);last=n;if($('onyxia').hidden&&run){run=false;$('oplay').textContent='▶ Play'}if(run){t=Math.min(+$('oseek').max,t+d*+$('ospeed').value);if(t>=+$('oseek').max){run=false;$('oplay').textContent='↻ Replay'}draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
-})();
-</script><button id="feedback-open" type="button" onclick="openFeedback()">✉ Send Feedback</button>
+<header class="brand-header">
+<img class="brand-banner" src="/image_a_dark_smoky_fantasy_logo_banner_with_a_go.png" alt="Forever Raid Guide — golden dragon crest, animated tactics for WoW Forever, created by MerDol" loading="eager" decoding="async">
+</header>
+<main id="raid-home">
+<h2>Select your raid</h2>
+<p>Animated boss mechanics and positioning for tanks, healers and DPS.</p>
+<div class="raid-grid">
+<button class="raid-card" onclick="chooseRaid('barrow')">
+<svg aria-hidden="true" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="deepSky" x2="0" y2="1">
+<stop stop-color="#244453"/>
+<stop offset="1" stop-color="#091420"/>
+</linearGradient>
+<radialGradient id="torchLight">
+<stop stop-color="#ff9c31"/>
+<stop offset="1" stop-color="#ff9c31" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="caveMoon">
+<stop stop-color="#63d8ec"/>
+<stop offset="1" stop-color="#63d8ec" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="360" height="150" fill="url(#deepSky)"/>
+<path d="M0 0L41 27 67 13 125 64 152 41 180 57V150H0Z" fill="#162c38" stroke="none" stroke-width="1"/>
+<path d="M0 14L28 45 68 51 94 76 136 124V150H0Z" fill="#101e29" stroke="none" stroke-width="1"/>
+<path d="M0 121L32 86 54 116 94 102 113 150H0Z" fill="#0b151e" stroke="none" stroke-width="1"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M0 0L41 27 67 13 125 64 152 41 180 57V150H0Z" fill="#162c38" stroke="none" stroke-width="1"/>
+<path d="M0 14L28 45 68 51 94 76 136 124V150H0Z" fill="#101e29" stroke="none" stroke-width="1"/>
+<path d="M0 121L32 86 54 116 94 102 113 150H0Z" fill="#0b151e" stroke="none" stroke-width="1"/>
+</g>
+<path d="M85 140V77Q180 -19 275 77V140Z" fill="#364950" stroke="#83938d" stroke-width="2"/>
+<path d="M107 140V81Q180 8 253 81V140Z" fill="#091720" stroke="#172c32" stroke-width="5"/>
+<path d="M125 133V89Q180 32 235 89V133Z" fill="#183c4a" stroke="none" stroke-width="1"/>
+<path d="M140 133V97Q180 51 220 97V133Z" fill="#0f2a36" stroke="none" stroke-width="1"/>
+<circle cx="180" cy="113" r="56" fill="url(#caveMoon)"/>
+<path d="M86 79L106 82 106 138 86 138Z" fill="#56676b" stroke="none" stroke-width="1"/>
+<path d="M85 100H107M85 120H107M104 60L119 72M125 46L135 61M150 34L155 52" fill="none" stroke="#172e37" stroke-width="2"/>
+<path d="M81 78H111V85H81ZM79 132H113V141H79Z" fill="#87908a" stroke="none" stroke-width="1"/>
+<path d="M97 89L101 104 97 126 93 104Z" fill="#344f56" stroke="none" stroke-width="1"/>
+<path d="M97 94L99 104 97 115 95 104Z" fill="#92d9d3" stroke="none" stroke-width="1"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M86 79L106 82 106 138 86 138Z" fill="#56676b" stroke="none" stroke-width="1"/>
+<path d="M85 100H107M85 120H107M104 60L119 72M125 46L135 61M150 34L155 52" fill="none" stroke="#172e37" stroke-width="2"/>
+<path d="M81 78H111V85H81ZM79 132H113V141H79Z" fill="#87908a" stroke="none" stroke-width="1"/>
+<path d="M97 89L101 104 97 126 93 104Z" fill="#344f56" stroke="none" stroke-width="1"/>
+<path d="M97 94L99 104 97 115 95 104Z" fill="#92d9d3" stroke="none" stroke-width="1"/>
+</g>
+<path d="M164 27L180 19 196 27 187 54H173Z" fill="#4c6366" stroke="#99a79a" stroke-width="1"/>
+<path d="M180 25L186 35 180 47 174 35Z" fill="#87ded4" stroke="none" stroke-width="1"/>
+<path d="M160 110h40l8 6h-56Z" fill="#7eabb0" stroke="none" stroke-width="1"/>
+<path d="M152 118h56l8 6h-72Z" fill="#698990" stroke="none" stroke-width="1"/>
+<path d="M144 126h72l8 6h-88Z" fill="#556e78" stroke="none" stroke-width="1"/>
+<path d="M136 134h88l8 6h-104Z" fill="#435663" stroke="none" stroke-width="1"/>
+<path d="M128 142h104l8 6h-120Z" fill="#354450" stroke="none" stroke-width="1"/>
+<g class="mist" opacity=".24">
+<path d="M25 138Q65 113 130 127T290 120L332 134Q198 132 179 141Z" fill="#89bdc6" stroke="none" stroke-width="1"/>
+</g>
+<path d="M65 123V80" fill="none" stroke="#936940" stroke-width="5"/>
+<path d="M54 77H76L70 89H60Z" fill="#ab8051" stroke="none" stroke-width="1"/>
+<g class="flare">
+<circle cx="65" cy="69" r="47" fill="url(#torchLight)"/>
+<path d="M64 79Q49 71 62 56L64 63 69 45Q84 74 64 79Z" fill="#ff9e39" stroke="none" stroke-width="1"/>
+<path d="M65 78Q57 73 66 60Q75 75 65 78Z" fill="#fff5a1" stroke="none" stroke-width="1"/>
+</g>
+<path d="M0 150V137L21 127 43 140 80 135 123 150Z" fill="#09131e" stroke="none" stroke-width="1"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M65 123V80" fill="none" stroke="#936940" stroke-width="5"/>
+<path d="M54 77H76L70 89H60Z" fill="#ab8051" stroke="none" stroke-width="1"/>
+<g class="flare">
+<circle cx="65" cy="69" r="47" fill="url(#torchLight)"/>
+<path d="M64 79Q49 71 62 56L64 63 69 45Q84 74 64 79Z" fill="#ff9e39" stroke="none" stroke-width="1"/>
+<path d="M65 78Q57 73 66 60Q75 75 65 78Z" fill="#fff5a1" stroke="none" stroke-width="1"/>
+</g>
+<path d="M0 150V137L21 127 43 140 80 135 123 150Z" fill="#09131e" stroke="none" stroke-width="1"/>
+</g>
+</svg>
+<b>The Barrow Deeps</b>
+<span>10 players · 8 encounters · 8 guides available</span>
+<em>Open raid guide →</em>
+</button>
+<button class="raid-card pending" onclick="chooseRaid('onyxia')">
+<svg aria-hidden="true" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="emberSky" x2="0" y2="1">
+<stop stop-color="#301928"/>
+<stop offset="1" stop-color="#af4935"/>
+</linearGradient>
+<radialGradient id="molten">
+<stop stop-color="#ff992b"/>
+<stop offset="1" stop-color="#ff992b" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="360" height="150" fill="url(#emberSky)"/>
+<circle cx="185" cy="113" r="102" fill="url(#molten)"/>
+<path d="M0 100L37 76 65 101 92 84 166 130H0Z" fill="#6b3034" stroke="none" stroke-width="1"/>
+<path d="M0 85L24 105 69 116 109 105 166 137H0Z" fill="#371e29" stroke="none" stroke-width="1"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M0 100L37 76 65 101 92 84 166 130H0Z" fill="#6b3034" stroke="none" stroke-width="1"/>
+<path d="M0 85L24 105 69 116 109 105 166 137H0Z" fill="#371e29" stroke="none" stroke-width="1"/>
+</g>
+<path d="M0 126L82 117 143 128 234 118 360 126V150H0Z" fill="#e66325" stroke="none" stroke-width="1"/>
+<path d="M0 132L116 126 78 136 288 126 209 136 352 140 47 146Z" fill="#ffb84b" stroke="none" stroke-width="1"/>
+<path d="M178 87L116 39 39 15 74 69 18 51 54 94 109 116 164 108Z" fill="#432536" stroke="#e59762" stroke-width="1.6"/>
+<path d="M158 95L109 48 54 25 93 77 35 62 105 102Z" fill="#85404a" stroke="none" stroke-width="1"/>
+<path d="M171 101L103 44 131 93 72 66 111 112 156 106Z" fill="#2c1e30" stroke="none" stroke-width="1"/>
+<path d="M170 97L109 46 44 17M148 99L76 69 24 54" fill="none" stroke="#f4a26d" stroke-width="1.5"/>
+<path d="M0 118L33 111 60 131 99 137 129 150H0Z" fill="#1b1723" stroke="none" stroke-width="1"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M178 87L116 39 39 15 74 69 18 51 54 94 109 116 164 108Z" fill="#432536" stroke="#e59762" stroke-width="1.6"/>
+<path d="M158 95L109 48 54 25 93 77 35 62 105 102Z" fill="#85404a" stroke="none" stroke-width="1"/>
+<path d="M171 101L103 44 131 93 72 66 111 112 156 106Z" fill="#2c1e30" stroke="none" stroke-width="1"/>
+<path d="M170 97L109 46 44 17M148 99L76 69 24 54" fill="none" stroke="#f4a26d" stroke-width="1.5"/>
+<path d="M0 118L33 111 60 131 99 137 129 150H0Z" fill="#1b1723" stroke="none" stroke-width="1"/>
+</g>
+<path d="M127 130L147 108 131 104 156 83 138 79 164 63 141 25 178 51 210 20 201 54 215 71 235 83 228 96 203 91 217 107 231 104 217 116 190 101 179 132Z" fill="#201a2a" stroke="#efac77" stroke-width="1.6"/>
+<path d="M151 124L178 78 167 65 182 60 196 80 222 85 196 83 173 121Z" fill="#523245" stroke="none" stroke-width="1"/>
+<path d="M186 56L205 31 198 53ZM170 54L149 34 162 55Z" fill="#c58a63" stroke="none" stroke-width="1"/>
+<path d="M191 67L208 71 195 76Z" fill="#ffdf79" stroke="none" stroke-width="1"/>
+<path d="M214 93L218 100 221 94M223 95L225 100 228 95" fill="#ffe4b5" stroke="none" stroke-width="1"/>
+<circle cx="225" cy="86" r="1.6" fill="#fa9854"/>
+<g class="flare">
+<path d="M211 98L237 99 277 111 246 108 273 125 231 111 246 122Z" fill="#ff8f32" stroke="none" stroke-width="1"/>
+<path d="M212 98L253 106 235 105 248 112Z" fill="#fff079" stroke="none" stroke-width="1"/>
+</g>
+<g class="sparks">
+<circle cx="15" cy="25" r="0.48" fill="#ffc267"/>
+<circle cx="88" cy="56" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="161" cy="87" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="234" cy="118" r="0.48" fill="#ffc267"/>
+<circle cx="307" cy="47" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="30" cy="78" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="103" cy="109" r="0.48" fill="#ffc267"/>
+<circle cx="176" cy="38" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="249" cy="69" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="322" cy="100" r="0.48" fill="#ffc267"/>
+<circle cx="45" cy="29" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="118" cy="60" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="191" cy="91" r="0.48" fill="#ffc267"/>
+<circle cx="264" cy="122" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="337" cy="51" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="60" cy="82" r="0.48" fill="#ffc267"/>
+<circle cx="133" cy="113" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="206" cy="42" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="279" cy="73" r="0.48" fill="#ffc267"/>
+<circle cx="2" cy="104" r="0.8999999999999999" fill="#ffc267"/>
+<circle cx="75" cy="33" r="1.3199999999999998" fill="#ffc267"/>
+<circle cx="148" cy="64" r="0.48" fill="#ffc267"/>
+<circle cx="221" cy="95" r="0.8999999999999999" fill="#ffc267"/>
+</g>
+</svg>
+<b>Onyxia's Lair</b>
+<span>1 encounter · 3 phases</span>
+<em>Open raid guide →</em>
+</button>
+<button class="raid-card" onclick="chooseRaid('hyjal')">
+<svg aria-hidden="true" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="peakSky" x2="0" y2="1">
+<stop stop-color="#102835"/>
+<stop offset="1" stop-color="#689483"/>
+</linearGradient>
+<radialGradient id="forestLight">
+<stop stop-color="#98ffd1"/>
+<stop offset="1" stop-color="#98ffd1" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="360" height="150" fill="url(#peakSky)"/>
+<circle cx="180" cy="72" r="91" fill="url(#forestLight)"/>
+<path d="M0 116L58 38 79 62 105 27 169 109 180 150H0Z" fill="#365660" stroke="none" stroke-width="1"/>
+<path d="M0 116L58 38 47 76 64 65 28 110 105 27 88 85 107 65 145 118Z" fill="#263f4b" stroke="none" stroke-width="1"/>
+<path d="M39 63L58 38 75 58 58 51 54 59 51 55ZM81 59L105 27 129 58 107 44 101 56 97 47Z" fill="#abcac0" stroke="none" stroke-width="1"/>
+<path d="M0 93L64 76 120 102 180 122V150H0Z" fill="#24483f" stroke="none" stroke-width="1"/>
+<g transform="translate(0 125) scale(1.3)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(16 132) scale(1.22)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(32 139) scale(1.1400000000000001)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(48 125) scale(1.06)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(64 132) scale(0.98)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(80 139) scale(0.9)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(96 125) scale(0.8200000000000001)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(112 132) scale(0.74)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(128 139) scale(0.66)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M0 116L58 38 79 62 105 27 169 109 180 150H0Z" fill="#365660" stroke="none" stroke-width="1"/>
+<path d="M0 116L58 38 47 76 64 65 28 110 105 27 88 85 107 65 145 118Z" fill="#263f4b" stroke="none" stroke-width="1"/>
+<path d="M39 63L58 38 75 58 58 51 54 59 51 55ZM81 59L105 27 129 58 107 44 101 56 97 47Z" fill="#abcac0" stroke="none" stroke-width="1"/>
+<path d="M0 93L64 76 120 102 180 122V150H0Z" fill="#24483f" stroke="none" stroke-width="1"/>
+<g transform="translate(0 125) scale(1.3)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(16 132) scale(1.22)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(32 139) scale(1.1400000000000001)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(48 125) scale(1.06)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(64 132) scale(0.98)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(80 139) scale(0.9)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(96 125) scale(0.8200000000000001)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(112 132) scale(0.74)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(128 139) scale(0.66)">
+<path d="M0 -45L-9 -25H-5L-14 -10H-9L-16 0H16L9 -10H14L5 -25H9Z" fill="#112f30" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<path d="M0 146L46 118 97 130 175 111 240 130 318 117 360 135V150H0Z" fill="#102729" stroke="none" stroke-width="1"/>
+<path d="M119 138L160 119 170 96 131 67 170 83 174 37 187 75 231 51 192 91 222 84 190 105 201 121 242 139 189 129 180 141 169 128Z" fill="#553e33" stroke="#a58354" stroke-width="1.3"/>
+<path d="M130 134L173 116 178 83 183 117 204 131 181 123Z" fill="#b0884d" stroke="none" stroke-width="1"/>
+<g transform="translate(180 34) scale(1.0333333333333334)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(144 52) scale(1)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#236049" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#579960" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(215 48) scale(1.0333333333333334)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(119 70) scale(0.6)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#236049" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#579960" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(239 67) scale(0.6)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(163 61) scale(0.8333333333333334)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#236049" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#579960" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(200 60) scale(0.7333333333333333)">
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 33 7 14 25 -12 23Z" fill="#317558" stroke="none" stroke-width="1"/>
+<path d="M-31 7L-27 -13 -9 -27 10 -29 29 -12 4 -17 -14 2Z" fill="#74b774" stroke="none" stroke-width="1"/>
+</g>
+<g class="flare">
+<circle cx="181" cy="100" r="24" fill="url(#forestLight)"/>
+<path d="M181 89L185 99 181 110 177 99Z" fill="#cdffe0" stroke="none" stroke-width="1"/>
+</g>
+<g class="sparks">
+<circle cx="83" cy="36" r="0.55" fill="#baffbe"/>
+<circle cx="120" cy="63" r="1.55" fill="#baffbe"/>
+<circle cx="157" cy="90" r="0.55" fill="#baffbe"/>
+<circle cx="194" cy="117" r="1.55" fill="#baffbe"/>
+<circle cx="231" cy="45" r="0.55" fill="#baffbe"/>
+<circle cx="268" cy="72" r="1.55" fill="#baffbe"/>
+<circle cx="101" cy="99" r="0.55" fill="#baffbe"/>
+<circle cx="138" cy="126" r="1.55" fill="#baffbe"/>
+<circle cx="175" cy="54" r="0.55" fill="#baffbe"/>
+<circle cx="212" cy="81" r="1.55" fill="#baffbe"/>
+<circle cx="249" cy="108" r="0.55" fill="#baffbe"/>
+<circle cx="286" cy="36" r="1.55" fill="#baffbe"/>
+<circle cx="119" cy="63" r="0.55" fill="#baffbe"/>
+<circle cx="156" cy="90" r="1.55" fill="#baffbe"/>
+<circle cx="193" cy="117" r="0.55" fill="#baffbe"/>
+<circle cx="230" cy="45" r="1.55" fill="#baffbe"/>
+<circle cx="267" cy="72" r="0.55" fill="#baffbe"/>
+<circle cx="100" cy="99" r="1.55" fill="#baffbe"/>
+<circle cx="137" cy="126" r="0.55" fill="#baffbe"/>
+<circle cx="174" cy="54" r="1.55" fill="#baffbe"/>
+</g>
+</svg>
+<b>Hyjal Summit</b>
+<span>20 players · 13 encounters · 1 guide available</span>
+<em>Open raid guide →</em>
+</button>
+</div>
+</main>
+<button id="back-raids" hidden onclick="chooseRaid('')">← All raids</button>
+<div id="hyjal" hidden>Hyjal Summit · 20 players · 1 of 13 guides available<br>
+<select aria-label="Hyjal boss">
+<option>Bandalar, Summit Guardian</option>
+</select>
+<section>
+<small id="hy-step">
+</small>
+<h2 id="hy-name">
+</h2>
+<p id="hy-what">
+</p>
+<strong id="hy-tip">
+</strong>
+<p id="hy-note">
+</p>
+</section>
+<div class="raid-animation-size">
+<label for="animation-size-hyjal">Animation size</label>
+<input id="animation-size-hyjal" type="range" min="480" max="1200" step="40" value="800">
+<output id="animation-size-hyjal-value" for="animation-size-hyjal">800 px</output>
+<button type="button" id="animation-size-hyjal-reset">Reset</button>
+</div>
+<canvas id="hy-arena" width="800" height="520">
+</canvas>
+<input id="hy-seek" type="range" max="90" min="0" step=".01" value="0">
+<div>
+<button id="hy-prev" aria-label="Previous step">⏮</button>
+<button id="hy-play">▶ Play</button>
+<button id="hy-next" aria-label="Next step">⏭</button>
+<select id="hy-speed">
+<option value=".5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="2">2×</option>
+</select>
+<select id="hy-scene">
+</select>
+</div>
+<p>
+<span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span>
+</p>
+<small>Movement, timing and health are illustrative. Each step lasts 10 seconds at normal speed.</small>
+</div>
+<div id="onyxia" hidden>
+<h2>Onyxia's Lair</h2>
+<small>40-player animated strategy guide · Positioning and timings are illustrative</small>
+<section>
+<small id="os">
+</small>
+<h2 id="on">
+</h2>
+<p id="ow">
+</p>
+<strong id="ot">
+</strong>
+</section>
+<div class="raid-animation-size">
+<label for="animation-size">Animation size</label>
+<input id="animation-size" type="range" min="480" max="1200" step="40" value="800">
+<output id="animation-size-value" for="animation-size">800 px</output>
+<button type="button" id="animation-size-reset">Reset</button>
+</div>
+<canvas id="oa" width="800" height="480">
+</canvas>
+<input id="oseek" type="range" min="0" step=".01" value="0">
+<div>
+<button id="oprev">⏮</button>
+<button id="oplay">▶ Play</button>
+<button id="onext">⏭</button>
+<select id="ospeed">
+<option value=".5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="2">2×</option>
+</select>
+<select id="oscene">
+</select>
+</div>
+<p>
+<span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span>
+</p>
+<small>Illustrative sequence, not exact timers or distances. Example roster: 3 tanks, 8 healers, 29 DPS. Positioning is illustrative; timings, damage and raid composition may vary.</small>
+</div>
+<div id="barrow" hidden>
+<div>Barrow Deeps · 10 players · 8 guides available</div>
+<select id="boss">
+</select>
+<section>
+<small id="step">
+</small>
+<h2 id="name">
+</h2>
+<p id="what">
+</p>
+<strong id="tip">
+</strong>
+<aside id="mechanic-explainer" hidden>
+<b>What are Bitter Cold stacks?</b>
+<p>Each Rime Slam adds one Bitter Cold stack. Each stack increases damage taken from subsequent Rime Slams by 2%.<table class="stack-table">
+<thead>
+<tr>
+<th>Stacks</th>
+<th>Extra Rime Slam damage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>+10%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+20%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+30%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+40%</td>
+</tr>
+<tr>
+<td>25</td>
+<td>+50%</td>
+</tr>
+</tbody>
+</table>
+<p>Stacks persist through the fight, including after a tank swap. Coordinate swaps and defensive cooldowns based on tank survival and healer mana.</p>
+</p>
+</aside>
+</section>
+<div class="raid-animation-size-barrow">
+<label for="animation-size-barrow">Animation size</label>
+<input id="animation-size-barrow" type="range" min="480" max="1200" step="40" value="800">
+<output id="animation-size-barrow-value" for="animation-size-barrow">800 px</output>
+<button type="button" id="animation-size-barrow-reset">Reset</button>
+</div>
+<canvas id="arena" width="800" height="480">
+</canvas>
+<input id="seek" type="range" min="0" step=".01" value="0">
+<div>
+<button id="prev">⏮</button>
+<button id="play">▶ Play</button>
+<button id="next">⏭</button>
+<select id="speed">
+<option value=".5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="2">2×</option>
+</select>
+<select id="scene">
+</select>
+</div>
+<p>
+<span style="color:#68aaff">● Tank</span> · <span style="color:#ff7960">● Melee</span> · <span style="color:#d58aff">● Ranged</span> · <span style="color:#8bdd78">● Healer</span>
+</p>
+<small>Illustrative choreography, health bars and cast progress; not actual timers, damage or distances. Representative encounter sequence based on reported combat-log timings; repeats, targets, health thresholds and kill time vary. Animation steps are compressed. Independent fan guide. <a id="source">Strategy source</a> · <a href="https://gearinsight.app/wow/en/forever/raid/deeps">Reported log timings</a>
+</small>
+</div>
+<button id="feedback-open" type="button" onclick="openFeedback()">✉ Send Feedback</button>
 <div id="feedback-panel" hidden role="dialog" aria-modal="true" aria-labelledby="feedback-heading">
 <div class="feedback-box">
 <h2 id="feedback-heading">Help improve Forever Raid Guide</h2>
 <p>Found a mistake or have an idea? Send us feedback. No account required.</p>
 <form id="feedback-form">
 <label for="feedback-type">Feedback type</label>
-<select id="feedback-type" name="type" required><option value="Incorrect boss mechanic">Incorrect boss mechanic</option><option value="Animation or positioning issue">Animation or positioning issue</option><option value="Suggestion or improvement">Suggestion or improvement</option><option value="Other">Other</option></select>
+<select id="feedback-type" name="type" required>
+<option value="Incorrect boss mechanic">Incorrect boss mechanic</option>
+<option value="Animation or positioning issue">Animation or positioning issue</option>
+<option value="Suggestion or improvement">Suggestion or improvement</option>
+<option value="Other">Other</option>
+</select>
 <label for="feedback-message">Your feedback</label>
-<textarea id="feedback-message" name="message" required maxlength="4000" placeholder="What should we fix or improve?"></textarea>
+<textarea id="feedback-message" name="message" required maxlength="4000" placeholder="What should we fix or improve?">
+</textarea>
 <label for="feedback-email">Your email (optional)</label>
 <input id="feedback-email" type="email" name="email" autocomplete="email" placeholder="Only if you want a reply">
 <input id="feedback-raid" type="hidden" name="raid">
@@ -994,95 +518,15 @@ steps.forEach((s,i)=>$('oscene').add(new Option(s[0],i)));$('oseek').max=steps.l
 <input id="feedback-page" type="hidden" name="page">
 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <small>Feedback is sent to our Formspree inbox. Please don't include passwords or sensitive personal information.</small>
-<p id="feedback-status" role="status" aria-live="polite"></p>
-<div class="feedback-actions"><button type="button" onclick="closeFeedback()">Cancel</button><button id="feedback-submit" type="submit">Send feedback</button></div>
-</form></div></div>
-<script>
-function openFeedback(){
- const byId=id=>document.getElementById(id);
- const onyx=!byId('onyxia').hidden,barrow=!byId('barrow').hidden;
- byId('feedback-raid').value=onyx?"Onyxia's Lair":barrow?'The Barrow Deeps':'Raid selection';
- byId('feedback-boss').value=onyx?'Onyxia':barrow?(byId('boss').selectedOptions[0]?.textContent||''):'';
- byId('feedback-step').value=onyx?(byId('on').textContent||''):barrow?(byId('name').textContent||''):'';
- byId('feedback-page').value=location.href.split('#')[0];
- byId('feedback-status').textContent='';
- byId('feedback-panel').hidden=false;
- byId('feedback-message').focus();
-}
-function closeFeedback(){document.getElementById('feedback-panel').hidden=true}
-document.getElementById('feedback-panel').addEventListener('click',e=>{if(e.target.id==='feedback-panel')closeFeedback()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('feedback-panel').hidden)closeFeedback()});
-document.getElementById('feedback-form').addEventListener('submit',async e=>{
- e.preventDefault();
- const form=e.currentTarget,submit=document.getElementById('feedback-submit'),status=document.getElementById('feedback-status');
- submit.disabled=true;submit.textContent='Sending…';status.textContent='';
- try{
-  const response=await fetch('https://formspree.io/f/mljnlklq',{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-  if(!response.ok)throw Error('Submission failed');
-  form.reset();status.textContent='Thank you! Your feedback has been sent.';
- }catch(err){status.textContent='Could not send feedback. Please try again.'}
- finally{submit.disabled=false;submit.textContent='Send feedback'}
-});
-</script></html>
-
-<script>
-(function(){
-const sliderIds=['animation-size-hyjal','animation-size','animation-size-barrow'];
-function setSize(v){document.documentElement.style.setProperty('--raid-animation-width',v+'px');for(const id of sliderIds){const slider=document.getElementById(id);const out=document.getElementById(id+'-value');if(slider)slider.value=v;if(out)out.textContent=v+' px';}}
-for(const id of sliderIds){const slider=document.getElementById(id),reset=document.getElementById(id+'-reset');if(slider)slider.addEventListener('input',()=>setSize(slider.value));if(reset)reset.addEventListener('click',()=>setSize(800));}
-setSize(800);
-})();
-</script><script>(()=>{
-const $=id=>document.getElementById('hy-'+id),c=$('arena').getContext('2d'),steps=[
-['Starting positions','3 tanks • 4 healers • 5 melee • 8 ranged. T1 turns Bandalar away. T2 and T3 cover opposite sides for adds.','Melee behind the boss. Healers and ranged spread about 11 yards apart. Leave Moon and Triangle clear.'],
-['Wild Slash','Roughly every 20 seconds, Bandalar strikes everyone in front. Only T1 should take this hit.','Keep T1 topped up. Use a defensive before the slash if healing is tight.','Thorns Aura returns Nature damage to physical attackers. Prayer of Mending helps cover repeated hits.'],
-['Force of Nature · ~20s','Seven Treants arrive from around the arena. Healing can draw their attention first.','T2 and T3 intercept them. DPS stay on Bandalar until both tanks have threat.'],
-['Gather the Treants','Bring both packs behind Bandalar, clear of Wild Slash. Keep healing T1 while a second healer covers the add tanks.','If a healer is in danger, a paladin can use Blessing of Protection while the tanks catch up.'],
-['Stun and AoE','Once the tanks have control, stun the Treants and use AoE and cleave to kill them together.','Return to Bandalar as soon as the pack dies. Add tanks reset to their sides.'],
-['Entangling Roots · ~45s','Roots immobilize players just before Heaven’s Wrath. The vines show example targets.','Priests use Dispel Magic and paladins use Cleanse immediately. DPS who can dispel should help.'],
-['Heaven’s Wrath · ~48s','Three players are marked. Get more than 10 yards from everyone before the six-second countdown ends.','Melee use separate side markers. Ranged and healers can stay if clear, otherwise step back.','Add tanks can also be marked. Check your route and never follow another marked player.'],
-['Detonation','Each explosion hits the marked player and everyone within 10 yards. Wait for the rings to disappear.','Heal the three targets. Return to your spots once the blasts have gone off.'],
-['Repeat and finish','This is a single-phase fight. Treants, Roots and Wrath repeat roughly every minute. Wild Slash continues throughout.','Keep picking up adds and moving bombs even at low boss health. The demo skips repeated cycles.']
-],colors=['#68aaff','#ff7960','#8bdd78','#d58aff'],base=[[400,87],[249,139],[551,139],[339,167],[365,193],[400,202],[435,193],[461,167],[280,274],[360,286],[440,286],[520,274],[182,264],[618,264],[208,352],[304,368],[400,376],[496,368],[592,352],[400,455]],marks=[[164,183],[636,183]],targets=[3,7,16],spawn=[[89,244],[154,112],[206,413],[675,141],[721,259],[617,394],[513,456]];
-let raf=0,t=0,run=false,last=0,scene=-1;
-const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x)),mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
-function dot([x,y],r,f,s,w=2){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
-function label(p,v,f='#fff',n=14){c.fillStyle=f;c.textAlign='center';c.textBaseline='middle';c.font='bold '+n+'px system-ui';c.fillText(v,...p)}
-function line(a,b,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
-function bar([x,y],k,w=30){c.fillStyle='#141619';c.fillRect(x-w/2-1,y-1,w+2,7);c.fillStyle=k<.6?'#ff9562':'#89eb9e';c.fillRect(x-w/2,y,w*k,5)}
-const floor=document.createElement('canvas');floor.width=800;floor.height=520;
-const g=floor.getContext('2d');g.fillStyle='#152c27';g.fillRect(0,0,800,520);g.translate(400,260);g.scale(1.54,1);
-for(let j=0;j<220;j++){let a=j*2.4,r=251+j%55;g.fillStyle=['#234435','#2d503d','#1e392f'][j%3];g.beginPath();g.arc(r*Math.cos(a),r*Math.sin(a),9+j%14,0,7);g.fill()}
-for(let j=0;j<7;j++){let count=6*(j+1);for(let i=0;i<count;i++){let a=(i+j*.5)*2*Math.PI/count,b=a+2*Math.PI/count;g.beginPath();g.arc(0,0,35*(j+1),a,b);g.arc(0,0,35*j,b,a,true);g.closePath();g.fillStyle=j===6?'#645741':['#453f37','#49433b','#4e473e'][(i*7+j)%3];g.fill();g.strokeStyle='#302e28';g.stroke()}}
-for(let r of [211,241]){g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle='#b99961';g.lineWidth=2;g.stroke()}
-function draw(){
-let i=Math.min(8,Math.floor(t/10)),u=t-i*10,E=(a,b)=>ease((t-a)/(b-a));
-if(scene!==i){scene=i;let [name,what,tip,note]=steps[i];$('scene').selectedIndex=i;$('step').textContent='STEP '+(i+1)+' / 9   ·   HYJAL SUMMIT';$('name').textContent=name;$('what').textContent=what;$('tip').textContent=tip;$('note').hidden=!note;$('note').textContent=note||''}
-$('seek').value=t;c.drawImage(floor,0,0);
-let P=base.map(p=>p.slice()),bomb=E(61,68)-E(72,78);
-for(let j=0;j<2;j++){let side=j?1:-1,m=marks[j];label([m[0],m[1]-52],j?'▼':'☾',j?'#8eff92':'#fafaff',31);
-P[1+j]=mix(mix(base[1+j],[400+side*164,224],E(21,27)),[400+side*57,218],E(30,38));P[1+j]=mix(P[1+j],base[1+j],E(46,50));P[targets[j]]=mix(base[targets[j]],m,bomb)}
-let boss=[400,139],hp=[100,96,90,82,74,72,64,57,51,0],h=Math.ceil(hp[i]+(hp[i+1]-hp[i])*ease(u/9));
-bar([400,28],h/100,212);label([400,48],'Bandalar  ·  '+h+'%','#ffe1a4',16);
-if(i===1&&u<6){c.beginPath();c.moveTo(...boss);c.arc(...boss,81,-2.17,-.97);c.closePath();c.fillStyle=u>4?'#ff6045aa':'#fd805244';c.fill();label([521,94],'Wild Slash','#ffb995')}
-if(h){dot(boss,26,'#804736','#f3c684',3);label(boss,'B','#fff',21);let a=Math.PI*(.5-E(.3,2));line(boss,[400+25*Math.cos(a),139+25*Math.sin(a)],'#ffdf95',4)}
-if(t>=20&&t<46){for(let j=0;j<7;j++){let tank=j<3?1:2,off=[(j<3?j-1:j-4.5)*18,22+(j%2)*14],p=mix(spawn[j],mix(base[j<3?8:11],spawn[j],.24),E(20,25));p=mix(p,P[tank].map((v,k)=>v+off[k]),E(25,29));if(t>40)dot(p,16+5*Math.sin(t*6),'#ffc95344','#ffd682');dot(p,9,'#39582b','#bbe18b');label(p,'A','#fff',11);bar([p[0],p[1]-14],1-E(40,46),16)}}
-if(t>=60&&t<71.4){for(let j of targets){dot(P[j],64*(1+.35*E(70,71.4)),t<70?'#fbad2726':'#ffcf6666','#ffca5f');if(t<70)label([P[j][0],P[j][1]-32],Math.ceil((70-t)*.6),'#ffdf83',18)}}
-P.forEach((p,j)=>{let role=j<3?0:j<8?1:j<12?2:3;
-if([4,10,14].includes(j)&&i===5&&u<4+j*.22){dot(p,19,'#34743c88','#95e574');if(u>3)line(P[j===10?9:10],p,'#a9fafa')}
-dot(p,14,colors[role],'#17191e');label(p,'TMHR'[role]+(j-[0,3,8,12][role]+1),'#111926',12);
-let dmg=(j===0?.58*(E(14,14.4)-E(15,19)):0)+(targets.includes(j)?.49*(E(70,70.3)-E(71,76)):0)+(role===1?.2*(E(11,15)-E(16,19)):0);
-if(dmg>0)bar([p[0],p[1]-23],1-dmg)
-});
-label([400,495],!h?'Bandalar defeated':i===4&&u<6?'Stun + AoE':i===5&&u<8?'Dispel Roots':i===6?'Heaven’s Wrath':i===3?'Hold AoE until tanks have threat':'','#ffdf99',16)
-}
-function pause(){cancelAnimationFrame(raf);run=false;$('play').textContent='▶ Play'}
-function seek(v){t=Math.min(90,Math.max(0,v));if(t===90)pause();draw()}
-function tick(now){if(!run)return;seek(t+Math.min(.1,(now-last)/1000)*Number($('speed').value));last=now;if(run)raf=requestAnimationFrame(tick)}
-steps.forEach((s,i)=>$('scene').add(new Option((i+1)+' · '+s[0],i)));
-$('play').onclick=()=>{if(run)return pause();if(t>=90)seek(0);run=true;last=performance.now();$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)};
-$('prev').onclick=()=>seek((scene-1)*10);$('next').onclick=()=>seek((scene+1)*10);
-$('scene').onchange=()=>seek($('scene').selectedIndex*10);$('seek').oninput=()=>seek(+$('seek').value);
-window.hyjalReset=()=>{pause();seek(0)};draw()
-})();</script>
+<p id="feedback-status" role="status" aria-live="polite">
+</p>
+<div class="feedback-actions">
+<button type="button" onclick="closeFeedback()">Cancel</button>
+<button id="feedback-submit" type="submit">Send feedback</button>
+</div>
+</form>
+</div>
+</div>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "57715f85e7f84e3180a36aa0484f7a7a"}'></script>
+</body>
+</html>
