@@ -90,6 +90,9 @@
   const start = [[325, 92], [376, 108], [277, 182], [325, 210], [373, 182], [174, 263], [476, 263], [325, 378], [262, 295], [388, 295]],
     end = [[644, 111], [659, 161], [535, 164], [549, 207], [599, 216], [276, 334], [681, 321], [499, 407], [433, 311], [553, 318]],
     exit = [[482, 115], [497, 164], [182, 222], [325, 327], [458, 245], [127, 298], [521, 296], [325, 408], [231, 358], [419, 358]];
+  // Illustrative hits on the compressed timeline. Pause during Squall and relocation.
+  const swapAt = 83;
+  const slams = [23, 26, 29, 32, 35, 38, 46.5, 49, 75, 77, 79, 81.5, 87, 92, 97, 102, 106];
   function draw(i, u) {
     const time = i * 10 + u,
       E = (a, b) => {
@@ -138,7 +141,14 @@
       dot(a, 33, '#071328aa', '#ffc172');
       if (u < 5.9) dot(lerp(B, a, E(41, 46)), 11, '#efffff', '#9ce5ff');else dot(a, 32, '#ddf7ffaa');
     }
-    let active = time >= 83 ? 1 : 0,
+    const stacks = [0, 0], slamDamage = [0, 0];
+    for (const hit of slams) {
+      if (time < hit) break;
+      const tank = hit < swapAt ? 0 : 1;
+      stacks[tank]++;
+      slamDamage[tank] = (.45 + .009 * (stacks[tank] - 1)) * (1 - E(hit + .4, hit + 1.9));
+    }
+    let active = time >= swapAt ? 1 : 0,
       focus = i === 4 && u < 6 ? start[5] : P[active],
       angle = Math.atan2(focus[1] - B[1], focus[0] - B[0]);
     if (hp > 0) {
@@ -153,14 +163,14 @@
     }
     if (i >= 2 && hp > 0) {
       word([130, 56], 'Bitter Cold', '#b5efff');
-      word([130, 79], 'T1 × ' + (time < 23 ? 0 : time < 80 ? 1 : 12) + '    T2 × ' + (time >= 87 ? 1 : 0));
+      word([130, 79], 'T1 × ' + stacks[0] + '    T2 × ' + stacks[1]);
     }
     if (i === 5) {
       bar([647, 66], E(50, 60), 150);
       word([647, 49], 'Frigid Squall', '#fff', 13);
     }
     P.forEach((p, j) => {
-      let dmg = (j === 0 ? .55 * (E(22.8, 23.1) - E(24, 28)) : j === 1 ? .5 * (E(86.8, 87.2) - E(88, 90)) : 0) + ([2, 6, 8].includes(j) ? .29 * (E(31, 32) - E(34, 38)) : 0) + .36 * (E(50, 56) - E(57, 64));
+      let dmg = (slamDamage[j] || 0) + ([2, 6, 8].includes(j) ? .29 * (E(31, 32) - E(34, 38)) : 0) + .36 * (E(50, 56) - E(57, 64));
       if (j === active && hp) dot(p, 19, 'transparent', '#ffde8c');
       dot(p, 15, ['#68aaff', '#ff7960', '#d58aff', '#8bdd78']['TMRH'.indexOf(names[j][0])], '#0d192b');
       word(p, names[j], '#101828', 13);
