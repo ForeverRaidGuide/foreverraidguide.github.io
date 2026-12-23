@@ -26,7 +26,7 @@ document.getElementById('feedback-form').addEventListener('submit', async e => {
     submit = document.getElementById('feedback-submit'),
     status = document.getElementById('feedback-status');
   submit.disabled = true;
-  submit.textContent = 'Sending…';
+  submit.textContent = translate('Sending…');
   status.textContent = '';
   try {
     const response = await fetch('https://formspree.io/f/mljnlklq', {
@@ -38,12 +38,12 @@ document.getElementById('feedback-form').addEventListener('submit', async e => {
     });
     if (!response.ok) throw Error('Submission failed');
     form.reset();
-    status.textContent = 'Thank you! Your feedback has been sent.';
+    status.textContent = translate('Thank you! Your feedback has been sent.');
   } catch (err) {
-    status.textContent = 'Could not send feedback. Please try again.';
+    status.textContent = translate('Could not send feedback. Please try again.');
   } finally {
     submit.disabled = false;
-    submit.textContent = 'Send feedback';
+    submit.textContent = translate('Send feedback');
   }
 });
 

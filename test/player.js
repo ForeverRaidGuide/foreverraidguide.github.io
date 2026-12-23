@@ -16,7 +16,7 @@ function player(prefix, fields) {
   function pause() {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
-    play.textContent = time >= Number(seek.max) ? '↻ Replay' : '▶ Play';
+    play.textContent = time >= Number(seek.max) ? translate('↻ Replay') : translate('▶ Play');
   }
   function show(t) {
     time = Math.min(Number(seek.max), Math.max(0, t));
@@ -24,7 +24,7 @@ function player(prefix, fields) {
     if (i !== index) {
       index = i;
       const s = fight.steps[i];
-      counter.textContent = hyjal ? 'STEP ' + (i + 1) + ' / ' + fight.steps.length + '   ·   HYJAL SUMMIT' : 'Step ' + (i + 1) + '/' + fight.steps.length;
+      counter.textContent = hyjal ? translate('Step').toUpperCase()+' ' + (i + 1) + ' / ' + fight.steps.length + '   ·   HYJAL SUMMIT' : translate('Step')+' ' + (i + 1) + '/' + fight.steps.length;
       name.textContent = s.title;
       what.textContent = s.what;
       tip.textContent = s.tip;
@@ -41,7 +41,7 @@ function player(prefix, fields) {
     } finally {
       if (ctx) ctx.restore();
     }
-    if (time >= Number(seek.max)) pause();else if (frame === null) play.textContent = '▶ Play';
+    if (time >= Number(seek.max)) pause();else if (frame === null) play.textContent = translate('▶ Play');
   }
   function tick(now) {
     show(time + Math.min(.1, (now - last) / 1000) * Number(control('speed').value));
@@ -61,7 +61,7 @@ function player(prefix, fields) {
   control('next').onclick = () => show(Math.min(index + 1, fight.steps.length - 1) * 10);
   function load(key) {
     pause();
-    fight = encounters.get(key);
+    fight = localFight(key);
     index = -1;
     scene.innerHTML = '';
     fight.steps.forEach((s, i) => scene.add(new Option((hyjal ? i + 1 + ' · ' : '') + (s.menu || s.title), i)));

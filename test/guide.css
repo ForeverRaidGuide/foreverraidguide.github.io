@@ -229,3 +229,9 @@ canvas{outline:1px solid #62543b}
 #barrow>section,#onyxia>section,#hyjal>section {overflow-anchor:none}
 section > small:first-child + p {margin-top:6px}
 html {scrollbar-gutter:stable}
+
+.languages {display:flex;justify-content:flex-end;gap:4px;align-items:center;flex-wrap:wrap;margin:0 auto 8px;max-width:900px;font-size:14px}
+.languages a {border:1px solid transparent;padding:6px 9px;text-decoration:none;border-radius:7px;color:#c8d4df}
+.languages a:hover,.languages a:focus-visible {background:#303c48;color:white}
+.languages a[aria-current] {color:#ffda91;background:#312d27;border-color:#8e7449}
+@media(max-width:540px){.languages{justify-content:center}select{max-width:95%}}
